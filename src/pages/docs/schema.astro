@@ -1,45 +1,67 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import { loadMasterData, loadShelters, countByStatus, pluralPl } from '../../lib/data';
+import { GEO_ATTRIBUTION, ODBL_NOTE_PL } from '../../lib/attribution';
+
+const master = loadMasterData();
+const shelters = loadShelters();
+const statusy = countByStatus(shelters);
+const geoCount = shelters.filter((s) => !!s.geo).length;
+const nonAsciiIds = shelters.filter((s) => /[^\x00-\x7F]/.test(s.id)).length;
 ---
 
 <Layout title="Schema danych | otwarteschroniska.org.pl" description="Opis każdego pola w master.json + JSON Schema + TypeScript types.">
   <h1>Schema danych</h1>
 
-  <p>Każde schronisko w datasecie ma następujące pola. Pełna definicja w <a href="/api/v1/schema.json">JSON Schema</a>, TypeScript types: <a href="/api/v1/types.d.ts"><code>types.d.ts</code></a>.</p>
+  <p>Każdy rekord w datasecie ma następujące pola (schema v{master.schema_version}). Pełna definicja w <a href="/api/v1/schema.json">JSON Schema</a>, TypeScript types: <a href="/api/v1/types.d.ts"><code>types.d.ts</code></a>.</p>
+
+  <h2>Status i liczby</h2>
+  <p>Dataset ma <strong>{master.total_shelters} {pluralPl(master.total_shelters, 'rekord', 'rekordy', 'rekordów')}</strong> (<code>total_shelters</code> liczy wszystkie rekordy, także przytuliska, organizacje, zamknięte i połączone). Czynnych (<code>status: "active"</code>) jest <strong>{statusy.active}</strong>; ta liczba obejmuje też przytuliska i organizacje (pole <code>typ</code>). Pozostałe: zamknięte {statusy.closed}, połączone {statusy.merged}, niepotwierdzone {statusy.unknown}.</p>
+  <p>Każdy punkt API (<code>shelters.json</code>, pliki województw, <code>by-id</code>) zwraca rekordy we wszystkich statusach. Aplikacja, która pokazuje czynne schroniska, filtruje po <code>status === "active"</code>; rekord <code>merged</code> wskazuje aktualny wpis w <code>merged_into</code>.</p>
 
   <h2>Pola obowiązkowe</h2>
   <ul>
     <li><code>id</code>, unikalny stable identifier (np. <code>krotoszyn-ceglarska-11</code>)</li>
-    <li><code>nazwa</code>, oficjalna nazwa schroniska</li>
+    <li><code>nazwa</code>, oficjalna nazwa</li>
     <li><code>wojewodztwo</code>, slug województwa (np. <code>wielkopolskie</code>, lowercased bez diakrytyki)</li>
-    <li><code>miasto</code>, miasto</li>
+    <li><code>miasto</code>, miejscowość</li>
+    <li><code>status</code>, <code>active</code> (czynne), <code>closed</code> (zamknięte), <code>merged</code> (wpis połączony z innym), <code>unknown</code> (działalność niepotwierdzona)</li>
   </ul>
 
   <h2>Pola opcjonalne</h2>
   <ul>
-    <li><code>kod_pocztowy</code>, format <code>XX-XXX</code></li>
-    <li><code>adres</code>, ulica i numer</li>
-    <li><code>telefon</code>, <code>telefon_dodatkowy</code>, numery telefonów</li>
-    <li><code>godziny</code>, godziny otwarcia (free-form, np. <code>"pn-pt 10:00-15:00"</code>)</li>
-    <li><code>email</code>, <code>www</code>, kontakt (uwaga: niektóre WWW bez prefixa <code>https://</code>)</li>
-    <li><code>geo</code>, <code>{`{ lat, lng }`}</code> WGS84 (~17% pokrycia)</li>
-    <li><code>zrodla</code>, URL źródeł danych (provenance, atrybucja oryginalnym źródłom)</li>
-    <li><code>data_quality_score</code>, float 0.0-1.0 (patrz <a href="/docs/quality/">Quality Score</a>)</li>
-    <li><code>opt_out</code>, true jeśli schronisko zażądało RODO opt-out (rekord zachowany dla transparentności, ale oznaczony)</li>
-    <li><code>notatki</code>, wewnętrzne notatki (np. dla opt-out cases)</li>
+    <li><code>typ</code>, <code>schronisko</code>, <code>przytulisko</code> albo <code>organizacja</code> (np. fundacja albo stowarzyszenie)</li>
+    <li><code>merged_into</code>, przy <code>status: "merged"</code> <code>id</code> rekordu, z którym wpis połączono (zawsze istniejący rekord); w pozostałych <code>null</code></li>
+    <li><code>aliases</code>, inne nazwy; <code>podmiot_prowadzacy</code>, prowadzący (np. gmina); <code>kategorie_zwierzat</code>, <code>psy</code> / <code>koty</code> / <code>inne</code> (pusta lista = nie wiemy)</li>
+    <li><code>powiat</code>, <code>gmina</code>, <code>kod_pocztowy</code> (format <code>XX-XXX</code>), <code>adres</code> (ulica i numer)</li>
+    <li><code>telefon</code>, <code>telefon_dodatkowy</code>, <code>telefon_interwencyjny</code>, numery telefonów</li>
+    <li><code>godziny</code> i <code>godziny_otwarcia</code>, godziny otwarcia (free-form, ta sama wartość w obu polach)</li>
+    <li><code>email</code>, <code>www</code>, kontakt; <code>www</code> bywa podstroną prowadzącego (np. strony miasta)</li>
+    <li><code>facebook</code>, <code>instagram</code>, <code>adopcje_url</code>, <code>wolontariat_url</code>, <code>wsparcie_url</code>, adresy stron</li>
+    <li><code>geo</code>, <code>{`{ lat, lng }`}</code> WGS84 ({geoCount} z {master.total_shelters} rekordów); <code>geo_zrodlo</code>, <code>gugik</code> albo <code>osm</code>; <code>geo_dokladnosc</code>, <code>adres</code> albo <code>miejscowosc</code></li>
+    <li><code>weryfikacja_data</code>, data danych, które potwierdzają adres albo telefon; bywa <code>null</code>: wtedy nic nie potwierdza adresu ani telefonu</li>
+    <li><code>potwierdzenie</code>, <code>urzedowe</code> / <code>strona</code> / <code>brak</code>; <code>confidence</code>, <code>low</code> / <code>medium</code> / <code>high</code>; <code>single_source</code>, <code>manual_review_recommended</code></li>
+    <li><code>pochodzenie</code>, skąd pochodzi każde pole: <code>{`{ pole: { zrodlo, url, stan_na } }`}</code>. <code>zrodlo</code> to podpis po polsku (np. „rejestr Głównego Inspektoratu Weterynarii”); „strona schroniska” obejmuje też podstronę prowadzącego, np. miasta. <code>url</code> bywa <code>null</code> (nazwa nadana w bazie albo źródło, do którego nie odsyłamy, np. strona przejęta lub ze spamem); <code>stan_na</code> bywa <code>null</code></li>
+    <li><code>strona_stan</code>, stan strony przy ostatnim sprawdzeniu (<code>dziala</code>, <code>nie_odpowiada</code>, <code>inna_tresc</code>, <code>brak_strony</code>; <code>null</code> = nie sprawdzano)</li>
+    <li><code>vet_id</code>, weterynaryjny numer identyfikacyjny; <code>krs</code>, numer KRS prowadzącego; <code>gminy_obslugiwane</code>, obsługiwane gminy</li>
+    <li><code>zrodla</code>, URL źródeł danych (provenance); <code>data_source_type</code>, <code>discovered_via</code>; <code>license</code></li>
+    <li><code>data_quality_score</code>, udział wypełnionych pól kontaktu i adresu, 0.0-1.0 (patrz <a href="/docs/quality/">Quality Score</a>); to nie jest miara pewności</li>
+    <li><code>opt_out</code>, true jeśli schronisko zażądało RODO opt-out (rekord zachowany dla transparentności, ale oznaczony); <code>notatki</code>, wewnętrzne notatki</li>
   </ul>
+
+  <h2>Współrzędne i licencje</h2>
+  <p>{GEO_ATTRIBUTION}.</p>
+  <p>{ODBL_NOTE_PL}</p>
 
   <h2>Stabilność ID</h2>
-  <p>ID schronisk są <strong>stabilne</strong> od Phase 1. Phase 2.5+ enrichment dodaje pola, ale nigdy nie zmienia istniejących ID. Jeśli kiedyś będzie potrzebna zmiana, zostanie ogłoszona w <a href="/docs/changelog/">changelog</a>.</p>
+  <p>ID schronisk są <strong>stabilne</strong> od Phase 1. Kolejne wersje dodają pola, ale nie zmieniają istniejących ID bez zapowiedzi w <a href="/docs/changelog/">changelogu</a>.</p>
 
-  <h2>Znane quirks (Phase 1)</h2>
-  <p>Niektóre rekordy mają occasional issues które będą naprawione w Phase 2.5:</p>
+  <h2>Znane quirks</h2>
   <ul>
-    <li>3 IDs zawierają polskie diacritics lub cyrillic chars (slugifier bug)</li>
-    <li>7 WWW URL bez schemy <code>https://</code> (np. <code>www.example.pl</code>)</li>
+    <li>{nonAsciiIds} ID zawierają znaki spoza ASCII; poprawa jest zapowiedziana w <a href="/docs/changelog/">changelogu</a></li>
   </ul>
-  <p>Tooling (Zod schema, types.d.ts) traktuje te pola jako luźne stringi, handle gracefully w swojej aplikacji.</p>
+  <p>Tooling (Zod schema, types.d.ts) traktuje <code>id</code>, <code>email</code> i <code>www</code> jako luźne stringi, handle gracefully w swojej aplikacji.</p>
 
   <Footer slot="footer" />
 </Layout>

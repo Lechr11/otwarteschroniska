@@ -23,5 +23,9 @@ Suggested attribution:
 or in English:
 "Data: otwarteschroniska.org.pl (CC-BY 4.0)"
 
+Geographic coordinates (fields geo, geo_zrodlo, geo_dokladnosc):
+Współrzędne: Główny Urząd Geodezji i Kartografii (Państwowy Rejestr Granic, usługa UUG), przeliczone na WGS 84; część punktów: © OpenStreetMap contributors, dane na licencji ODbL, https://www.openstreetmap.org/copyright
+The CC-BY 4.0 licence of this dataset does not change the ODbL terms that apply to points with geo_zrodlo "osm".
+
 For full license text see:
 https://creativecommons.org/licenses/by/4.0/legalcode

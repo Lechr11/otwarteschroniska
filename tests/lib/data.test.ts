@@ -18,9 +18,9 @@ describe('master.json schema validation', () => {
     expect(result.success).toBe(true);
   });
 
-  it('contains 127 shelters', () => {
+  it('contains 234 records', () => {
     const parsed = MasterDataSchema.parse(data);
-    expect(parsed.shelters.length).toBe(127);
+    expect(parsed.shelters.length).toBe(234);
   });
 
   it('all shelters have unique IDs', () => {
@@ -30,21 +30,21 @@ describe('master.json schema validation', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('Krotoszyn record has fresh data (post pre-launch update)', () => {
+  it('Krotoszyn record has v2 data', () => {
     const parsed = MasterDataSchema.parse(data);
     const krot = parsed.shelters.find((s) => s.id === 'krotoszyn-ceglarska-11');
     expect(krot?.nazwa).toBe('TOZ Krotoszyn');
-    expect(krot?.telefon).toBe('+48 660 662 191');
-    expect(krot?.telefon_dodatkowy).toBe('+48 660 662 171');
+    expect(krot?.telefon).toBe('+48 502 616 205');
+    expect(krot?.telefon_dodatkowy).toBe('+48 660 662 191');
     expect(krot?.email).toBe('krotoszyn@eadopcje.org');
-    expect(krot?.godziny).toBe('pn-pt 10:00-15:00');
+    expect(krot?.godziny).toBe('Pn. - Pt.: 11:00 - 15:00, Sobota: 10:00 - 15:00, Niedziela: 10:00 - 15:00');
   });
 });
 
 describe('lib/data · getters', () => {
-  it('loadShelters returns 127 records', () => {
+  it('loadShelters returns 234 records', () => {
     const shelters = loadShelters();
-    expect(shelters.length).toBe(127);
+    expect(shelters.length).toBe(234);
   });
 
   it('getShelter returns Krotoszyn record', () => {

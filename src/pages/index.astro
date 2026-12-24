@@ -8,14 +8,19 @@ import Snippet from '../components/Snippet.astro';
 import CoverageChart from '../components/CoverageChart.astro';
 import DatasetJsonLd from '../components/DatasetJsonLd.astro';
 import Playground from '../components/Playground.tsx';
-import { loadMasterData } from '../lib/data';
+import { loadMasterData, countActive, getUniqueWojewodztwa, pluralPl } from '../lib/data';
 
 const master = loadMasterData();
+const active = countActive();
+const wojCount = getUniqueWojewodztwa().length;
+const activeLabel = `${active} ${pluralPl(active, 'czynne schronisko', 'czynne schroniska', 'czynnych schronisk')}`;
+const totalLabel = `${master.total_shelters} ${pluralPl(master.total_shelters, 'rekord', 'rekordy', 'rekordów')}`;
+const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa', 'województw')}`;
 ---
 
 <Layout
   title="otwarteschroniska.org.pl, Otwarte API schronisk dla zwierząt w Polsce"
-  description={`${master.total_shelters} schronisk · 16 województw · CC-BY 4.0 · Pierwsze otwarte API w Polsce`}
+  description={`${activeLabel} (także przytuliska i organizacje) · ${totalLabel} · ${wojLabel} · CC-BY 4.0 · Pierwsze otwarte API w Polsce`}
 >
   <DatasetJsonLd slot="head" />
 
@@ -23,7 +28,10 @@ const master = loadMasterData();
     <p class="status-badge"><span class="dot" aria-hidden="true"></span> API live · v{master.schema_version}</p>
     <h1>Otwarte API schronisk dla zwierząt w Polsce</h1>
     <p class="lead">
-      <strong>{master.total_shelters} schronisk</strong> · 16 województw · Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC-BY 4.0</a>
+      <strong>{activeLabel}</strong> · {totalLabel} · {wojLabel} · Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC-BY 4.0</a>
+    </p>
+    <p class="lead-note">
+      Liczba czynnych obejmuje też przytuliska i organizacje. Dane zawierają również wpisy zamknięte, połączone i niepotwierdzone, każdy z polem <code>status</code>.
     </p>
     <p class="hero-cta">
       <a href="/api/v1/shelters.json" class="btn">Pobierz dane (JSON)</a>
@@ -147,6 +155,12 @@ const master = loadMasterData();
     font-size: 1.15rem;
     color: var(--color-muted);
     margin: 0.5em 0;
+  }
+  .lead-note {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin: 0.25em auto 0;
+    max-width: 640px;
   }
   .hero-cta {
     margin: 1.5rem 0;

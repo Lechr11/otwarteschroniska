@@ -1,55 +1,52 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import { loadMasterData, loadShelters } from '../../lib/data';
+
+// Rozkład liczony z danych przy budowie (bez liczb wpisanych na stałe).
+const master = loadMasterData();
+const shelters = loadShelters();
+const scores = shelters.map((s) => s.data_quality_score).filter((v): v is number => typeof v === 'number');
+const counts = new Map<number, number>();
+for (const v of scores) counts.set(v, (counts.get(v) ?? 0) + 1);
+const rows = [...counts.entries()].sort((a, b) => b[0] - a[0]);
+const total = scores.length;
+const pct = (n: number) => (total ? Math.round((n / total) * 1000) / 10 : 0);
+const avg = total ? scores.reduce((a, b) => a + b, 0) / total : 0;
+const min = total ? Math.min(...scores) : 0;
+const max = total ? Math.max(...scores) : 0;
+const FIELDS = ['adres', 'kod_pocztowy', 'miasto', 'telefon', 'email', 'www'];
 ---
 
 <Layout title="Data Quality Score | otwarteschroniska.org.pl" description="Jak działa skala data_quality_score 0.0-1.0.">
   <h1>Data Quality Score</h1>
 
-  <p>Każde schronisko ma <code>data_quality_score</code> jako float w skali <strong>0.0-1.0</strong>. Wyższy wynik = bardziej kompletne dane.</p>
-
-  <h2>Skala teoretyczna</h2>
-  <table>
-    <thead>
-      <tr><th>Score</th><th>Co oznacza</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>1.0</strong></td><td>Komplet danych: nazwa, adres, telefon, email, godziny, geo, www</td></tr>
-      <tr><td><strong>0.8 - 0.99</strong></td><td>Brakuje 1-2 pola opcjonalne</td></tr>
-      <tr><td><strong>0.6 - 0.79</strong></td><td>Brakuje 3+ pól opcjonalnych, ale telefon + adres są</td></tr>
-      <tr><td><strong>0.4 - 0.59</strong></td><td>Mamy podstawy (telefon LUB adres)</td></tr>
-      <tr><td><strong>0.2 - 0.39</strong></td><td>Bardzo niepełne, tylko nazwa + miasto + województwo</td></tr>
-      <tr><td><strong>≤ 0.2</strong></td><td>Krytyczne braki, sprawdź telefonicznie przed wizytą</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Realny rozkład v1.0</h2>
-  <p>Phase 1 scraper jest konserwatywny, dlatego scores są zawężone do zakresu <strong>0.50 - 0.75</strong>:</p>
-  <table>
-    <thead>
-      <tr><th>Bucket</th><th>Schroniska</th><th>%</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>0.4 - 0.59</td><td>120</td><td>94.5%</td></tr>
-      <tr><td>0.6 - 0.79</td><td>7</td><td>5.5%</td></tr>
-      <tr><td>≥ 0.8</td><td>0</td><td>0%</td></tr>
-    </tbody>
-  </table>
-  <p><strong>AVG: 0.51 · MIN: 0.50 · MAX: 0.75</strong></p>
-  <p>Phase 2.5 enrichment (Google Places dla geo, DostInf wnioski o brakujące dane WIW) podniesie spektrum do 0.6-0.9 dla większości rekordów.</p>
-
-  <h2>Filtrowanie po quality</h2>
-  <p>Praktyczny threshold dla v1.0 to <code>≥ 0.55</code> (top ~30 schronisk z najpełniejszymi danymi):</p>
-  <pre><code>{`// v1.0: top schroniska z pełnymi danymi (telefon + adres + email lub www)
-const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
-const shelters = await r.json();
-const top = shelters.filter(s => (s.data_quality_score ?? 0) >= 0.55);
-console.log(\`\${top.length} schronisk z dobrym pokryciem danych\`);
-
-// Po Phase 2.5 enrichment: threshold ≥ 0.7 będzie sensowniejszy.`}</code></pre>
+  <p>Każdy rekord ma <code>data_quality_score</code> w skali <strong>0.0-1.0</strong>: to <strong>udział wypełnionych pól kontaktu i adresu</strong>. Wynik mówi, ile danych mamy, a nie jak pewne one są.</p>
 
   <h2>Jak score jest obliczany</h2>
-  <p>Score wyliczany przez Phase 1 scraper na podstawie obecności pól + jakości źródła + cross-source verification. Nie jest to subjective ocena, deterministyczna formuła z 4 warstwami anti-hallucynacji (Pydantic strict + citation verify + cross-source fuzzy + sample audit).</p>
+  <p>Liczymy, ile z {FIELDS.length} pól ma wartość: {FIELDS.map((f, i) => (<Fragment><code>{f}</code>{i < FIELDS.length - 1 ? ', ' : ''}</Fragment>))}. Wynik to liczba wypełnionych pól podzielona przez {FIELDS.length}, zaokrąglona do 2 miejsc po przecinku (np. 4 z 6 pól = <code>0.67</code>).</p>
+  <p>Pewność danych opisują inne pola: <code>potwierdzenie</code>, <code>confidence</code>, <code>weryfikacja_data</code> i <code>pochodzenie</code> (patrz <a href="/docs/schema/">Schema danych</a>).</p>
+
+  <h2>Rozkład v{master.schema_version}</h2>
+  <p>Wszystkie rekordy ({total}), także zamknięte i połączone:</p>
+  <table>
+    <thead>
+      <tr><th>Score</th><th>Rekordy</th><th>%</th></tr>
+    </thead>
+    <tbody>
+      {rows.map(([score, n]) => (
+        <tr><td>{score.toFixed(2)}</td><td>{n}</td><td>{pct(n)}%</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p><strong>AVG: {avg.toFixed(2)} · MIN: {min.toFixed(2)} · MAX: {max.toFixed(2)}</strong></p>
+
+  <h2>Filtrowanie po quality</h2>
+  <p>Przykład: czynne schroniska z co najmniej 4 z 6 pól kontaktu i adresu:</p>
+  <pre><code>{`const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
+const shelters = await r.json();
+const top = shelters.filter((s) => s.status === 'active' && (s.data_quality_score ?? 0) >= 0.67);
+console.log(\`\${top.length} czynnych schronisk z dobrym pokryciem danych\`);`}</code></pre>
 
   <Footer slot="footer" />
 </Layout>

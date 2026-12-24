@@ -1,17 +1,27 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
-import { loadMasterData } from '../../lib/data';
-
-const master = loadMasterData();
+// Wpisy changelogu to historia: liczby i daty wpisane na stałe (nie z bieżących danych).
 ---
 
 <Layout title="Changelog | otwarteschroniska.org.pl" description="Historia wersji datasetu.">
   <h1>Changelog</h1>
 
-  <h2>v1.0.0 · Initial release ({master.generated_at.slice(0, 10)})</h2>
+  <h2>v2.0.0 · 2026-12-24</h2>
+  <p><strong>Zmiana łamiąca:</strong> wszystkie punkty API (<code>shelters.json</code>, <code>shelters/&#123;wojewodztwo&#125;.json</code>, <code>shelters/by-id/&#123;id&#125;.json</code>) zawierają teraz także rekordy <code>closed</code>, <code>merged</code> i <code>unknown</code>; aplikacja, która pokazuje czynne schroniska, musi filtrować po <code>status === "active"</code>, a rekord <code>merged</code> wskazuje aktualny wpis w <code>merged_into</code>.</p>
   <ul>
-    <li>{master.total_shelters} schronisk z 16 województw</li>
+    <li>234 rekordy (<code>total_shelters</code> liczy wszystkie rekordy): 212 czynnych (także przytuliska i organizacje), 10 zamkniętych, 3 połączone, 9 niepotwierdzonych</li>
+    <li>Schema v2.0: pola <code>status</code> i <code>merged_into</code> są teraz publikowane</li>
+    <li>Nowe pola: <code>typ</code> (<code>schronisko</code> / <code>przytulisko</code> / <code>organizacja</code>), <code>aliases</code>, <code>podmiot_prowadzacy</code>, <code>kategorie_zwierzat</code>, <code>powiat</code>, <code>gmina</code>, <code>facebook</code>, <code>instagram</code>, <code>godziny_otwarcia</code>, <code>weryfikacja_data</code>, <code>confidence</code>, <code>single_source</code>, <code>manual_review_recommended</code>, <code>data_source_type</code>, <code>discovered_via</code>, <code>license</code>, <code>telefon_interwencyjny</code>, <code>vet_id</code>, <code>potwierdzenie</code>, <code>pochodzenie</code>, <code>geo_zrodlo</code>, <code>geo_dokladnosc</code>, <code>adopcje_url</code>, <code>wolontariat_url</code>, <code>wsparcie_url</code>, <code>krs</code>, <code>gminy_obslugiwane</code>, <code>strona_stan</code></li>
+    <li><code>pochodzenie</code>: źródło, adres URL (bywa <code>null</code>) i data dla każdego pola</li>
+    <li>Nowa definicja <code>data_quality_score</code>: udział wypełnionych pól kontaktu i adresu, nie pewność danych (patrz <a href="/docs/quality/">Quality Score</a>)</li>
+    <li>Współrzędne z GUGiK (PRG, usługa UUG) i częściowo z OpenStreetMap (ODbL), z polem <code>geo_zrodlo</code> przy każdym punkcie</li>
+    <li>Zapowiedź: w kolejnej wersji poprawimy 3 <code>id</code> ze znakami spoza ASCII</li>
+  </ul>
+
+  <h2>v1.0.0 · Initial release (2026-04-30)</h2>
+  <ul>
+    <li>127 schronisk z 16 województw</li>
     <li>Schema v1.0 (Polish field names, EN docs w schema.json + types.d.ts)</li>
     <li>5 endpointów: <code>/manifest</code>, <code>/shelters</code>, <code>/shelters/[woj]</code>, <code>/shelters/by-id/[slug]</code>, <code>/schema</code></li>
     <li>License: CC-BY 4.0 (data) + MIT (code)</li>
@@ -21,16 +31,12 @@ const master = loadMasterData();
 
   <h2>Roadmap</h2>
   <ul>
-    <li><strong>Phase 2.5</strong> (~2-3 tyg po launch):
+    <li><strong>Następna wersja</strong>:
       <ul>
-        <li>DostInf wnioski 11 HIGH WIW (+30-50 schronisk)</li>
-        <li>Google Places API enrichment dla geo (geo% z 17% do 60%+)</li>
-        <li>Fix scraper slugifier (3 IDs z polskimi diacritics)</li>
-        <li>WWW URL normalization (https:// dla 7 records)</li>
-        <li>Tier 4 web fetch dla godziny + facebook + instagram</li>
+        <li>Poprawa 3 <code>id</code> ze znakami spoza ASCII (zmiana opisana w changelogu)</li>
       </ul>
     </li>
-    <li><strong>Phase 3</strong> (~6mc po launch):
+    <li><strong>Phase 3</strong>:
       <ul>
         <li>Crowdsourced corrections form (zamiast mailto)</li>
         <li>Multi-language landing (EN dla international devów)</li>

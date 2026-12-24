@@ -1,11 +1,11 @@
 # otwarteschroniska.org.pl
 
 > **Pierwsze otwarte API schronisk dla zwierząt w Polsce.**
-> 127 schronisk · 16 województw · CC-BY 4.0
+> 212 czynnych schronisk (także przytuliska i organizacje) · 234 rekordy łącznie · 16 województw · CC-BY 4.0
 
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC-BY 4.0](https://img.shields.io/badge/data-CC--BY%204.0-orange.svg)](LICENSE-DATA)
-[![127 shelters](https://img.shields.io/badge/dataset-127%20shelters-green.svg)](https://otwarteschroniska.org.pl/api/v1/manifest.json)
+[![234 records](https://img.shields.io/badge/dataset-234%20records-green.svg)](https://otwarteschroniska.org.pl/api/v1/manifest.json)
 [![Built with Astro](https://img.shields.io/badge/built%20with-Astro%206-FF5D01.svg)](https://astro.build)
 [![Deployed on Vercel](https://img.shields.io/badge/deployed-Vercel-000000.svg)](https://vercel.com)
 [![Schema.org Dataset](https://img.shields.io/badge/Schema.org-Dataset-4285F4.svg)](https://schema.org/Dataset)
@@ -26,27 +26,29 @@ Ten dataset to próba zmiany. **Otwarte API, darmowe, bez kont, bez kluczy.** Ka
 
 ### curl
 ```bash
-curl https://otwarteschroniska.org.pl/api/v1/shelters.json | jq '.[] | select(.miasto == "Wrocław")'
+curl https://otwarteschroniska.org.pl/api/v1/shelters.json | jq '.[] | select(.status == "active" and .miasto == "Wrocław")'
 ```
 
 ### JavaScript (browser/Node 18+)
 ```js
 const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
 const shelters = await r.json();
-console.log(`${shelters.length} schronisk`);
+const czynne = shelters.filter((s) => s.status === 'active');
+console.log(`Czynne: ${czynne.length} z ${shelters.length} rekordów`);
 ```
 
 ### Python
 ```python
 import requests
 shelters = requests.get('https://otwarteschroniska.org.pl/api/v1/shelters.json').json()
-print(f"{len(shelters)} schronisk")
+czynne = [s for s in shelters if s['status'] == 'active']
+print(f"Czynne: {len(czynne)} z {len(shelters)} rekordów")
 ```
 
 ### Node.js
 ```js
 const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
-const data = await r.json();
+const data = (await r.json()).filter((s) => s.status === 'active');
 const byWoj = data.reduce((acc, s) => { acc[s.wojewodztwo] = (acc[s.wojewodztwo] || 0) + 1; return acc; }, {});
 console.table(byWoj);
 ```
@@ -56,11 +58,13 @@ console.table(byWoj);
 | URL | Co zwraca |
 |---|---|
 | `/api/v1/manifest.json` | Metadata + coverage stats |
-| `/api/v1/shelters.json` | Wszystkie 127 schronisk |
+| `/api/v1/shelters.json` | Wszystkie rekordy (234), także zamknięte, połączone i niepotwierdzone; filtruj po `status` |
 | `/api/v1/shelters/{wojewodztwo}.json` | Filter per województwo |
-| `/api/v1/shelters/by-id/{id}.json` | Pojedyncze schronisko per stable ID |
+| `/api/v1/shelters/by-id/{id}.json` | Pojedynczy rekord per stable ID |
 | `/api/v1/schema.json` | JSON Schema z EN docs |
 | `/api/v1/types.d.ts` | TypeScript types z JSDoc EN |
+
+**v2.0:** Breaking change: all API endpoints (`shelters.json`, `shelters/{wojewodztwo}.json`, `shelters/by-id/{id}.json`) now include records with status `closed`, `merged` and `unknown`; an app that shows operating shelters must filter by `status === "active"`, and a `merged` record points to its current entry in `merged_into`. Liczba czynnych (212) obejmuje też przytuliska i organizacje; `total_shelters` w manifeście liczy wszystkie rekordy (234). Szczegóły: [CHANGELOG.md](CHANGELOG.md).
 
 CORS: `Access-Control-Allow-Origin: *`. Cache-Control: `public, max-age=3600, stale-while-revalidate=86400`.
 
@@ -80,6 +84,7 @@ CORS: `Access-Control-Allow-Origin: *`. Cache-Control: `public, max-age=3600, st
 
 - **Code (Astro):** [MIT](LICENSE)
 - **Data (master.json):** [CC-BY 4.0](LICENSE-DATA), attribution required (link to `otwarteschroniska.org.pl`)
+- **Coordinates:** Współrzędne: Główny Urząd Geodezji i Kartografii (Państwowy Rejestr Granic, usługa UUG), przeliczone na WGS 84; część punktów: © OpenStreetMap contributors, dane na licencji ODbL, https://www.openstreetmap.org/copyright. The CC-BY 4.0 licence of this dataset does not change the ODbL terms that apply to points with geo_zrodlo "osm".
 
 ## Contributing
 

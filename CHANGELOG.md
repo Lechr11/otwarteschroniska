@@ -3,6 +3,24 @@
 All notable changes to this dataset will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] (2026-12-24)
+
+### Breaking
+- Breaking change: all API endpoints (`shelters.json`, `shelters/{wojewodztwo}.json`, `shelters/by-id/{id}.json`) now include records with status `closed`, `merged` and `unknown`; an app that shows operating shelters must filter by `status === "active"`, and a `merged` record points to its current entry in `merged_into`.
+
+### Added
+- 234 records (`total_shelters` counts all records): 212 active (this also includes small shelters and organisations), 10 closed, 3 merged, 9 unknown
+- Schema v2.0: `status` and `merged_into` are now published
+- New fields: `typ` (`schronisko` / `przytulisko` / `organizacja`), `aliases`, `podmiot_prowadzacy`, `kategorie_zwierzat`, `powiat`, `gmina`, `facebook`, `instagram`, `godziny_otwarcia`, `weryfikacja_data`, `confidence`, `single_source`, `manual_review_recommended`, `data_source_type`, `discovered_via`, `license`, `telefon_interwencyjny`, `vet_id`, `potwierdzenie`, `pochodzenie`, `geo_zrodlo`, `geo_dokladnosc`, `adopcje_url`, `wolontariat_url`, `wsparcie_url`, `krs`, `gminy_obslugiwane`, `strona_stan`
+- `pochodzenie`: source label, URL (may be `null`) and date for each field
+- Coordinates from GUGiK (PRG register, UUG service) and partly from OpenStreetMap, with `geo_zrodlo` on every point. Attribution: "Współrzędne: Główny Urząd Geodezji i Kartografii (Państwowy Rejestr Granic, usługa UUG), przeliczone na WGS 84; część punktów: © OpenStreetMap contributors, dane na licencji ODbL, https://www.openstreetmap.org/copyright". The CC-BY 4.0 licence of this dataset does not change the ODbL terms that apply to points with geo_zrodlo "osm".
+
+### Changed
+- `data_quality_score` now means the share of filled contact and address fields (`adres`, `kod_pocztowy`, `miasto`, `telefon`, `email`, `www`), not confidence
+
+### Upcoming
+- The next version will fix 3 IDs that contain non-ASCII characters (the change will be listed here)
+
 ## [1.0.0] (2026-04-30)
 
 ### Added
