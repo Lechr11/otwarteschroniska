@@ -14,11 +14,12 @@ const nonAsciiIds = shelters.filter((s) => /[^\x00-\x7F]/.test(s.id)).length;
 <Layout title="Schema danych | otwarteschroniska.org.pl" description="Opis każdego pola w master.json + JSON Schema + TypeScript types.">
   <h1>Schema danych</h1>
 
-  <p>Każdy rekord w datasecie ma następujące pola (schema v{master.schema_version}). Pełna definicja w <a href="/api/v1/schema.json">JSON Schema</a>, TypeScript types: <a href="/api/v1/types.d.ts"><code>types.d.ts</code></a>.</p>
+  <p>Każdy rekord w datasecie ma następujące pola (schema v{master.schema_version}). Pełna definicja w <a href="/api/v1/schema.json">JSON Schema</a>, TypeScript types: <a href="/api/v1/types.d.ts"><code>types.d.ts</code></a> (TypeScript nie pobiera typów z adresu: zapisz plik lokalnie, np. jako <code>otwarteschroniska.d.ts</code>, i importuj <code>{"import type { Shelter } from './otwarteschroniska'"}</code>).</p>
 
   <h2>Status i liczby</h2>
   <p>Dataset ma <strong>{master.total_shelters} {pluralPl(master.total_shelters, 'rekord', 'rekordy', 'rekordów')}</strong> (<code>total_shelters</code> liczy wszystkie rekordy, także przytuliska, organizacje, zamknięte i połączone). Czynnych (<code>status: "active"</code>) jest <strong>{statusy.active}</strong>; ta liczba obejmuje też przytuliska i organizacje (pole <code>typ</code>). Pozostałe: zamknięte {statusy.closed}, połączone {statusy.merged}, niepotwierdzone {statusy.unknown}.</p>
   <p>Każdy punkt API (<code>shelters.json</code>, pliki województw, <code>by-id</code>) zwraca rekordy we wszystkich statusach. Aplikacja, która pokazuje czynne schroniska, filtruje po <code>status === "active"</code>; rekord <code>merged</code> wskazuje aktualny wpis w <code>merged_into</code>.</p>
+  <p>Nieznane <code>id</code> albo slug województwa daje HTTP 404 z odpowiedzią tekstową (<code>text/plain</code>), nie JSON: sprawdzaj <code>response.ok</code> przed <code>response.json()</code>. Slug województwa piszemy małymi literami, bez polskich znaków (np. <code>lodzkie</code>).</p>
 
   <h2>Pola obowiązkowe</h2>
   <ul>

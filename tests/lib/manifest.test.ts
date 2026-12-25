@@ -1,6 +1,6 @@
 // tests/lib/manifest.test.ts
 import { describe, it, expect } from 'vitest';
-import { computeCoverage } from '../../src/lib/manifest';
+import { computeCoverage, computeAddressPct } from '../../src/lib/manifest';
 import type { Shelter } from '../../src/schemas/shelter';
 
 describe('lib/manifest · computeCoverage', () => {
@@ -37,5 +37,21 @@ describe('lib/manifest · computeCoverage', () => {
     const c = computeCoverage(shelters);
     // 5/7 = 0.7142857... → 71.4
     expect(c.telefon_pct).toBe(71.4);
+  });
+});
+
+describe('lib/manifest · computeAddressPct', () => {
+  it('counts records with a non-empty adres', () => {
+    const shelters = [
+      { id: 'a', nazwa: 'A', wojewodztwo: 'dolnoslaskie', miasto: 'X', adres: 'ul. 1' },
+      { id: 'b', nazwa: 'B', wojewodztwo: 'dolnoslaskie', miasto: 'Y', adres: null },
+      { id: 'c', nazwa: 'C', wojewodztwo: 'dolnoslaskie', miasto: 'Z', adres: '' },
+      { id: 'd', nazwa: 'D', wojewodztwo: 'dolnoslaskie', miasto: 'W', adres: 'ul. 2' },
+    ] as Shelter[];
+    expect(computeAddressPct(shelters)).toBe(50.0);
+  });
+
+  it('empty array returns 0', () => {
+    expect(computeAddressPct([])).toBe(0);
   });
 });

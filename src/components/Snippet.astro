@@ -25,7 +25,7 @@ const apiBase = 'https://otwarteschroniska.org.pl/api/v1';  // post-domain swap 
 const snippets = {
   curl: `# Czynne schroniska w jednym mieście (dane zawierają też wpisy zamknięte i połączone)
 curl ${apiBase}/shelters.json | jq '.[] | select(.status == "active" and .miasto == "Wrocław")'`,
-  js: `// W przeglądarce / Node 18+
+  js: `// W przeglądarce (konsola, <script type="module">) albo Node 18+ jako plik .mjs
 const r = await fetch('${apiBase}/shelters.json');
 const shelters = await r.json();
 const czynne = shelters.filter((s) => s.status === 'active');
@@ -37,7 +37,7 @@ czynne = [s for s in shelters if s['status'] == 'active']
 print(f"Czynne: {len(czynne)} z {len(shelters)} rekordów")
 # Czynne z emailem:
 with_email = [s for s in czynne if s.get('email')]`,
-  node: `// Node.js 20+ (built-in fetch)
+  node: `// Node.js 20+ (wbudowany fetch), zapisz jako plik .mjs
 const r = await fetch('${apiBase}/shelters.json');
 const data = (await r.json()).filter((s) => s.status === 'active');
 const byWoj = data.reduce((acc, s) => {

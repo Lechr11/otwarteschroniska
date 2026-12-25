@@ -3,13 +3,14 @@
 // Static SVG bar charts pokrycia danych (z manifest.json build-time).
 
 import { loadShelters } from '../lib/data';
-import { computeCoverage } from '../lib/manifest';
+import { computeCoverage, computeAddressPct } from '../lib/manifest';
 
-const coverage = computeCoverage(loadShelters());
+const shelters = loadShelters();
+const coverage = computeCoverage(shelters);
 
 const bars = [
   { label: 'Telefon', pct: coverage.telefon_pct },
-  { label: 'Adres', pct: 100 },  // adres + miasto + woj są required (Phase 1 hard gate)
+  { label: 'Adres', pct: computeAddressPct(shelters) },
   { label: 'WWW', pct: coverage.www_pct },
   { label: 'Email', pct: coverage.email_pct },
   { label: 'Geo-koord.', pct: coverage.geo_pct },

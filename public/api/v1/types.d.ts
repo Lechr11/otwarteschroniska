@@ -4,8 +4,9 @@
 // Coordinates: Współrzędne: Główny Urząd Geodezji i Kartografii (Państwowy Rejestr Granic, usługa UUG), przeliczone na WGS 84; część punktów: © OpenStreetMap contributors, dane na licencji ODbL, https://www.openstreetmap.org/copyright
 // The CC-BY 4.0 licence of this dataset does not change the ODbL terms that apply to points with geo_zrodlo "osm".
 //
-// Usage:
-//   import type { Shelter } from 'https://otwarteschroniska.org.pl/api/v1/types.d.ts';
+// Usage (TypeScript does not load types from a URL; download the file first):
+//   curl -o otwarteschroniska.d.ts https://otwarteschroniska.org.pl/api/v1/types.d.ts
+//   import type { Shelter } from './otwarteschroniska';
 
 /** Voivodeship slug (Polish administrative region), lowercased without diacritics */
 export type Wojewodztwo =

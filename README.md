@@ -30,6 +30,7 @@ curl https://otwarteschroniska.org.pl/api/v1/shelters.json | jq '.[] | select(.s
 ```
 
 ### JavaScript (browser/Node 18+)
+W przeglądarce w `<script type="module">`, w Node jako plik `.mjs` (kod używa `await` poza funkcją).
 ```js
 const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
 const shelters = await r.json();
@@ -38,6 +39,7 @@ console.log(`Czynne: ${czynne.length} z ${shelters.length} rekordów`);
 ```
 
 ### Python
+Wymaga: `pip install requests`.
 ```python
 import requests
 shelters = requests.get('https://otwarteschroniska.org.pl/api/v1/shelters.json').json()
@@ -46,6 +48,7 @@ print(f"Czynne: {len(czynne)} z {len(shelters)} rekordów")
 ```
 
 ### Node.js
+Node 20+, plik `.mjs`.
 ```js
 const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
 const data = (await r.json()).filter((s) => s.status === 'active');
@@ -62,7 +65,9 @@ console.table(byWoj);
 | `/api/v1/shelters/{wojewodztwo}.json` | Filter per województwo |
 | `/api/v1/shelters/by-id/{id}.json` | Pojedynczy rekord per stable ID |
 | `/api/v1/schema.json` | JSON Schema z EN docs |
-| `/api/v1/types.d.ts` | TypeScript types z JSDoc EN |
+| `/api/v1/types.d.ts` | TypeScript types z JSDoc EN (pobierz plik i importuj lokalnie: `curl -o otwarteschroniska.d.ts …/types.d.ts`, potem `import type { Shelter } from './otwarteschroniska'`) |
+
+Nieznane `id` albo slug województwa = HTTP 404 z odpowiedzią tekstową (`text/plain`), nie JSON: sprawdzaj `response.ok` przed `response.json()`. Slug województwa małymi literami, bez polskich znaków (np. `lodzkie`).
 
 **v2.0:** Breaking change: all API endpoints (`shelters.json`, `shelters/{wojewodztwo}.json`, `shelters/by-id/{id}.json`) now include records with status `closed`, `merged` and `unknown`; an app that shows operating shelters must filter by `status === "active"`, and a `merged` record points to its current entry in `merged_into`. Liczba czynnych (212) obejmuje też przytuliska i organizacje; `total_shelters` w manifeście liczy wszystkie rekordy (234). Szczegóły: [CHANGELOG.md](CHANGELOG.md).
 

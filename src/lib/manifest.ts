@@ -25,3 +25,9 @@ export function computeCoverage(shelters: Shelter[]): Coverage {
     geo_pct: pct(shelters.filter((s) => !!s.geo).length),
   };
 }
+
+/** Udział rekordów z niepustym adresem (%), do wykresu pokrycia na stronie; nie wchodzi do manifest.json. */
+export function computeAddressPct(shelters: Shelter[]): number {
+  if (shelters.length === 0) return 0;
+  return Math.round((shelters.filter((s) => !!s.adres).length / shelters.length) * 1000) / 10;
+}
