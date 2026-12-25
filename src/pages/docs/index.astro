@@ -6,6 +6,7 @@ import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import { loadMasterData, loadShelters, getShelter, formatDatePl } from '../../lib/data';
 import { formatKb } from '../../lib/format';
+import { GEO_ATTRIBUTION } from '../../lib/attribution';
 
 const master = loadMasterData();
 const shelters = loadShelters();
@@ -30,7 +31,7 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
   </ul>
 
   <h2 id="adresy">Adresy API</h2>
-  <p>Wszystkie adresy zwracają JSON, nie wymagają klucza i działają z przeglądarki (CORS).</p>
+  <p>Adresy nie wymagają klucza i działają z przeglądarki (CORS). Wszystkie poza <code>types.d.ts</code> zwracają JSON.</p>
   <table>
     <thead>
       <tr><th>Adres</th><th>Co zwraca</th></tr>
@@ -44,29 +45,39 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
       <tr><td><a href="/api/v1/types.d.ts"><code>/api/v1/types.d.ts</code></a></td><td>Typy TypeScript (zapisz plik lokalnie i zaimportuj)</td></tr>
     </tbody>
   </table>
-  <p>Każdy adres zwraca rekordy we wszystkich statusach. Jeśli pokazujesz tylko czynne schroniska, filtruj po <code>status === "active"</code>.</p>
+  <p>Adresy z rekordami (<code>shelters.json</code>, pliki województw i <code>by-id</code>) zwracają wpisy we wszystkich statusach. Jeśli pokazujesz tylko czynne schroniska, filtruj po <code>status === "active"</code>.</p>
   <p><code>schema.json</code> opisuje jeden rekord. Cały <code>shelters.json</code> sprawdzisz jako tablicę: <code>{'{ "type": "array", "items": { "$ref": "' + base + '/schema.json" } }'}</code>.</p>
 
   <h2 id="przyklad">Przykładowa odpowiedź</h2>
   <p>Rekord <a href={`/api/v1/shelters/by-id/${exampleId}.json`}><code>{exampleId}</code></a> w obecnej wersji danych:</p>
   <pre><code>{exampleJson}</code></pre>
-  <p>Najważniejsze pola manifestu: <code>schema_version</code> (wersja danych), <code>generated_at</code> (data przygotowania danych, dziś {dataDate}), <code>total_shelters</code> (wszystkie rekordy, także nieczynne), <code>coverage</code> (procent wszystkich rekordów z wypełnionym telefonem, e-mailem, stroną www i współrzędnymi) oraz <code>endpoints</code> (adresy względne).</p>
+  <p>Najważniejsze pola manifestu:</p>
+  <ul>
+    <li><code>schema_version</code>: wersja danych,</li>
+    <li><code>generated_at</code>: data przygotowania danych (obecnie {dataDate}),</li>
+    <li><code>total_shelters</code>: liczba wszystkich rekordów, także nieczynnych,</li>
+    <li><code>coverage</code>: procent wszystkich rekordów z wypełnionym telefonem, e-mailem, stroną www i współrzędnymi,</li>
+    <li><code>endpoints</code>: adresy względne.</li>
+  </ul>
 
   <h2 id="bledy">Błędy</h2>
   <p>Nieznane <code>id</code> albo slug województwa zwraca HTTP 404 z odpowiedzią tekstową (<code>text/plain</code>) zamiast JSON. Dlatego przed <code>response.json()</code> sprawdzaj <code>response.ok</code>.</p>
 
   <h2 id="cache">Cache i limity</h2>
-  <p>Odpowiedzi mają nagłówek <code>Cache-Control: public, max-age=3600</code>, więc przeglądarka i serwery pośrednie trzymają je do godziny. Nie ma stronicowania ani limitu zapytań. Jeśli odpytujesz API często, sprawdzaj najpierw manifest albo wysyłaj nagłówek <code>If-None-Match</code> z wartością <code>ETag</code>: odpowiedź 304 znaczy, że plik się nie zmienił.</p>
+  <p>Odpowiedzi mają nagłówek <code>Cache-Control: public, max-age=3600, stale-while-revalidate=86400</code>. Przez godzinę przeglądarka i serwery pośrednie biorą je z pamięci podręcznej, a potem jeszcze przez dobę mogą podać starszą wersję, zanim pobiorą nową.</p>
+  <p>Nie ma stronicowania. Nie ustawiamy limitu zapytań, ale przy bardzo dużym ruchu hosting może czasowo ograniczyć dostęp. Jeśli odpytujesz API często, sprawdzaj najpierw manifest albo wysyłaj nagłówek <code>If-None-Match</code> z wartością <code>ETag</code>. Odpowiedź 304 znaczy, że plik się nie zmienił.</p>
 
   <h2 id="wersje">Wersje i zmiany</h2>
-  <p>Adres <code>/api/v1/</code> zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w <a href="/docs/changelog/">historii zmian</a> co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał. Datę ostatniej aktualizacji podaje strona główna i pole <code>generated_at</code> w manifeście. O nowych wersjach dowiesz się, obserwując wydania (Releases) <a href="https://github.com/Lechr11/otwarteschroniska" rel="external">repozytorium na GitHubie</a>.</p>
+  <p>Adres <code>/api/v1/</code> zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w <a href="/docs/changelog/">historii zmian</a> co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał. Datę ostatniej aktualizacji podaje strona główna i pole <code>generated_at</code> w manifeście. Jeśli obserwujesz wydania (Releases) <a href="https://github.com/Lechr11/otwarteschroniska" rel="external">repozytorium na GitHubie</a>, dostaniesz powiadomienie o nowej wersji.</p>
 
   <h2 id="cytowanie">Jak cytować</h2>
-  <p>Dane są na licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="external">CC BY 4.0</a>: możesz ich używać także komercyjnie, jeśli podasz źródło. Gotowy podpis:</p>
+  <p>Dane są na licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="external">CC-BY 4.0</a>, więc możesz ich używać także komercyjnie, jeśli podasz źródło i licencję. Gotowy podpis:</p>
   <pre><code>Dane pochodzą z otwarteschroniska.org.pl (CC-BY 4.0)</code></pre>
   <p>W HTML:</p>
-  <pre><code>{'Dane: <a href="https://otwarteschroniska.org.pl">otwarteschroniska.org.pl</a> (CC BY 4.0)'}</code></pre>
-  <p>Jeśli pokazujesz współrzędne, dodaj: „Współrzędne: GUGiK; część punktów © OpenStreetMap contributors (ODbL)”. Punkty z <code>geo_zrodlo: "osm"</code> możesz pominąć, jeśli nie chcesz warunków licencji ODbL.</p>
+  <pre><code>{'Dane: <a href="https://otwarteschroniska.org.pl">otwarteschroniska.org.pl</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC-BY 4.0</a>)'}</code></pre>
+  <p>Jeśli pokazujesz współrzędne, dodaj podpis z pliku licencji:</p>
+  <pre><code>{GEO_ATTRIBUTION}</code></pre>
+  <p>Punkty z <code>geo_zrodlo: "osm"</code> możesz pominąć, jeśli nie chcesz warunków licencji ODbL.</p>
 
   <h2 id="kontakt">Kontakt</h2>
   <p>Błędy API zgłaszaj w <a href="https://github.com/Lechr11/otwarteschroniska/issues" rel="external">zgłoszeniach na GitHubie</a>. Korekty danych wysyłaj mailem na <a href="mailto:kontakt@otwarteschroniska.org.pl?subject=Korekta+danych">kontakt@otwarteschroniska.org.pl</a> albo szablonem „Data correction” na GitHubie. Odpowiadamy w ciągu 7 dni.</p>

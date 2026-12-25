@@ -62,7 +62,7 @@ export default function Playground() {
     : '';
   const truncated = responseText.length > 2000;
   const displayText = truncated
-    ? responseText.slice(0, 2000) + '\n\n… (skrócone; pełna odpowiedź pod adresem powyżej)'
+    ? responseText.slice(0, 2000) + '\n\n… (skrócone, pełną odpowiedź zobaczysz pod adresem powyżej)'
     : responseText;
 
   return (

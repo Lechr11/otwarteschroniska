@@ -22,7 +22,7 @@ const FIELDS = ['adres', 'kod_pocztowy', 'miasto', 'telefon', 'email', 'www'];
 <Layout title="Jakość danych | otwarteschroniska.org.pl" description="Jak liczymy data_quality_score, czyli kompletność kontaktu i adresu schroniska, w skali od 0 do 1.">
   <h1>Jakość danych</h1>
 
-  <p>Każdy rekord ma pole <code>data_quality_score</code> z wartością od 0.0 do 1.0. Pokazuje, jak kompletny jest kontakt i adres schroniska. O tym, czy dane są pewne, mówią inne pola.</p>
+  <p>Każdy rekord ma pole <code>data_quality_score</code> z wartością od 0.0 do 1.0. Wartość mówi o kompletności kontaktu i adresu schroniska.</p>
 
   <h2>Jak liczymy wynik</h2>
   <p>Sprawdzamy sześć pól: {FIELDS.map((f, i) => (<Fragment><code>{f}</code>{i < FIELDS.length - 2 ? ', ' : i === FIELDS.length - 2 ? ' i ' : ''}</Fragment>))}. Schronisko z czterema wypełnionymi polami dostaje <code>0.67</code>, a z kompletem <code>1.0</code>. Wynik zaokrąglamy do dwóch miejsc po przecinku.</p>
