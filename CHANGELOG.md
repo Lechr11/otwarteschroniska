@@ -12,7 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version
 - 234 records (`total_shelters` counts all records): 212 active (this also includes small shelters and organisations), 10 closed, 3 merged, 9 unknown
 - Schema v2.0: `status` and `merged_into` are now published
 - New fields: `typ` (`schronisko` / `przytulisko` / `organizacja`), `aliases`, `podmiot_prowadzacy`, `kategorie_zwierzat`, `powiat`, `gmina`, `facebook`, `instagram`, `godziny_otwarcia`, `weryfikacja_data`, `confidence`, `single_source`, `manual_review_recommended`, `data_source_type`, `discovered_via`, `license`, `telefon_interwencyjny`, `vet_id`, `potwierdzenie`, `pochodzenie`, `geo_zrodlo`, `geo_dokladnosc`, `adopcje_url`, `wolontariat_url`, `wsparcie_url`, `krs`, `gminy_obslugiwane`, `strona_stan`
-- `pochodzenie`: source label, URL (may be `null`) and date for each field
+- `pochodzenie`: source label, URL (may be `null`) and date, only for fields whose source is known; missing key = source not described
 - Coordinates from GUGiK (PRG register, UUG service) and partly from OpenStreetMap, with `geo_zrodlo` on every point. Attribution: "Współrzędne: Główny Urząd Geodezji i Kartografii (Państwowy Rejestr Granic, usługa UUG), przeliczone na WGS 84; część punktów: © OpenStreetMap contributors, dane na licencji ODbL, https://www.openstreetmap.org/copyright". The CC-BY 4.0 licence of this dataset does not change the ODbL terms that apply to points with geo_zrodlo "osm".
 
 ### Changed

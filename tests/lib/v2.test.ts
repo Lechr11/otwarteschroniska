@@ -148,6 +148,22 @@ describe('schema.json and types.d.ts match the Zod schema', () => {
     expect(js.description).toContain(OSM_ATTRIBUTION);
   });
 
+  it('pochodzenie is described as partial (only fields with a known source; missing key = undescribed)', async () => {
+    const js = await loadJsonSchema();
+    expect(js.properties.pochodzenie.description).toContain('only for fields whose source is known');
+    expect(js.properties.pochodzenie.description).toContain('missing key = source not described');
+    const src = readFileSync(new URL('../../public/api/v1/types.d.ts', import.meta.url), 'utf8');
+    expect(src).toMatch(/\n\s+pochodzenie\?: Partial<Record<string, Pochodzenie>>;/);
+    const docs = [
+      readFileSync(new URL('../../CHANGELOG.md', import.meta.url), 'utf8'),
+      readFileSync(new URL('../../src/pages/docs/changelog.astro', import.meta.url), 'utf8'),
+      readFileSync(new URL('../../src/pages/docs/schema.astro', import.meta.url), 'utf8'),
+    ];
+    for (const d of docs) {
+      expect(d).not.toMatch(/(for|of) each field|dla każdego pola|skąd pochodzi każde pole/);
+    }
+  });
+
   it('types.d.ts declares every ShelterSchema field in interface Shelter', () => {
     const src = readFileSync(new URL('../../public/api/v1/types.d.ts', import.meta.url), 'utf8');
     const body = src.slice(src.indexOf('export interface Shelter {'), src.indexOf('export interface MasterData'));

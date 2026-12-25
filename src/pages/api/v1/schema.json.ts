@@ -163,7 +163,7 @@ export const GET: APIRoute = () => {
           },
           required: ['zrodlo', 'url', 'stan_na'],
         },
-        description: 'Provenance per field: key = field name (e.g. "telefon"), value = { zrodlo, url, stan_na }.',
+        description: 'Provenance, only for fields whose source is known: key = field name (e.g. "telefon"), value = { zrodlo, url, stan_na }; missing key = source not described.',
       },
       geo_zrodlo: nullableEnum(
         GEO_ZRODLA,

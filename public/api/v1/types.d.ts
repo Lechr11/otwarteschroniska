@@ -130,8 +130,8 @@ export interface Shelter {
   vet_id?: string | null;
   /** Strongest current confirmation: official register or document, shelter website, none */
   potwierdzenie?: 'urzedowe' | 'strona' | 'brak';
-  /** Provenance per field: key = field name (e.g. "telefon") */
-  pochodzenie?: Record<string, Pochodzenie>;
+  /** Provenance, only for fields whose source is known: key = field name (e.g. "telefon"); missing key = source not described */
+  pochodzenie?: Partial<Record<string, Pochodzenie>>;
   /** Source of the coordinates: "gugik" (Head Office of Geodesy and Cartography, PRG register, UUG service, converted to WGS 84)
    *  or "osm" (© OpenStreetMap contributors, ODbL). null when geo is null.
    *  The CC-BY 4.0 licence of this dataset does not change the ODbL terms that apply to points with geo_zrodlo "osm". */
