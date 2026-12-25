@@ -46,6 +46,8 @@ const jsonLd = {
     },
   ],
   temporalCoverage: `${master.generated_at.slice(0, 10)}/..`,
+  dateModified: master.generated_at.slice(0, 10),
+  version: master.schema_version,
   keywords: [
     'animal shelters', 'Poland', 'open data', 'CC-BY 4.0',
     'schroniska dla zwierząt', 'adopcja zwierząt', 'API',

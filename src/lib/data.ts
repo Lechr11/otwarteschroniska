@@ -53,3 +53,17 @@ export function pluralPl(n: number, one: string, few: string, many: string): str
   const h = n % 100;
   return d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? few : many;
 }
+
+const MIESIACE_PL = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
+  'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+
+/** Data z danych (YYYY-MM-DD, także z godziną) jako „24 grudnia 2026”; zła wartość = błąd budowy. */
+export function formatDatePl(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  const mies = m ? Number(m[2]) : 0;
+  const dzien = m ? Number(m[3]) : 0;
+  if (!m || mies < 1 || mies > 12 || dzien < 1 || dzien > 31) {
+    throw new Error(`formatDatePl: niepoprawna data "${iso}"`);
+  }
+  return `${dzien} ${MIESIACE_PL[mies - 1]} ${m[1]}`;
+}

@@ -8,13 +8,14 @@ import Snippet from '../components/Snippet.astro';
 import CoverageChart from '../components/CoverageChart.astro';
 import DatasetJsonLd from '../components/DatasetJsonLd.astro';
 import Playground from '../components/Playground.tsx';
-import { loadMasterData, countActive, getUniqueWojewodztwa, pluralPl } from '../lib/data';
+import { loadMasterData, countActive, getUniqueWojewodztwa, pluralPl, formatDatePl } from '../lib/data';
 
 const master = loadMasterData();
 const active = countActive();
 const wojCount = getUniqueWojewodztwa().length;
 const activeLabel = `${active} ${pluralPl(active, 'czynne schronisko', 'czynne schroniska', 'czynnych schronisk')}`;
 const totalLabel = `${master.total_shelters} ${pluralPl(master.total_shelters, 'rekord', 'rekordy', 'rekordów')}`;
+const dataDate = master.generated_at.slice(0, 10);
 const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa', 'województw')}`;
 ---
 
@@ -32,6 +33,9 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     </p>
     <p class="lead-note">
       Liczba czynnych obejmuje też przytuliska i organizacje. Dane zawierają również wpisy zamknięte, połączone i niepotwierdzone, każdy z polem <code>status</code>.
+    </p>
+    <p class="lead-note data-date">
+      Stan danych: <time datetime={dataDate}>{formatDatePl(dataDate)}</time>. Poszczególne wpisy sprawdzano w różnych dniach, szczegóły w <a href="/docs/quality/">opisie jakości danych</a>.
     </p>
     <p class="hero-cta">
       <a href="/api/v1/shelters.json" class="btn">Pobierz dane (JSON)</a>
