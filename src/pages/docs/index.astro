@@ -1,18 +1,97 @@
 ---
+// src/pages/docs/index.astro
+// Dokumentacja: adresy API, przykładowa odpowiedź, błędy, cache, wersje, cytowanie, kontakt.
+// Liczby (rozmiar pliku, liczba rekordów, data) liczone z danych przy budowie.
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import { loadMasterData, loadShelters, getShelter, formatDatePl } from '../../lib/data';
+import { formatKb } from '../../lib/format';
+
+const master = loadMasterData();
+const shelters = loadShelters();
+const base = 'https://otwarteschroniska.org.pl/api/v1';
+const sizeAll = formatKb(new TextEncoder().encode(JSON.stringify(shelters, null, 2)).length);
+const exampleId = 'krotoszyn-ceglarska-11';
+const example = getShelter(exampleId);
+if (!example) throw new Error(`docs: brak rekordu przykładowego ${exampleId}`);
+const exampleJson = JSON.stringify(example, null, 2);
+const dataDate = formatDatePl(master.generated_at.slice(0, 10));
 ---
 
-<Layout title="Dokumentacja | otwarteschroniska.org.pl" description="Pełen opis jak używać otwartego API schronisk dla zwierząt.">
+<Layout title="Dokumentacja | otwarteschroniska.org.pl" description="Pełny opis tego, jak korzystać z otwartego API schronisk dla zwierząt: adresy, przykładowa odpowiedź, błędy, wersje i licencja.">
   <h1>Dokumentacja</h1>
-  <p>Pełen opis jak używać otwartego API schronisk dla zwierząt.</p>
+  <p>Pełny opis tego, jak korzystać z otwartego API schronisk dla zwierząt.</p>
 
   <ul>
-    <li><a href="/docs/schema/">Schema danych</a>, opis każdego pola w master.json</li>
-    <li><a href="/docs/quality/">Data Quality Score</a>, jak działa skala 0.0-1.0</li>
-    <li><a href="/docs/changelog/">Changelog</a>, historia wersji datasetu</li>
-    <li><a href="https://github.com/Lechr11/otwarteschroniska/blob/main/CONTRIBUTING.md" rel="external">CONTRIBUTING.md</a>, jak zgłaszać korekty / opt-out RODO</li>
+    <li><a href="/docs/schema/">Schemat danych</a>: opis każdego pola rekordu</li>
+    <li><a href="/docs/quality/">Jakość danych</a>: jak działa skala od 0 do 1</li>
+    <li><a href="/docs/changelog/">Historia zmian</a>: wersje zbioru</li>
+    <li><a href="https://github.com/Lechr11/otwarteschroniska/blob/main/CONTRIBUTING.md" rel="external">CONTRIBUTING.md</a>: jak zgłosić korektę albo usunięcie danych (RODO)</li>
   </ul>
+
+  <h2 id="adresy">Adresy API</h2>
+  <p>Wszystkie adresy zwracają JSON, nie wymagają klucza i działają z przeglądarki (CORS).</p>
+  <table>
+    <thead>
+      <tr><th>Adres</th><th>Co zwraca</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="/api/v1/manifest.json"><code>/api/v1/manifest.json</code></a></td><td>Opis zbioru: wersja, data danych, liczba rekordów, pokrycie pól, lista adresów</td></tr>
+      <tr><td><a href="/api/v1/shelters.json"><code>/api/v1/shelters.json</code></a></td><td>Wszystkie rekordy ({master.total_shelters}) jako tablica, ok. {sizeAll}</td></tr>
+      <tr><td><a href="/api/v1/shelters/wielkopolskie.json"><code>/api/v1/shelters/{'{wojewodztwo}'}.json</code></a></td><td>Rekordy jednego województwa (slug małymi literami bez polskich znaków, np. <code>wielkopolskie</code>, <code>lodzkie</code>)</td></tr>
+      <tr><td><a href={`/api/v1/shelters/by-id/${exampleId}.json`}><code>/api/v1/shelters/by-id/{'{id}'}.json</code></a></td><td>Jeden rekord według stałego <code>id</code></td></tr>
+      <tr><td><a href="/api/v1/schema.json"><code>/api/v1/schema.json</code></a></td><td>JSON Schema jednego rekordu (draft 2020-12)</td></tr>
+      <tr><td><a href="/api/v1/types.d.ts"><code>/api/v1/types.d.ts</code></a></td><td>Typy TypeScript (zapisz plik lokalnie i zaimportuj)</td></tr>
+    </tbody>
+  </table>
+  <p>Każdy adres zwraca rekordy we wszystkich statusach. Jeśli pokazujesz tylko czynne schroniska, filtruj po <code>status === "active"</code>.</p>
+  <p><code>schema.json</code> opisuje jeden rekord. Cały <code>shelters.json</code> sprawdzisz jako tablicę: <code>{'{ "type": "array", "items": { "$ref": "' + base + '/schema.json" } }'}</code>.</p>
+
+  <h2 id="przyklad">Przykładowa odpowiedź</h2>
+  <p>Rekord <a href={`/api/v1/shelters/by-id/${exampleId}.json`}><code>{exampleId}</code></a> w obecnej wersji danych:</p>
+  <pre><code>{exampleJson}</code></pre>
+  <p>Najważniejsze pola manifestu: <code>schema_version</code> (wersja danych), <code>generated_at</code> (data przygotowania danych, dziś {dataDate}), <code>total_shelters</code> (wszystkie rekordy, także nieczynne), <code>coverage</code> (procent wszystkich rekordów z wypełnionym telefonem, e-mailem, stroną www i współrzędnymi) oraz <code>endpoints</code> (adresy względne).</p>
+
+  <h2 id="bledy">Błędy</h2>
+  <p>Nieznane <code>id</code> albo slug województwa zwraca HTTP 404 z odpowiedzią tekstową (<code>text/plain</code>) zamiast JSON. Dlatego przed <code>response.json()</code> sprawdzaj <code>response.ok</code>.</p>
+
+  <h2 id="cache">Cache i limity</h2>
+  <p>Odpowiedzi mają nagłówek <code>Cache-Control: public, max-age=3600</code>, więc przeglądarka i serwery pośrednie trzymają je do godziny. Nie ma stronicowania ani limitu zapytań. Jeśli odpytujesz API często, sprawdzaj najpierw manifest albo wysyłaj nagłówek <code>If-None-Match</code> z wartością <code>ETag</code>: odpowiedź 304 znaczy, że plik się nie zmienił.</p>
+
+  <h2 id="wersje">Wersje i zmiany</h2>
+  <p>Adres <code>/api/v1/</code> zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w <a href="/docs/changelog/">historii zmian</a> co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał. Datę ostatniej aktualizacji podaje strona główna i pole <code>generated_at</code> w manifeście. O nowych wersjach dowiesz się, obserwując wydania (Releases) <a href="https://github.com/Lechr11/otwarteschroniska" rel="external">repozytorium na GitHubie</a>.</p>
+
+  <h2 id="cytowanie">Jak cytować</h2>
+  <p>Dane są na licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="external">CC BY 4.0</a>: możesz ich używać także komercyjnie, jeśli podasz źródło. Gotowy podpis:</p>
+  <pre><code>Dane pochodzą z otwarteschroniska.org.pl (CC-BY 4.0)</code></pre>
+  <p>W HTML:</p>
+  <pre><code>{'Dane: <a href="https://otwarteschroniska.org.pl">otwarteschroniska.org.pl</a> (CC BY 4.0)'}</code></pre>
+  <p>Jeśli pokazujesz współrzędne, dodaj: „Współrzędne: GUGiK; część punktów © OpenStreetMap contributors (ODbL)”. Punkty z <code>geo_zrodlo: "osm"</code> możesz pominąć, jeśli nie chcesz warunków licencji ODbL.</p>
+
+  <h2 id="kontakt">Kontakt</h2>
+  <p>Błędy API zgłaszaj w <a href="https://github.com/Lechr11/otwarteschroniska/issues" rel="external">zgłoszeniach na GitHubie</a>. Korekty danych wysyłaj mailem na <a href="mailto:kontakt@otwarteschroniska.org.pl?subject=Korekta+danych">kontakt@otwarteschroniska.org.pl</a> albo szablonem „Data correction” na GitHubie. Odpowiadamy w ciągu 7 dni.</p>
 
   <Footer slot="footer" />
 </Layout>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 600;
+    background: #f9f9f9;
+  }
+  pre {
+    max-height: 28rem;
+    overflow: auto;
+  }
+</style>

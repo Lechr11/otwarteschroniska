@@ -48,7 +48,7 @@ export default function Playground() {
       const json = await r.json();
       setData(json);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Unknown error');
+      setError(e instanceof Error ? e.message : 'Nieznany błąd');
       setData(null);
     } finally {
       setLoading(false);
@@ -62,7 +62,7 @@ export default function Playground() {
     : '';
   const truncated = responseText.length > 2000;
   const displayText = truncated
-    ? responseText.slice(0, 2000) + '\n\n... (skrócone, pełna odpowiedź pod URL endpointa)'
+    ? responseText.slice(0, 2000) + '\n\n… (skrócone; pełna odpowiedź pod adresem powyżej)'
     : responseText;
 
   return (
@@ -78,7 +78,7 @@ export default function Playground() {
       </label>
 
       <div className="endpoint-display">
-        <strong>Endpoint:</strong> <code>{endpoint}</code>
+        <strong>Adres:</strong> {woj ? (<a href={`${DISPLAY_API}/shelters/${woj}.json`} target="_blank" rel="noopener"><code>{endpoint}</code></a>) : (<code>{endpoint}</code>)}
       </div>
 
       <div className="response-area">
@@ -87,7 +87,7 @@ export default function Playground() {
         {data ? (
           <pre>{displayText}</pre>
         ) : !loading && !error ? (
-          <p className="muted">Wybierz województwo aby zobaczyć odpowiedź API.</p>
+          <p className="muted">Wybierz województwo, żeby zobaczyć odpowiedź API.</p>
         ) : null}
       </div>
 

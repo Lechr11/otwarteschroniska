@@ -24,21 +24,26 @@ const apiBase = 'https://otwarteschroniska.org.pl/api/v1';  // post-domain swap 
 
 const snippets = {
   curl: `# Czynne schroniska w jednym mieście (dane zawierają też wpisy zamknięte i połączone)
-curl ${apiBase}/shelters.json | jq '.[] | select(.status == "active" and .miasto == "Wrocław")'`,
-  js: `// W przeglądarce (konsola, <script type="module">) albo Node 18+ jako plik .mjs
+# Wymaga jq (https://jqlang.org)
+curl -s ${apiBase}/shelters.json | jq '.[] | select(.status == "active" and .miasto == "Wrocław") | {id, nazwa, adres, telefon}'`,
+  js: `// W przeglądarce (<script type="module">) albo w Node 20+ jako plik .mjs
 const r = await fetch('${apiBase}/shelters.json');
+if (!r.ok) throw new Error(\`HTTP \${r.status}\`);
 const shelters = await r.json();
 const czynne = shelters.filter((s) => s.status === 'active');
 console.log(\`Czynne: \${czynne.length} z \${shelters.length} rekordów\`);`,
   python: `# Wymaga: pip install requests
 import requests
-shelters = requests.get('${apiBase}/shelters.json').json()
+r = requests.get('${apiBase}/shelters.json', timeout=30)
+r.raise_for_status()
+shelters = r.json()
 czynne = [s for s in shelters if s['status'] == 'active']
 print(f"Czynne: {len(czynne)} z {len(shelters)} rekordów")
-# Czynne z emailem:
-with_email = [s for s in czynne if s.get('email')]`,
-  node: `// Node.js 20+ (wbudowany fetch), zapisz jako plik .mjs
+with_email = [s for s in czynne if s.get('email')]
+print(f"Z adresem e-mail: {len(with_email)}")`,
+  node: `// Node 20+ (wbudowany fetch), zapisz jako plik .mjs
 const r = await fetch('${apiBase}/shelters.json');
+if (!r.ok) throw new Error(\`HTTP \${r.status}\`);
 const data = (await r.json()).filter((s) => s.status === 'active');
 const byWoj = data.reduce((acc, s) => {
   acc[s.wojewodztwo] = (acc[s.wojewodztwo] || 0) + 1;

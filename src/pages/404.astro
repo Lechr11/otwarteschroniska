@@ -5,40 +5,40 @@ import Footer from '../components/Footer.astro';
 
 <Layout
   title="404 · Nie znaleziono | otwarteschroniska.org.pl"
-  description="Strona lub endpoint nie istnieje."
+  description="Pod tym adresem nie ma strony ani pliku API."
 >
   <section class="page-404">
     <p class="status-404"><span class="code">404</span> Nie znaleziono</p>
     <h1>Tej strony tu nie ma</h1>
     <p class="lead">
-      Adres który wpisałeś nie istnieje. Poniżej kilka sugestii.
+      Pod tym adresem nie ma strony. Spróbuj jednego z miejsc poniżej.
     </p>
 
     <div class="suggestions">
       <a href="/" class="suggestion">
         <span class="suggestion-label">Strona główna</span>
-        <span class="suggestion-desc">Live playground + 4 snippety + dokumentacja</span>
+        <span class="suggestion-desc">Przykład na żywo, przykłady kodu i dokumentacja</span>
         <span class="suggestion-arrow" aria-hidden="true">→</span>
       </a>
       <a href="/api/v1/manifest.json" class="suggestion">
-        <span class="suggestion-label">API manifest</span>
-        <span class="suggestion-desc">Lista wszystkich endpointów + coverage stats</span>
+        <span class="suggestion-label">Manifest API</span>
+        <span class="suggestion-desc">Lista wszystkich adresów API i pokrycie danych</span>
         <span class="suggestion-arrow" aria-hidden="true">→</span>
       </a>
       <a href="/docs/" class="suggestion">
         <span class="suggestion-label">Dokumentacja</span>
-        <span class="suggestion-desc">Schema, quality score, changelog</span>
+        <span class="suggestion-desc">Adresy API, schemat danych, jakość, historia zmian</span>
         <span class="suggestion-arrow" aria-hidden="true">→</span>
       </a>
       <a href="https://github.com/Lechr11/otwarteschroniska/issues/new" rel="external" class="suggestion">
         <span class="suggestion-label">Zgłoś błąd</span>
-        <span class="suggestion-desc">GitHub Issues, broken link, missing docs</span>
+        <span class="suggestion-desc">Zgłoszenie na GitHubie: zepsuty link albo brak w dokumentacji</span>
         <span class="suggestion-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
 
     <p class="hint muted">
-      Próbujesz <code>/api/v1/...</code>? Sprawdź <a href="/api/v1/manifest.json">manifest</a>.
+      Szukasz pliku z <code>/api/v1/</code>? Listę adresów podaje <a href="/api/v1/manifest.json">manifest</a>.
     </p>
   </section>
 

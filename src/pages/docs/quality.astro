@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import { loadMasterData, loadShelters } from '../../lib/data';
+import { formatPctPl } from '../../lib/format';
 
 // Rozkład liczony z danych przy budowie (bez liczb wpisanych na stałe).
 const master = loadMasterData();
@@ -18,32 +19,34 @@ const max = total ? Math.max(...scores) : 0;
 const FIELDS = ['adres', 'kod_pocztowy', 'miasto', 'telefon', 'email', 'www'];
 ---
 
-<Layout title="Data Quality Score | otwarteschroniska.org.pl" description="Jak działa skala data_quality_score 0.0-1.0.">
-  <h1>Data Quality Score</h1>
+<Layout title="Jakość danych | otwarteschroniska.org.pl" description="Jak liczymy data_quality_score, czyli kompletność kontaktu i adresu schroniska, w skali od 0 do 1.">
+  <h1>Jakość danych</h1>
 
-  <p>Każdy rekord ma <code>data_quality_score</code> w skali <strong>0.0-1.0</strong>: to <strong>udział wypełnionych pól kontaktu i adresu</strong>. Wynik mówi, ile danych mamy, a nie jak pewne one są.</p>
+  <p>Każdy rekord ma pole <code>data_quality_score</code> z wartością od 0.0 do 1.0. Pokazuje, jak kompletny jest kontakt i adres schroniska. O tym, czy dane są pewne, mówią inne pola.</p>
 
-  <h2>Jak score jest obliczany</h2>
-  <p>Liczymy, ile z {FIELDS.length} pól ma wartość: {FIELDS.map((f, i) => (<Fragment><code>{f}</code>{i < FIELDS.length - 1 ? ', ' : ''}</Fragment>))}. Wynik to liczba wypełnionych pól podzielona przez {FIELDS.length}, zaokrąglona do 2 miejsc po przecinku (np. 4 z 6 pól = <code>0.67</code>).</p>
-  <p>Pewność danych opisują inne pola: <code>potwierdzenie</code>, <code>confidence</code>, <code>weryfikacja_data</code> i <code>pochodzenie</code> (patrz <a href="/docs/schema/">Schema danych</a>).</p>
+  <h2>Jak liczymy wynik</h2>
+  <p>Sprawdzamy sześć pól: {FIELDS.map((f, i) => (<Fragment><code>{f}</code>{i < FIELDS.length - 2 ? ', ' : i === FIELDS.length - 2 ? ' i ' : ''}</Fragment>))}. Schronisko z czterema wypełnionymi polami dostaje <code>0.67</code>, a z kompletem <code>1.0</code>. Wynik zaokrąglamy do dwóch miejsc po przecinku.</p>
+  <p>Pewność danych opisują pola <code>potwierdzenie</code>, <code>confidence</code>, <code>weryfikacja_data</code> i <code>pochodzenie</code> (zobacz <a href="/docs/schema/">schemat danych</a>).</p>
 
-  <h2>Rozkład v{master.schema_version}</h2>
-  <p>Wszystkie rekordy ({total}), także zamknięte i połączone:</p>
+  <h2>Rozkład w wersji {master.schema_version}</h2>
+  <p>Wszystkie rekordy ({total}), także zamknięte, połączone i niepotwierdzone:</p>
   <table>
     <thead>
-      <tr><th>Score</th><th>Rekordy</th><th>%</th></tr>
+      <tr><th>Wynik</th><th>Rekordy</th><th>Udział</th></tr>
     </thead>
     <tbody>
       {rows.map(([score, n]) => (
-        <tr><td>{score.toFixed(2)}</td><td>{n}</td><td>{pct(n)}%</td></tr>
+        <tr><td>{score.toFixed(2)}</td><td>{n}</td><td>{formatPctPl(pct(n))}</td></tr>
       ))}
     </tbody>
   </table>
-  <p><strong>AVG: {avg.toFixed(2)} · MIN: {min.toFixed(2)} · MAX: {max.toFixed(2)}</strong></p>
+  <p><strong>Średnia {avg.toFixed(2)} · minimum {min.toFixed(2)} · maksimum {max.toFixed(2)}</strong></p>
 
-  <h2>Filtrowanie po quality</h2>
-  <p>Przykład: czynne schroniska z co najmniej 4 z 6 pól kontaktu i adresu:</p>
-  <pre><code>{`const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
+  <h2>Filtrowanie po jakości danych</h2>
+  <p>Przykład: czynne schroniska z co najmniej czterema z sześciu pól kontaktu i adresu.</p>
+  <pre><code>{`// W przeglądarce (<script type="module">) albo w Node 20+ jako plik .mjs
+const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
+if (!r.ok) throw new Error(\`HTTP \${r.status}\`);
 const shelters = await r.json();
 const top = shelters.filter((s) => s.status === 'active' && (s.data_quality_score ?? 0) >= 0.67);
 console.log(\`\${top.length} czynnych schronisk z dobrym pokryciem danych\`);`}</code></pre>
