@@ -3,14 +3,20 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { MasterDataSchema, ShelterSchema } from '../../src/schemas/shelter';
-import { countByStatus, countActive, loadShelters, pluralPl } from '../../src/lib/data';
+import { countByStatus, countActive, getUniqueWojewodztwa, loadShelters, pluralPl } from '../../src/lib/data';
 import { GET as schemaGet } from '../../src/pages/api/v1/schema.json.ts';
+import { GET as sheltersGet } from '../../src/pages/api/v1/shelters.json.ts';
+import { GET as wojGet } from '../../src/pages/api/v1/shelters/[wojewodztwo].json.ts';
+import { GET as byIdGet } from '../../src/pages/api/v1/shelters/by-id/[slug].json.ts';
 import data from '../../src/data/master.json';
 
 const OSM_ATTRIBUTION =
   'Współrzędne: Główny Urząd Geodezji i Kartografii (Państwowy Rejestr Granic, usługa UUG), przeliczone na WGS 84; część punktów: © OpenStreetMap contributors, dane na licencji ODbL, https://www.openstreetmap.org/copyright';
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
+
+// Pola z master.json, których ta wersja API nie publikuje (decyzja 2026-12-25: wartości bez źródła).
+const WITHHELD = ['kategorie_zwierzat'];
 
 async function loadJsonSchema(): Promise<any> {
   const res = await (schemaGet as any)({});
@@ -25,9 +31,33 @@ describe('master.json v2', () => {
     expect(parsed.schema_version).toBe('2.0');
   });
 
-  it('parsing keeps every field of every record (nothing stripped)', () => {
+  it('parsing keeps every field of every record except the withheld ones', () => {
     const parsed = MasterDataSchema.parse(data);
-    expect(parsed.shelters).toEqual((data as any).shelters);
+    const expected = (data as any).shelters.map((s: any) => {
+      const r = { ...s };
+      for (const k of WITHHELD) delete r[k];
+      return r;
+    });
+    expect(parsed.shelters).toEqual(expected);
+  });
+
+  it('kategorie_zwierzat is withheld: present in master.json, absent from every parsed record', () => {
+    expect((data as any).shelters.some((s: any) => 'kategorie_zwierzat' in s)).toBe(true);
+    expect(loadShelters().filter((s) => 'kategorie_zwierzat' in s).length).toBe(0);
+  });
+
+  it('API endpoints (shelters.json, wojewodztwo, by-id) do not publish kategorie_zwierzat', async () => {
+    const all = await (sheltersGet as any)({}).json();
+    expect(all.length).toBe(234);
+    expect(all.filter((s: any) => 'kategorie_zwierzat' in s).length).toBe(0);
+    for (const woj of getUniqueWojewodztwa()) {
+      const list = await (wojGet as any)({ params: { wojewodztwo: woj } }).json();
+      expect(list.filter((s: any) => 'kategorie_zwierzat' in s).length, woj).toBe(0);
+    }
+    for (const s of loadShelters()) {
+      const rec = await (byIdGet as any)({ params: { slug: s.id } }).json();
+      expect('kategorie_zwierzat' in rec, s.id).toBe(false);
+    }
   });
 
   it('every parsed record has status', () => {
@@ -161,6 +191,22 @@ describe('schema.json and types.d.ts match the Zod schema', () => {
     ];
     for (const d of docs) {
       expect(d).not.toMatch(/(for|of) each field|dla każdego pola|skąd pochodzi każde pole/);
+    }
+  });
+
+  it('kategorie_zwierzat is not described in schema.json, types.d.ts or the docs field lists', async () => {
+    const js = await loadJsonSchema();
+    expect(Object.keys(js.properties)).not.toContain('kategorie_zwierzat');
+    expect(Object.keys(ShelterSchema.shape)).not.toContain('kategorie_zwierzat');
+    const types = readFileSync(new URL('../../public/api/v1/types.d.ts', import.meta.url), 'utf8');
+    expect(types).not.toContain('kategorie_zwierzat');
+    const schemaDoc = readFileSync(new URL('../../src/pages/docs/schema.astro', import.meta.url), 'utf8');
+    expect(schemaDoc).not.toContain('kategorie_zwierzat');
+    for (const f of ['../../CHANGELOG.md', '../../src/pages/docs/changelog.astro']) {
+      const src = readFileSync(new URL(f, import.meta.url), 'utf8');
+      const newFields = src.split('\n').find((l) => /New fields:|Nowe pola:/.test(l)) ?? '';
+      expect(newFields, f).not.toBe('');
+      expect(newFields, f).not.toContain('kategorie_zwierzat');
     }
   });
 

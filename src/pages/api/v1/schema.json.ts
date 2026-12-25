@@ -47,11 +47,6 @@ export const GET: APIRoute = () => {
         enum: [...TYPY],
         description: 'Kind of entry: "schronisko" (animal shelter), "przytulisko" (small shelter), "organizacja" (an organisation, e.g. a foundation or association).',
       },
-      kategorie_zwierzat: {
-        type: 'array',
-        items: { type: 'string' },
-        description: 'Animal categories: "psy" (dogs), "koty" (cats), "inne" (other). Empty array = unknown.',
-      },
       wojewodztwo: {
         type: 'string',
         enum: [

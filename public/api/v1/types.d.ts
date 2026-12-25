@@ -65,8 +65,6 @@ export interface Shelter {
   podmiot_prowadzacy?: string | null;
   /** Kind of entry */
   typ?: ShelterTyp;
-  /** Animal categories: "psy" (dogs), "koty" (cats), "inne" (other). Empty = unknown */
-  kategorie_zwierzat?: string[];
   /** Voivodeship (administrative region) */
   wojewodztwo: Wojewodztwo;
   /** County (powiat), if known */

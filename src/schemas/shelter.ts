@@ -1,6 +1,7 @@
 // src/schemas/shelter.ts
 // Zod schema dla rekordu schroniska + master.json (top-level package), schema_version 2.0.
-// Każde pole rekordu v2 jest tu wymienione: z.object wycina pola, których nie zna, więc brak pola = brak go w API.
+// Każde publikowane pole rekordu v2 jest tu wymienione: z.object wycina pola, których nie zna, więc brak pola = brak go w API.
+// Celowo pominięte (wycinane z API): kategorie_zwierzat — wartości bez źródła, wróci z następną wersją bazy (decyzja 2026-12-25).
 // Zamknięte spisy wartości to enumy: literówka w danych wywraca budowę zamiast trafić do API.
 // Ręczny opis tych pól: src/pages/api/v1/schema.json.ts i public/api/v1/types.d.ts (test pilnuje zgodności kluczy).
 
@@ -43,7 +44,6 @@ export const ShelterSchema = z.object({
   nazwa: z.string().min(1),
   podmiot_prowadzacy: z.string().nullable().optional(),
   typ: z.enum(TYPY).optional(),
-  kategorie_zwierzat: z.array(z.string()).optional(),
   wojewodztwo: z.string().min(1),
   powiat: z.string().nullable().optional(),
   gmina: z.string().nullable().optional(),

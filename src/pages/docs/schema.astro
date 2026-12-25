@@ -33,7 +33,7 @@ const nonAsciiIds = shelters.filter((s) => /[^\x00-\x7F]/.test(s.id)).length;
   <ul>
     <li><code>typ</code>, <code>schronisko</code>, <code>przytulisko</code> albo <code>organizacja</code> (np. fundacja albo stowarzyszenie)</li>
     <li><code>merged_into</code>, przy <code>status: "merged"</code> <code>id</code> rekordu, z którym wpis połączono (zawsze istniejący rekord); w pozostałych <code>null</code></li>
-    <li><code>aliases</code>, inne nazwy; <code>podmiot_prowadzacy</code>, prowadzący (np. gmina); <code>kategorie_zwierzat</code>, <code>psy</code> / <code>koty</code> / <code>inne</code> (pusta lista = nie wiemy)</li>
+    <li><code>aliases</code>, inne nazwy; <code>podmiot_prowadzacy</code>, prowadzący (np. gmina)</li>
     <li><code>powiat</code>, <code>gmina</code>, <code>kod_pocztowy</code> (format <code>XX-XXX</code>), <code>adres</code> (ulica i numer)</li>
     <li><code>telefon</code>, <code>telefon_dodatkowy</code>, <code>telefon_interwencyjny</code>, numery telefonów</li>
     <li><code>godziny</code> i <code>godziny_otwarcia</code>, godziny otwarcia (free-form, ta sama wartość w obu polach)</li>
