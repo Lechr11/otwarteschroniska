@@ -40,7 +40,8 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   </Fragment>
 
   <section class="hero">
-    <p class="status-badge"><span class="dot" aria-hidden="true"></span> API działa · wersja danych {master.schema_version}</p>
+    <p class="status-badge"><span class="dot" aria-hidden="true"></span> <span>API działa · wersja danych {master.schema_version}<span class="sb-data"> · stan na <time datetime={dataDate}>{formatDatePl(dataDate)}</time></span></span></p>
+    <p class="status-data">Stan danych na <time datetime={dataDate}>{formatDatePl(dataDate)}</time></p>
     <h1>Otwarte API schronisk dla zwierząt w Polsce</h1>
     <p class="lead">
       <strong>{activeLabel}</strong> · {totalLabel} · {wojLabel} · Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC-BY 4.0</a>
@@ -58,7 +59,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
       Liczba czynnych obejmuje też przytuliska i organizacje. Dane zawierają również wpisy zamknięte, połączone i niepotwierdzone. Każdy wpis ma pole <code>status</code>.
     </p>
     <p class="lead-note data-date">
-      Stan danych: <time datetime={dataDate}>{formatDatePl(dataDate)}</time>. Poszczególne wpisy sprawdzano w różnych dniach, szczegóły w <a href="/docs/quality/">opisie jakości danych</a>.
+      Poszczególne wpisy sprawdzano w różnych dniach, szczegóły w <a href="/docs/quality/">opisie jakości danych</a>.
     </p>
   </section>
 
@@ -140,6 +141,14 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   }
   .hero h1 {
     margin: 0.4em 0;
+  }
+  .status-data { display: none; }
+  @media (max-width: 360px) {
+    .hero .status-badge { font-size: 0.72rem; white-space: nowrap; padding-left: 0.7rem; padding-right: 0.7rem; }
+  }
+  @media (max-width: 560px) {
+    .status-badge .sb-data { display: none; }
+    .status-data { display: block; margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--color-muted); }
   }
   .status-badge {
     display: inline-flex;
