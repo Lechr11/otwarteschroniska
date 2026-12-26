@@ -30,6 +30,10 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     <p class="lead">
       <strong>{activeLabel}</strong> · {totalLabel} · {wojLabel} · Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC-BY 4.0</a>
     </p>
+    <p class="hero-cta">
+      <a href="/api/v1/shelters.json" class="btn">Pobierz dane (JSON)</a>
+      <a href="/api/v1/schema.json" class="btn btn-secondary">JSON Schema</a>
+    </p>
     <aside class="pomagaj-box" aria-labelledby="pomagaj-box-title">
       <p class="pomagaj-box-title" id="pomagaj-box-title">Nie programujesz, a chcesz pomóc schronisku?</p>
       <p class="pomagaj-box-text">Skopiuj gotowe polecenie do ChatGPT albo Claude. Czat znajdzie schronisko blisko Ciebie i pomoże napisać wiadomość, post albo plan zbiórki.</p>
@@ -40,10 +44,6 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     </p>
     <p class="lead-note data-date">
       Stan danych: <time datetime={dataDate}>{formatDatePl(dataDate)}</time>. Poszczególne wpisy sprawdzano w różnych dniach, szczegóły w <a href="/docs/quality/">opisie jakości danych</a>.
-    </p>
-    <p class="hero-cta">
-      <a href="/api/v1/shelters.json" class="btn">Pobierz dane (JSON)</a>
-      <a href="/api/v1/schema.json" class="btn btn-secondary">JSON Schema</a>
     </p>
   </section>
 
@@ -171,11 +171,11 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     max-width: 640px;
   }
   .pomagaj-box {
-    margin: 1.75rem auto 0.5rem;
+    margin: 1.75rem auto 1.25rem;
     max-width: 40rem;
     padding: 1.25rem 1.5rem;
-    background: #fef3c7;
-    border: 2px solid #d97706;
+    background: #fff3ee;
+    border: 2px solid #ff4823;
     border-radius: 12px;
     text-align: center;
   }
@@ -192,19 +192,24 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   .pomagaj-box-btn {
     display: inline-block;
     padding: 0.75rem 1.5rem;
-    background: #b45309;
-    color: #ffffff;
+    background: #ff4823;
+    color: #1a1a1a;
     font-weight: 700;
     text-decoration: none;
     border-radius: 8px;
   }
   .pomagaj-box-btn:hover,
   .pomagaj-box-btn:focus-visible {
-    background: #92400e;
+    background: #1a1a1a;
+    color: #ffffff;
   }
   .pomagaj-box-btn:focus-visible {
     outline: 3px solid #1a1a1a;
     outline-offset: 2px;
+  }
+  @media (max-width: 480px) {
+    .hero .hero-cta { gap: 0.75rem; flex-wrap: nowrap; }
+    .hero-cta .btn { padding: 0.7rem 0.9rem; font-size: 0.9rem; white-space: nowrap; }
   }
   .hero-cta {
     margin: 1.5rem 0;
