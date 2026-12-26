@@ -16,7 +16,7 @@ import Footer from '../components/Footer.astro';
 
     <div class="suggestions">
       <a href="/pomagaj/" class="suggestion help-card">
-        <span class="suggestion-label"><span class="help-dot" aria-hidden="true"></span>Chcesz pomóc schronisku?</span>
+        <span class="suggestion-label"><span class="help-dot" aria-hidden="true"></span>Pomóż schronisku</span>
         <span class="suggestion-desc">Gotowe polecenia do ChatGPT i Claude</span>
         <span class="suggestion-arrow" aria-hidden="true">→</span>
       </a>
@@ -76,8 +76,9 @@ import Footer from '../components/Footer.astro';
   }
   .page-404 .lead {
     color: var(--color-muted);
-    margin: 0.5em 0 2rem;
+    margin: 0.5em auto 2rem;
   }
+  .page-404 > p { margin-left: auto; margin-right: auto; }
   .suggestion.help-card {
     grid-column: 1 / -1;
     border-color: var(--color-help);

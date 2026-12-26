@@ -99,7 +99,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     <h2>Co dalej?</h2>
     <div class="next-cards">
       <a href="/pomagaj/" class="next-card help-card">
-        <span class="next-card-label"><span class="help-dot" aria-hidden="true"></span>Pomóż schronisku bez programowania</span>
+        <span class="next-card-label"><span class="help-dot" aria-hidden="true"></span>Pomóż schronisku</span>
         <span class="next-card-desc">Gotowe polecenia do ChatGPT i Claude</span>
         <span class="next-card-arrow" aria-hidden="true">→</span>
       </a>
@@ -316,6 +316,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     background: white;
   }
+  .hero > p { margin-left: auto; margin-right: auto; }
   .next-card.help-card {
     grid-column: 1 / -1;
     border-color: var(--color-help);
