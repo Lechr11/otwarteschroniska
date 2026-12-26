@@ -37,7 +37,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     <aside class="pomagaj-box" aria-labelledby="pomagaj-box-title">
       <p class="pomagaj-box-title" id="pomagaj-box-title">Nie programujesz, a chcesz pomóc schronisku?</p>
       <p class="pomagaj-box-text">Skopiuj gotowe polecenie do ChatGPT albo Claude. Czat znajdzie schronisko blisko Ciebie i pomoże napisać wiadomość, post albo plan zbiórki.</p>
-      <a href="/pomagaj/" class="pomagaj-box-btn">Zobacz gotowe polecenia →</a>
+      <a href="/pomagaj/" class="pomagaj-box-btn">Zobacz gotowe polecenia <span aria-hidden="true">→</span></a>
     </aside>
     <p class="lead-note">
       Liczba czynnych obejmuje też przytuliska i organizacje. Dane zawierają również wpisy zamknięte, połączone i niepotwierdzone. Każdy wpis ma pole <code>status</code>.
@@ -200,6 +200,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   }
   .pomagaj-box-btn:hover,
   .pomagaj-box-btn:focus-visible {
+    opacity: 1;
     background: #1a1a1a;
     color: #ffffff;
   }
@@ -208,8 +209,15 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     outline-offset: 2px;
   }
   @media (max-width: 480px) {
-    .hero .hero-cta { gap: 0.75rem; flex-wrap: nowrap; }
+    .hero { display: flex; flex-direction: column; align-items: center; }
+    .hero h1 { font-size: 2.1rem; }
+    .hero .hero-cta { order: 1; gap: 0.75rem; flex-wrap: nowrap; }
+    .hero .lead-note { order: 2; }
+    .hero .pomagaj-box { margin-top: 1rem; margin-bottom: 0; }
     .hero-cta .btn { padding: 0.7rem 0.9rem; font-size: 0.9rem; white-space: nowrap; }
+  }
+  @media (max-width: 360px) {
+    .hero .hero-cta { flex-wrap: wrap; }
   }
   .hero-cta {
     margin: 1.5rem 0;
