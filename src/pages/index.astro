@@ -20,7 +20,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
 
 <Layout
   title="Otwarte API schronisk dla zwierząt w Polsce | otwarteschroniska.org.pl"
-  description={`${activeLabel} (także przytuliska i organizacje) · ${totalLabel} · ${wojLabel} · CC-BY 4.0 · Pierwsze otwarte API schronisk dla zwierząt w Polsce`}
+  description={`${activeLabel} (także przytuliska i organizacje) · ${totalLabel} · ${wojLabel} · CC BY 4.0 · Pierwsze otwarte API schronisk dla zwierząt w Polsce`}
 >
   <DatasetJsonLd slot="head" />
   <Fragment slot="head">
@@ -42,9 +42,9 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   <section class="hero">
     <p class="status-badge"><span class="dot" aria-hidden="true"></span> <span>API działa · wersja danych {master.schema_version}<span class="sb-data"> · stan na <time datetime={dataDate}>{formatDatePl(dataDate)}</time></span></span></p>
     <p class="status-data">Stan danych na <time datetime={dataDate}>{formatDatePl(dataDate)}</time></p>
-    <h1>Otwarte API schronisk dla zwierząt w Polsce</h1>
+    <h1>Otwarte API schronisk dla zwierząt w&nbsp;Polsce</h1>
     <p class="lead">
-      <strong>{activeLabel}</strong> · {totalLabel} · {wojLabel} · Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC-BY 4.0</a>
+      <strong>{activeLabel}</strong> · {totalLabel} · {wojLabel} · Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC BY 4.0</a>
     </p>
     <p class="hero-cta">
       <a href="/api/v1/shelters.json" class="btn">Pobierz dane (JSON)</a>
@@ -98,6 +98,11 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   <section class="section">
     <h2>Co dalej?</h2>
     <div class="next-cards">
+      <a href="/pomagaj/" class="next-card help-card">
+        <span class="next-card-label"><span class="help-dot" aria-hidden="true"></span>Pomóż schronisku bez programowania</span>
+        <span class="next-card-desc">Gotowe polecenia do ChatGPT i Claude</span>
+        <span class="next-card-arrow" aria-hidden="true">→</span>
+      </a>
       <a href="/docs/" class="next-card">
         <span class="next-card-label">Pełna dokumentacja</span>
         <span class="next-card-desc">Adresy API, schemat danych, jakość, historia zmian</span>
@@ -200,7 +205,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     padding: 1.25rem 1.5rem;
     background: #fff3ee;
     border: 2px solid #ff4823;
-    border-radius: 12px;
+    border-radius: var(--r-box);
     text-align: center;
   }
   .pomagaj-box-title {
@@ -220,7 +225,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     color: #1a1a1a;
     font-weight: 700;
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: var(--r-ctl);
   }
   .pomagaj-box-btn:hover,
   .pomagaj-box-btn:focus-visible {
@@ -258,7 +263,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     text-decoration: none;
     border: 1px solid var(--color-accent);
     font-weight: 500;
-    border-radius: 4px;
+    border-radius: var(--r-ctl);
     transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   }
   .btn-secondary {
@@ -282,7 +287,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     font-size: 1.05rem;
     line-height: 1.7;
     color: var(--color-text);
-    max-width: 680px;
+    max-width: var(--text-width);
   }
   .mission .mission-close {
     margin-top: 1.5rem;
@@ -305,11 +310,25 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     column-gap: 0.5rem;
     padding: 1rem 1.25rem;
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: var(--r-ctl);
     text-decoration: none;
     color: var(--color-text);
     transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     background: white;
+  }
+  .next-card.help-card {
+    grid-column: 1 / -1;
+    border-color: var(--color-help);
+    background: #fff3ee;
+  }
+  .help-card .help-dot {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: var(--color-help);
+    vertical-align: 0.1em;
   }
   .next-card:hover {
     border-color: var(--color-text);

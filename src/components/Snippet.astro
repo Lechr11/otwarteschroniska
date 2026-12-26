@@ -77,11 +77,15 @@ console.table(byWoj);`,
 
   .tab-labels {
     display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
     gap: 0.25rem;
     border-bottom: 1px solid var(--color-border);
   }
   .tab-labels label {
     padding: 0.55rem 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     font-size: 0.85rem;
     font-family: var(--font-mono);

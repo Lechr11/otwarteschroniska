@@ -8,7 +8,7 @@ export const ODBL_NOTE_EN =
   'The CC-BY 4.0 licence of this dataset does not change the ODbL terms that apply to points with geo_zrodlo "osm".';
 
 export const ODBL_NOTE_PL =
-  'Licencja CC-BY 4.0 tego zbioru nie zmienia warunków licencji ODbL dla punktów z geo_zrodlo „osm”.';
+  'Licencja CC BY 4.0 tego zbioru nie zmienia warunków licencji ODbL dla punktów z geo_zrodlo „osm”.';
 
 /** Podpis współrzędnych razem ze zdaniem o ODbL: manifest.json i shelters.geojson. */
 export const COORDINATES_ATTRIBUTION = `${GEO_ATTRIBUTION}. ${ODBL_NOTE_EN}`;

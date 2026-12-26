@@ -32,7 +32,7 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
 
   <h2 id="adresy">Adresy API</h2>
   <p>Adresy nie wymagają klucza i działają z przeglądarki (CORS). Zwracają JSON, poza <code>shelters.csv</code> i <code>types.d.ts</code>.</p>
-  <table>
+  <div class="tabela"><table>
     <thead>
       <tr><th>Adres</th><th>Co zwraca</th></tr>
     </thead>
@@ -47,7 +47,7 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
       <tr><td><a href="/api/v1/schema.json"><code>/api/v1/schema.json</code></a></td><td>JSON Schema jednego rekordu (draft 2020-12)</td></tr>
       <tr><td><a href="/api/v1/types.d.ts"><code>/api/v1/types.d.ts</code></a></td><td>Typy TypeScript (zapisz plik lokalnie i zaimportuj)</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>Adresy z rekordami (<code>shelters.json</code>, <code>shelters.csv</code>, <code>shelters.geojson</code>, pliki województw i <code>by-id</code>) zwracają wpisy we wszystkich statusach. Jeśli pokazujesz tylko czynne schroniska, filtruj po <code>status === "active"</code>.</p>
   <p><code>schema.json</code> opisuje jeden rekord. Cały <code>shelters.json</code> sprawdzisz jako tablicę: <code>{'{ "type": "array", "items": { "$ref": "' + base + '/schema.json" } }'}</code>.</p>
 
@@ -76,10 +76,10 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
   <p>Adres <code>/api/v1/</code> zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w <a href="/docs/changelog/">historii zmian</a> co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał. Datę ostatniej aktualizacji podaje strona główna i pole <code>generated_at</code> w manifeście. Jeśli obserwujesz wydania (Releases) <a href="https://github.com/Lechr11/otwarteschroniska" rel="external">repozytorium na GitHubie</a>, dostaniesz powiadomienie o nowej wersji.</p>
 
   <h2 id="cytowanie">Jak cytować</h2>
-  <p>Dane są na licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="external">CC-BY 4.0</a>, więc możesz ich używać także komercyjnie, jeśli podasz źródło i licencję. Gotowy podpis:</p>
-  <pre><code>Dane pochodzą z otwarteschroniska.org.pl (CC-BY 4.0)</code></pre>
+  <p>Dane są na licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="external">CC BY 4.0</a>, więc możesz ich używać także komercyjnie, jeśli podasz źródło i licencję. Gotowy podpis:</p>
+  <pre><code>Dane pochodzą z otwarteschroniska.org.pl (CC BY 4.0)</code></pre>
   <p>W HTML:</p>
-  <pre><code>{'Dane: <a href="https://otwarteschroniska.org.pl">otwarteschroniska.org.pl</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC-BY 4.0</a>)'}</code></pre>
+  <pre><code>{'Dane: <a href="https://otwarteschroniska.org.pl">otwarteschroniska.org.pl</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>)'}</code></pre>
   <p>Jeśli pokazujesz współrzędne, dodaj podpis z pliku licencji:</p>
   <pre><code>{GEO_ATTRIBUTION}</code></pre>
   <p>Punkty z <code>geo_zrodlo: "osm"</code> możesz pominąć, jeśli nie chcesz warunków licencji ODbL.</p>
@@ -92,21 +92,6 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
 </Layout>
 
 <style>
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem 0;
-  }
-  th, td {
-    text-align: left;
-    padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: top;
-  }
-  th {
-    font-weight: 600;
-    background: #f9f9f9;
-  }
   pre {
     max-height: 28rem;
     overflow: auto;

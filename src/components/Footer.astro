@@ -1,5 +1,7 @@
 ---
 import { GEO_ATTRIBUTION, ODBL_NOTE_PL } from '../lib/attribution';
+const OSM_URL = 'https://www.openstreetmap.org/copyright';
+const geoPrzed = GEO_ATTRIBUTION.endsWith(OSM_URL) ? GEO_ATTRIBUTION.slice(0, -OSM_URL.length) : null;
 ---
 
 <footer class="site-footer">
@@ -9,11 +11,11 @@ import { GEO_ATTRIBUTION, ODBL_NOTE_PL } from '../lib/attribution';
   <p class="footer-meta">
     Prowadzi: <a href="https://prawnymarketing.pl/" rel="external">Lech Rudnicki</a>
     &middot; Pierwsza aplikacja: <a href="https://www.zatrzymajzegar.pl" rel="external">ZatrzymajZegar.pl</a>
-    &middot; Dane: <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC-BY 4.0</a>
+    &middot; Dane: <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC BY 4.0</a>
     &middot; <a href="mailto:kontakt@otwarteschroniska.org.pl">Kontakt</a>
   </p>
   <p class="footer-geo muted">
-    {GEO_ATTRIBUTION}. {ODBL_NOTE_PL}
+    {geoPrzed !== null ? (<>{geoPrzed}<a href={OSM_URL} rel="external">{OSM_URL}</a></>) : GEO_ATTRIBUTION}. {ODBL_NOTE_PL}
   </p>
   <p class="footer-built muted">
     <a href="https://github.com/Lechr11/otwarteschroniska" rel="external">Kod na GitHubie</a>

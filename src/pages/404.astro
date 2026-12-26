@@ -15,6 +15,11 @@ import Footer from '../components/Footer.astro';
     </p>
 
     <div class="suggestions">
+      <a href="/pomagaj/" class="suggestion help-card">
+        <span class="suggestion-label"><span class="help-dot" aria-hidden="true"></span>Chcesz pomóc schronisku?</span>
+        <span class="suggestion-desc">Gotowe polecenia do ChatGPT i Claude</span>
+        <span class="suggestion-arrow" aria-hidden="true">→</span>
+      </a>
       <a href="/" class="suggestion">
         <span class="suggestion-label">Strona główna</span>
         <span class="suggestion-desc">Przykład na żywo, przykłady kodu i dokumentacja</span>
@@ -56,12 +61,12 @@ import Footer from '../components/Footer.astro';
     gap: 0.5rem;
     padding: 0.35rem 0.85rem;
     margin: 0 0 1rem;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
+    background: #f5f5f5;
+    border: 1px solid var(--color-border);
     border-radius: 9999px;
     font-size: 0.8rem;
     font-family: var(--font-mono);
-    color: #b91c1c;
+    color: var(--color-muted);
   }
   .status-404 .code {
     font-weight: 600;
@@ -72,6 +77,20 @@ import Footer from '../components/Footer.astro';
   .page-404 .lead {
     color: var(--color-muted);
     margin: 0.5em 0 2rem;
+  }
+  .suggestion.help-card {
+    grid-column: 1 / -1;
+    border-color: var(--color-help);
+    background: #fff3ee;
+  }
+  .help-card .help-dot {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: var(--color-help);
+    vertical-align: 0.1em;
   }
   .suggestions {
     display: grid;
@@ -89,7 +108,7 @@ import Footer from '../components/Footer.astro';
     column-gap: 0.5rem;
     padding: 1rem 1.25rem;
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: var(--r-ctl);
     text-decoration: none;
     color: var(--color-text);
     background: white;

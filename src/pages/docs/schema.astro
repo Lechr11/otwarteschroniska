@@ -130,7 +130,7 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
     <li><code>wskazane</code>: lista schronisk z programu, czynne na początku. Każde ma <code>nazwa_w_programie</code>, <code>stan</code> i <code>schroniska_id</code>. <code>schroniska_id</code> jest listą, a to samo <code>id</code> może się powtórzyć w jednej gminie</li>
     <li><code>stan</code>: stan gminy, taki jak pierwszego wskazania. Wartości opisuje tabela</li>
   </ul>
-  <table>
+  <div class="tabela"><table>
     <thead>
       <tr><th>Stan</th><th>Znaczenie</th><th>Gminy</th></tr>
     </thead>
@@ -140,7 +140,7 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
       <tr><td><code>zamkniete</code></td><td>program wskazuje schronisko, które zakończyło działalność</td><td>{stanGmin('zamkniete')}</td></tr>
       <tr><td><code>brak_danych</code></td><td>zbiór źródłowy nie podaje nazwy schroniska. Nie znaczy to, że gmina go nie ma. Gdy jest <code>uchwala_url</code>, zajrzyj do uchwały</td><td>{stanGmin('brak_danych')}</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2>Pliki do mapy i arkusza</h2>
   <p><a href="/api/v1/shelters.geojson"><code>shelters.geojson</code></a> ma rekordy ze współrzędnymi, we wszystkich statusach. Na mapie pokazuj <code>active</code>. Gdy <code>geo_dokladnosc</code> nie jest równe <code>adres</code>, położenie jest przybliżone, np. środek miejscowości.</p>
@@ -169,19 +169,3 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
   <Footer slot="footer" />
 </Layout>
 
-<style>
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem 0;
-  }
-  th, td {
-    text-align: left;
-    padding: 0.5rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-  th {
-    font-weight: 600;
-    background: #f9f9f9;
-  }
-</style>

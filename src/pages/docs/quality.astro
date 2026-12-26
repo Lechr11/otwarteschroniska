@@ -30,7 +30,7 @@ const FIELDS = ['adres', 'kod_pocztowy', 'miasto', 'telefon', 'email', 'www'];
 
   <h2>Rozkład w wersji {master.schema_version}</h2>
   <p>Wszystkie rekordy ({total}), także zamknięte, połączone i niepotwierdzone:</p>
-  <table>
+  <div class="tabela"><table>
     <thead>
       <tr><th>Wynik</th><th>Rekordy</th><th>Udział</th></tr>
     </thead>
@@ -39,7 +39,7 @@ const FIELDS = ['adres', 'kod_pocztowy', 'miasto', 'telefon', 'email', 'www'];
         <tr><td>{score.toFixed(2)}</td><td>{n}</td><td>{formatPctPl(pct(n))}</td></tr>
       ))}
     </tbody>
-  </table>
+  </table></div>
   <p><strong>Średnia {avg.toFixed(2)} · minimum {min.toFixed(2)} · maksimum {max.toFixed(2)}</strong></p>
 
   <h2>Filtrowanie po jakości danych</h2>
@@ -54,19 +54,3 @@ console.log(\`\${top.length} czynnych schronisk z dobrym pokryciem danych\`);`}<
   <Footer slot="footer" />
 </Layout>
 
-<style>
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem 0;
-  }
-  th, td {
-    text-align: left;
-    padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-  th {
-    font-weight: 600;
-    background: #f9f9f9;
-  }
-</style>
