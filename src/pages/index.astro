@@ -30,6 +30,11 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     <p class="lead">
       <strong>{activeLabel}</strong> · {totalLabel} · {wojLabel} · Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC-BY 4.0</a>
     </p>
+    <aside class="pomagaj-box" aria-labelledby="pomagaj-box-title">
+      <p class="pomagaj-box-title" id="pomagaj-box-title">Nie programujesz, a chcesz pomóc schronisku?</p>
+      <p class="pomagaj-box-text">Skopiuj gotowe polecenie do ChatGPT albo Claude. Czat znajdzie schronisko blisko Ciebie i pomoże napisać wiadomość, post albo plan zbiórki.</p>
+      <a href="/pomagaj/" class="pomagaj-box-btn">Zobacz gotowe polecenia →</a>
+    </aside>
     <p class="lead-note">
       Liczba czynnych obejmuje też przytuliska i organizacje. Dane zawierają również wpisy zamknięte, połączone i niepotwierdzone. Każdy wpis ma pole <code>status</code>.
     </p>
@@ -52,9 +57,6 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     </p>
     <p class="mission-close">
       Pierwszą aplikacją na tych danych jest <a href="https://www.zatrzymajzegar.pl/schroniska/" rel="external">ZatrzymajZegar.pl</a>, gdzie psy ze schronisk szukają domu.
-    </p>
-    <p class="mission-close">
-      Nie programujesz? Na stronie <a href="/pomagaj/">Pomóż schronisku razem z ChatGPT albo Claude</a> są gotowe polecenia do skopiowania. Czat znajdzie schronisko blisko Ciebie i pomoże napisać wiadomość, post albo plan zbiórki.
     </p>
   </section>
 
@@ -167,6 +169,42 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     color: var(--color-muted);
     margin: 0.25em auto 0;
     max-width: 640px;
+  }
+  .pomagaj-box {
+    margin: 1.75rem auto 0.5rem;
+    max-width: 40rem;
+    padding: 1.25rem 1.5rem;
+    background: #fef3c7;
+    border: 2px solid #d97706;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .pomagaj-box-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .pomagaj-box-text {
+    margin: 0 0 1rem;
+    color: #1a1a1a;
+  }
+  .pomagaj-box-btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #b45309;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .pomagaj-box-btn:hover,
+  .pomagaj-box-btn:focus-visible {
+    background: #92400e;
+  }
+  .pomagaj-box-btn:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
   }
   .hero-cta {
     margin: 1.5rem 0;
