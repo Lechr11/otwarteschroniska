@@ -34,6 +34,7 @@
   ],
   "rewrites": [
     { "source": "/pomagaj", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/" },
+    { "source": "/pomagaj/", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/" },
     { "source": "/pomagaj/:path*", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/:path*" }
   ],
   "redirects": [
