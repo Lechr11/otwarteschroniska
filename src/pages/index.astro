@@ -28,7 +28,12 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('.pomagaj-box-btn');
-        if (a) window.va('event', { name: 'Klik: pole pomagaj' });
+        if (!a) return;
+        window.va('event', { name: 'Klik: pole pomagaj' });
+        if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+          e.preventDefault();
+          setTimeout(function () { window.location.href = a.href; }, 200);
+        }
       });
     </script>
     <script is:inline defer src="/_vercel/insights/script.js"></script>
