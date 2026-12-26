@@ -1,0 +1,119 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+// Wpisy changelogu to historia: liczby i daty wpisane na stałe (nie z bieżących danych).
+---
+
+<Layout title="Historia zmian | otwarteschroniska.org.pl" description="Historia zmian w zbiorze i API: nowe pola, poprawione dane i zasada wersji.">
+  <h1>Historia zmian</h1>
+
+  <p>Adres <code>/api/v1/</code> zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w historii zmian co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał; datę podaje strona główna i manifest.</p>
+
+  <h2>v2.1.0 · 2026-12-26</h2>
+  <ul>
+    <li>9 nowych rekordów: razem 243, w tym 221 czynnych (także przytuliska i organizacje), 10 zamkniętych, 3 połączone, 9 niepotwierdzonych</li>
+    <li>19 nowych pól: <code>kategorie_zwierzat</code>, <code>czip_przed_adopcja</code>, <code>kastracja</code>, <code>adopcja_kroki</code>, <code>adopcja_od_wieku</code>, <code>adopcja_oplata</code>, <code>adopcja_wirtualna</code>, <code>dom_tymczasowy</code>, <code>spacery</code>, <code>wolontariat_od_wieku</code>, <code>wizyta_po_umowieniu</code>, <code>potrzeby</code>, <code>krs_dotyczy</code>, <code>krs_cel</code>, <code>rok_zalozenia</code>, <code>telefon_adopcje</code>, <code>ankieta_url</code>, <code>regulamin_url</code>, <code>opis</code>. Puste pole znaczy, że nie mamy tej informacji. Nigdy nie znaczy „nie” (<a href="/docs/schema/">opis pól</a>). <code>kategorie_zwierzat</code> podajemy tylko tam, gdzie znamy źródło</li>
+    <li><a href="/api/v1/gminy.json"><code>gminy.json</code></a>: które schronisko wskazuje program opieki nad zwierzętami w każdej z 2479 gmin. Źródło: <a href="https://wetmapa.pl/programy-gmin" rel="external">wetmapa.pl</a> (CC BY 4.0)</li>
+    <li><a href="/api/v1/shelters.geojson"><code>shelters.geojson</code></a> do map i <a href="/api/v1/shelters.csv"><code>shelters.csv</code></a> do arkusza</li>
+    <li><code>manifest.json</code>: nowe adresy, <code>total_gminy</code> i podpisy źródeł w <code>attribution</code></li>
+    <li>Trzy <code>id</code> mają teraz tylko znaki ASCII. Jeśli masz u siebie dawne <code>id</code>, znajdź rekord po <code>aliases</code>. Adres <code>by-id</code> pod dawnym <code>id</code> dalej działa i zwraca rekord z nowym:
+      <ul>
+        <li><code>przemysl-arka-sybiraków-34</code> → <code>przemysl-arka-sybirakow-34</code></li>
+        <li><code>inowroclaw-torунska-165a</code> → <code>inowroclaw-torunska-165a</code></li>
+        <li><code>ostrow-mazowiecka-bakówka</code> → <code>ostrow-mazowiecka-bakowka</code></li>
+      </ul>
+    </li>
+    <li>Poprawione <code>miasto</code> w 23 rekordach. Stała tam miejscowość poczty albo gmina zamiast miejscowości, w której jest schronisko:
+      <ul>
+        <li><code>boguszyce-male-24r</code>: Rawa Mazowiecka → Boguszyce Małe</li>
+        <li><code>ciemniewo-16</code>: Sochocin → Ciemniewo</li>
+        <li><code>gozd-10</code>: Kłoczew → Gózd</li>
+        <li><code>ilza-bialka-47</code>: Iłża → Białka</li>
+        <li><code>kosmidry-49</code>: Gołdap → Kośmidry</li>
+        <li><code>kunow-janik-borowska-1</code>: Kunów → Janik</li>
+        <li><code>kutno-przyjaciel-kotliska-13</code>: Kutno → Kotliska</li>
+        <li><code>legionowo-jozefow-struzanska-15</code>: Legionowo → Józefów</li>
+        <li><code>lubajny-2c</code>: Ostróda → Lubajny</li>
+        <li><code>lubartow-nowodwor</code>: Lubartów → Nowodwór</li>
+        <li><code>luzino-otoz-dabrowka-hermanowska-24</code>: Luzino → Dąbrówka</li>
+        <li><code>napierki-53</code>: Janowiec Kościelny → Napierki</li>
+        <li><code>nysa-konradowa-2</code>: Nysa → Konradowa</li>
+        <li><code>olesnica-ligota-nowa-19</code>: Oleśnica → Nowa Ligota</li>
+        <li><code>olesnica-swietokrzyskie-strzelce-108</code>: Oleśnica → Strzelce</li>
+        <li><code>ostroda-olsztynska-73a</code>: Ostróda → Lubajny</li>
+        <li><code>piensk-dluzyna-gorna-1f</code>: Pieńsk → Dłużyna Górna</li>
+        <li><code>przylasek-18</code>: Platerówka → Przylasek</li>
+        <li><code>puszcza-marianska-korabiewice-11</code>: Puszcza Mariańska → Korabiewice</li>
+        <li><code>swieciechowa-henrykowo-20</code>: Święciechowa → Henrykowo</li>
+        <li><code>tatary-30a</code>: Nidzica → Tatary</li>
+        <li><code>tomaryny-31</code>: Gietrzwałd → Tomaryny</li>
+        <li><code>zbozne-14</code>: Morąg → Zbożne</li>
+      </ul>
+    </li>
+    <li>Poprawiony <code>adres</code> w dwóch z tych rekordów:
+      <ul>
+        <li><code>kutno-przyjaciel-kotliska-13</code>: ul. Kotliska 13 → Kotliska 13</li>
+        <li><code>olesnica-ligota-nowa-19</code>: Ligota Nowa 19 → Nowa Ligota 19</li>
+      </ul>
+    </li>
+    <li>Poprawiony <code>krs</code> w czterech rekordach. Trzy usunięte numery nie służą do 1,5% podatku:
+      <ul>
+        <li><code>ketrzyn-budowlana</code>: 0000067241 → brak</li>
+        <li><code>legnica-ceglana-1</code>: 0000124337 → brak</li>
+        <li><code>mlodolino-1</code>: 0001017407 → brak</li>
+        <li><code>wadowice-dolne-czekadelko-166</code>: 0000779249 → 0000215720</li>
+      </ul>
+    </li>
+    <li>Poprawiony <code>vet_id</code> w trzech rekordach:
+      <ul>
+        <li><code>czartki-49b</code>: 10148602 → 10143403</li>
+        <li><code>jasionka-schronisko</code>: 10208601 → 10203404</li>
+        <li><code>orzechowce-37712</code>: 18138601 → 18133401</li>
+      </ul>
+    </li>
+    <li>Poprawiona <code>nazwa</code> w jednym rekordzie:
+      <ul>
+        <li><code>legionowo-jozefow-struzanska-15</code>: Schronisko dla Zwierząt w Legionowie → Schronisko dla Bezdomnych Zwierząt w Józefowie</li>
+      </ul>
+    </li>
+    <li>Punkt na mapie (<code>geo</code>) przesunięty o 4–6 km w trzech rekordach, bo dawny punkt był środkiem miejscowości, a nie adresem: <code>kunow-janik-borowska-1</code> (5,9 km), <code>luzino-otoz-dabrowka-hermanowska-24</code> (4,8 km), <code>legionowo-jozefow-struzanska-15</code> (4,1 km)</li>
+    <li>Uzupełnione puste pola w dawnych rekordach (liczba rekordów): <code>podmiot_prowadzacy</code> 67, <code>krs</code> 12, <code>vet_id</code> 3, <code>telefon</code> 3, <code>email</code> 3, <code>www</code> 1, <code>godziny</code> 1 (także w <code>godziny_otwarcia</code>, gdzie jest ta sama wartość)</li>
+    <li><code>types.d.ts</code>: pola obecne w każdym rekordzie nie są już opcjonalne, a <code>schema.json</code> wymaga wszystkich pól. Typ <code>MasterData</code> jest przestarzały, użyj <code>SheltersResponse</code> (tablica rekordów) albo <code>ShelterResponse</code> (jeden rekord)</li>
+    <li>Poprawiony opis <code>krs</code>: to numer podany przy 1,5% podatku i może należeć do innej organizacji (patrz <code>krs_dotyczy</code> i <code>krs_cel</code>)</li>
+  </ul>
+
+  <h2>v2.0.0 · 2026-12-24</h2>
+  <p><strong>Zmiana niezgodna z poprzednią wersją.</strong> Wszystkie adresy API z rekordami (<code>shelters.json</code>, <code>shelters/&#123;wojewodztwo&#125;.json</code>, <code>shelters/by-id/&#123;id&#125;.json</code>) zwracają teraz także rekordy <code>closed</code>, <code>merged</code> i <code>unknown</code>. Jeśli pokazujesz tylko czynne schroniska, filtruj po <code>status === "active"</code>. Rekord <code>merged</code> wskazuje aktualny wpis w <code>merged_into</code>.</p>
+  <ul>
+    <li>234 rekordy (<code>total_shelters</code> liczy wszystkie rekordy): 212 czynnych (także przytuliska i organizacje), 10 zamkniętych, 3 połączone, 9 niepotwierdzonych</li>
+    <li>Schemat v2.0 zawiera teraz pola <code>status</code> i <code>merged_into</code></li>
+    <li>Nowe pola: <code>typ</code> (<code>schronisko</code> / <code>przytulisko</code> / <code>organizacja</code>), <code>aliases</code>, <code>podmiot_prowadzacy</code>, <code>powiat</code>, <code>gmina</code>, <code>facebook</code>, <code>instagram</code>, <code>godziny_otwarcia</code>, <code>weryfikacja_data</code>, <code>confidence</code>, <code>single_source</code>, <code>manual_review_recommended</code>, <code>data_source_type</code>, <code>discovered_via</code>, <code>license</code>, <code>telefon_interwencyjny</code>, <code>vet_id</code>, <code>potwierdzenie</code>, <code>pochodzenie</code>, <code>geo_zrodlo</code>, <code>geo_dokladnosc</code>, <code>adopcje_url</code>, <code>wolontariat_url</code>, <code>wsparcie_url</code>, <code>krs</code>, <code>gminy_obslugiwane</code>, <code>strona_stan</code></li>
+    <li>Pole <code>kategorie_zwierzat</code> przenieśliśmy do następnej wersji, bo jego wartości nie mają źródła</li>
+    <li><code>pochodzenie</code> podaje źródło, adres URL (bywa <code>null</code>) i datę dla pól, których źródło znamy. Brak klucza oznacza źródło nieopisane</li>
+    <li><code>data_quality_score</code> to teraz udział wypełnionych pól kontaktu i adresu. Nie mierzy pewności danych (patrz <a href="/docs/quality/">jakość danych</a>)</li>
+    <li>Współrzędne pochodzą z GUGiK (PRG, usługa UUG) i częściowo z OpenStreetMap (ODbL). Źródło każdego punktu podaje <code>geo_zrodlo</code></li>
+    <li>Każdy adres <code>www</code> zaczyna się od <code>https://</code> albo <code>http://</code>. W wersji 1.0.0 brakowało tego w 7 rekordach</li>
+    <li>W kolejnej wersji poprawimy 3 <code>id</code> ze znakami spoza ASCII. Tę poprawkę zapowiedzieliśmy już w wersji 1.0.0 (zrobiona w 2.1.0)</li>
+  </ul>
+
+  <h2>v1.0.0 · 2026-04-30</h2>
+  <p>Pierwsza wersja.</p>
+  <ul>
+    <li>127 schronisk z 16 województw</li>
+    <li>Schemat v1.0: polskie nazwy pól, opisy po angielsku w <code>schema.json</code> i <code>types.d.ts</code></li>
+    <li>5 adresów API: manifest, wszystkie schroniska, schroniska jednego województwa, jedno schronisko według <code>id</code>, schemat</li>
+    <li>Licencje: CC-BY 4.0 (dane) i MIT (kod)</li>
+    <li>Przykład na żywo na stronie głównej</li>
+    <li>Znane błędy: 3 <code>id</code> ze znakami spoza ASCII (poprawione w 2.1.0) i 7 adresów <code>www</code> bez <code>https://</code> (poprawione w 2.0.0)</li>
+  </ul>
+
+  <h2>Plany</h2>
+  <p>Bez terminów.</p>
+  <ul>
+    <li>Formularz zgłaszania poprawek (zamiast maila)</li>
+    <li>Strona główna po angielsku dla programistów z zagranicy</li>
+    <li>Widżet z mapą schronisk do osadzenia na innych stronach</li>
+  </ul>
+
+  <Footer slot="footer" />
+</Layout>

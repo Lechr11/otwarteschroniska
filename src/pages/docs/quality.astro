@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { loadMasterData, loadShelters } from '../../lib/data';
+import { formatPctPl } from '../../lib/format';
+
+// Rozkład liczony z danych przy budowie.
+const master = loadMasterData();
+const shelters = loadShelters();
+const scores = shelters.map((s) => s.data_quality_score).filter((v): v is number => typeof v === 'number');
+const counts = new Map<number, number>();
+for (const v of scores) counts.set(v, (counts.get(v) ?? 0) + 1);
+const rows = [...counts.entries()].sort((a, b) => b[0] - a[0]);
+const total = scores.length;
+const pct = (n: number) => (total ? Math.round((n / total) * 1000) / 10 : 0);
+const avg = total ? scores.reduce((a, b) => a + b, 0) / total : 0;
+const min = total ? Math.min(...scores) : 0;
+const max = total ? Math.max(...scores) : 0;
+const FIELDS = ['adres', 'kod_pocztowy', 'miasto', 'telefon', 'email', 'www'];
+---
+
+<Layout title="Jakość danych | otwarteschroniska.org.pl" description="Jak liczymy data_quality_score, czyli kompletność kontaktu i adresu schroniska, w skali od 0 do 1.">
+  <h1>Jakość danych</h1>
+
+  <p>Każdy rekord ma pole <code>data_quality_score</code> z wartością od 0.0 do 1.0. Wartość mówi o kompletności kontaktu i adresu schroniska.</p>
+
+  <h2>Jak liczymy wynik</h2>
+  <p>Sprawdzamy sześć pól: {FIELDS.map((f, i) => (<Fragment><code>{f}</code>{i < FIELDS.length - 2 ? ', ' : i === FIELDS.length - 2 ? ' i ' : ''}</Fragment>))}. Schronisko z czterema wypełnionymi polami dostaje <code>0.67</code>, a z kompletem <code>1.0</code>. Wynik zaokrąglamy do dwóch miejsc po przecinku.</p>
+  <p>Pewność danych opisują pola <code>potwierdzenie</code>, <code>confidence</code>, <code>weryfikacja_data</code> i <code>pochodzenie</code> (zobacz <a href="/docs/schema/">schemat danych</a>).</p>
+
+  <h2>Rozkład w wersji {master.schema_version}</h2>
+  <p>Wszystkie rekordy ({total}), także zamknięte, połączone i niepotwierdzone:</p>
+  <table>
+    <thead>
+      <tr><th>Wynik</th><th>Rekordy</th><th>Udział</th></tr>
+    </thead>
+    <tbody>
+      {rows.map(([score, n]) => (
+        <tr><td>{score.toFixed(2)}</td><td>{n}</td><td>{formatPctPl(pct(n))}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p><strong>Średnia {avg.toFixed(2)} · minimum {min.toFixed(2)} · maksimum {max.toFixed(2)}</strong></p>
+
+  <h2>Filtrowanie po jakości danych</h2>
+  <p>Przykład: czynne schroniska z co najmniej czterema z sześciu pól kontaktu i adresu.</p>
+  <pre><code>{`// W przeglądarce (<script type="module">) albo w Node 20+ jako plik .mjs
+const r = await fetch('https://otwarteschroniska.org.pl/api/v1/shelters.json');
+if (!r.ok) throw new Error(\`HTTP \${r.status}\`);
+const shelters = await r.json();
+const top = shelters.filter((s) => s.status === 'active' && (s.data_quality_score ?? 0) >= 0.67);
+console.log(\`\${top.length} czynnych schronisk z dobrym pokryciem danych\`);`}</code></pre>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  th {
+    font-weight: 600;
+    background: #f9f9f9;
+  }
+</style>

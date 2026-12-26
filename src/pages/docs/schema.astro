@@ -1,0 +1,187 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { loadGminy, loadMasterData, loadShelters, countByStatus, pluralPl } from '../../lib/data';
+import { GEO_ATTRIBUTION, ODBL_NOTE_PL } from '../../lib/attribution';
+import przykladGmina from '../../examples/schronisko-dla-gminy.mjs?raw';
+import przykladMapa from '../../examples/mapa.html?raw';
+import przykladDomy from '../../examples/domy-tymczasowe.mjs?raw';
+
+const master = loadMasterData();
+const shelters = loadShelters();
+const statusy = countByStatus(shelters);
+const geoCount = shelters.filter((s) => !!s.geo).length;
+const gminy = loadGminy();
+const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).length;
+---
+
+<Layout title="Schemat danych | otwarteschroniska.org.pl" description="Opis każdego pola, JSON Schema i typy TypeScript.">
+  <h1>Schemat danych</h1>
+
+  <p>Każdy rekord w zbiorze ma wszystkie pola opisane niżej (schemat v{master.schema_version}). Pełna definicja jest w <a href="/api/v1/schema.json">JSON Schema</a>, a typy TypeScript w pliku <a href="/api/v1/types.d.ts"><code>types.d.ts</code></a>. TypeScript nie pobierze typów z adresu, więc zapisz plik lokalnie, np. jako <code>otwarteschroniska.d.ts</code>, i zaimportuj: <code>{"import type { Shelter } from './otwarteschroniska'"}</code>.</p>
+  <p><code>schema.json</code> opisuje jeden rekord. Cały <code>shelters.json</code> sprawdzisz jako tablicę: <code>{'{ "type": "array", "items": { "$ref": "https://otwarteschroniska.org.pl/api/v1/schema.json" } }'}</code>.</p>
+
+  <h2>Status i liczby</h2>
+  <p>Zbiór ma <strong>{master.total_shelters} {pluralPl(master.total_shelters, 'rekord', 'rekordy', 'rekordów')}</strong>. Tyle podaje też <code>total_shelters</code> w manifeście, bo liczy wszystkie rekordy, także przytuliska, organizacje, zamknięte i połączone. Czynnych (<code>status: "active"</code>) jest <strong>{statusy.active}</strong>. Ta liczba obejmuje też przytuliska i organizacje (pole <code>typ</code>). Pozostałe rekordy: zamknięte {statusy.closed}, połączone {statusy.merged}, niepotwierdzone {statusy.unknown}.</p>
+  <p>Każdy adres API z rekordami (<code>shelters.json</code>, pliki województw, <code>by-id</code>) zwraca je we wszystkich statusach. Jeśli pokazujesz tylko czynne schroniska, filtruj po <code>status === "active"</code>. Rekord <code>merged</code> wskazuje aktualny wpis w polu <code>merged_into</code>.</p>
+  <p>Nieznane <code>id</code> albo slug województwa zwraca HTTP 404 z odpowiedzią tekstową (<code>text/plain</code>) zamiast JSON. Dlatego przed <code>response.json()</code> sprawdzaj <code>response.ok</code>. Slug województwa piszemy małymi literami, bez polskich znaków (np. <code>lodzkie</code>).</p>
+
+  <h2>Podstawowe pola</h2>
+  <p>Te pola mają wartość w każdym rekordzie.</p>
+  <ul>
+    <li><code>id</code>: unikalny i stały identyfikator (np. <code>krotoszyn-ceglarska-11</code>)</li>
+    <li><code>nazwa</code>: oficjalna nazwa</li>
+    <li><code>typ</code>: <code>schronisko</code>, <code>przytulisko</code> albo <code>organizacja</code> (np. fundacja albo stowarzyszenie)</li>
+    <li><code>status</code>: <code>active</code> (czynne), <code>closed</code> (zamknięte), <code>merged</code> (wpis połączony z innym) albo <code>unknown</code> (działalność niepotwierdzona)</li>
+    <li><code>wojewodztwo</code>: slug województwa (np. <code>wielkopolskie</code>, małe litery bez polskich znaków)</li>
+    <li><code>miasto</code>: miasto albo wieś, w której jest schronisko</li>
+  </ul>
+
+  <h2>Kontakt i adres</h2>
+  <p>W tej i w następnych częściach pole bez wartości ma <code>null</code> albo pustą listę <code>[]</code>.</p>
+  <ul>
+    <li><code>adres</code>: ulica i numer, a na wsi bez ulic nazwa wsi i numer. Bywa bez numeru</li>
+    <li><code>kod_pocztowy</code>: kod w formacie <code>XX-XXX</code></li>
+    <li><code>powiat</code>: nazwa powiatu, jeśli ją znamy</li>
+    <li><code>gmina</code>: nazwa gminy, jeśli ją znamy</li>
+    <li><code>telefon</code>: główny numer telefonu</li>
+    <li><code>telefon_dodatkowy</code>: drugi numer telefonu</li>
+    <li><code>telefon_interwencyjny</code>: numer do interwencji, np. gdy znajdziesz zwierzę w potrzebie</li>
+    <li><code>email</code>: adres e-mail</li>
+    <li><code>www</code>: adres strony. Bywa podstroną prowadzącego, np. na stronie miasta</li>
+    <li><code>facebook</code>: adres strony na Facebooku</li>
+    <li><code>instagram</code>: adres profilu na Instagramie</li>
+    <li><code>godziny</code>: godziny otwarcia jako dowolny tekst</li>
+    <li><code>godziny_otwarcia</code>: ta sama wartość co w <code>godziny</code></li>
+    <li><code>adopcje_url</code>: adres strony o adopcjach</li>
+    <li><code>wolontariat_url</code>: adres strony o wolontariacie</li>
+    <li><code>wsparcie_url</code>: adres strony o wsparciu schroniska</li>
+    <li><code>podmiot_prowadzacy</code>: kto prowadzi schronisko (np. gmina)</li>
+    <li><code>vet_id</code>: weterynaryjny numer identyfikacyjny</li>
+    <li><code>gminy_obslugiwane</code>: gminy, które obsługuje schronisko, jako tekst. Pełna lista gmin jest w <a href="#gminy"><code>gminy.json</code></a></li>
+  </ul>
+
+  <h2>Współrzędne</h2>
+  <ul>
+    <li><code>geo</code>: punkt <code>{`{ lat, lng }`}</code> w układzie WGS84. Ma go {geoCount} z {master.total_shelters} rekordów</li>
+    <li><code>geo_zrodlo</code>: źródło punktu, <code>gugik</code> albo <code>osm</code> (patrz <a href="#licencje">licencje</a>)</li>
+    <li><code>geo_dokladnosc</code>: <code>adres</code> (punkt adresowy) albo <code>miejscowosc</code> (środek miejscowości). <code>null</code> znaczy, że nie znamy dokładności albo nie ma punktu</li>
+  </ul>
+
+  <h2>Źródła i pewność danych</h2>
+  <ul>
+    <li><code>zrodla</code>: adresy stron i dokumentów, z których pochodzą dane</li>
+    <li><code>pochodzenie</code>: źródło każdego pola, którego pochodzenie znamy, w postaci <code>{`{ pole: { zrodlo, url, stan_na } }`}</code>. Brak klucza oznacza, że źródła pola nie opisano. <code>zrodlo</code> to podpis po polsku (np. „rejestr Głównego Inspektoratu Weterynarii”). Podpis „strona schroniska” obejmuje też podstronę prowadzącego, np. miasta. <code>url</code> bywa <code>null</code> (nazwa nadana w bazie albo źródło, do którego nie odsyłamy, np. strona przejęta lub ze spamem). <code>stan_na</code> też bywa <code>null</code></li>
+    <li><code>potwierdzenie</code>: najmocniejsze aktualne potwierdzenie rekordu: <code>urzedowe</code> (rejestr albo dokument urzędu), <code>strona</code> (strona schroniska) albo <code>brak</code></li>
+    <li><code>confidence</code>: ile rodzajów aktualnych źródeł potwierdza rekord. Rodzaje są dwa: urzędowe i strona schroniska. <code>low</code> to żaden, <code>medium</code> jeden, <code>high</code> oba</li>
+    <li><code>single_source</code>: <code>true</code>, gdy rekord ma najwyżej jeden aktualny adres źródła. W <code>zrodla</code> mogą być też starsze adresy</li>
+    <li><code>manual_review_recommended</code>: <code>true</code>, gdy któreś źródło podaje inny adres niż rekord. Sprawdź wtedy adres, zanim go użyjesz</li>
+    <li><code>weryfikacja_data</code>: dzień, z którego pochodzą dane potwierdzające adres albo telefon. <code>null</code> znaczy, że adresu ani telefonu nic nie potwierdza</li>
+    <li><code>strona_stan</code>: stan strony przy ostatnim sprawdzeniu: <code>dziala</code>, <code>nie_odpowiada</code>, <code>inna_tresc</code> (pod adresem jest coś innego) albo <code>brak_strony</code>. <code>null</code> znaczy, że strony nie sprawdzano</li>
+    <li><code>data_quality_score</code>: udział wypełnionych pól kontaktu i adresu, od 0.0 do 1.0 (patrz <a href="/docs/quality/">jakość danych</a>). Nie mierzy pewności danych</li>
+    <li><code>data_source_type</code>: rodzaj źródła, z którego rekord trafił do pierwszej wersji zbioru (np. <code>ngo_directory</code>, katalog schronisk). Podajemy go tylko wtedy, gdy rekordu nie potwierdza żadne aktualne źródło</li>
+    <li><code>discovered_via</code>: jak znaleźliśmy rekord do pierwszej wersji zbioru, jako lista. Wypełnione w tych samych rekordach co <code>data_source_type</code></li>
+  </ul>
+
+  <h2>Pola techniczne</h2>
+  <ul>
+    <li><code>aliases</code>: dawne <code>id</code> tego rekordu (zwykle pusta lista). Działają w <code>by-id</code></li>
+    <li><code>merged_into</code>: <code>id</code> rekordu, z którym połączono wpis o statusie <code>merged</code> (ten rekord zawsze istnieje). Przy innych statusach <code>null</code></li>
+    <li><code>license</code>: licencja rekordu, zawsze <code>CC-BY-4.0</code></li>
+    <li><code>opt_out</code>: <code>true</code>, jeśli schronisko zażądało usunięcia danych na podstawie RODO. Rekord zostaje w zbiorze z tym oznaczeniem, żeby lista była jawna i pełna, ale bez adresu i danych kontaktowych</li>
+    <li><code>notatki</code>: notatki wewnętrzne, obecnie puste we wszystkich rekordach</li>
+  </ul>
+
+  <h2>Adopcja, wolontariat i pomoc</h2>
+  <p>Te pola pochodzą ze stron schronisk. <strong>Puste (<code>null</code> albo <code>[]</code>) znaczy: nie mamy tej informacji</strong>, bo schronisko nie ma strony, nie odczytaliśmy jej albo strona o tym nie mówi. Nigdy nie znaczy „nie”. Aktualne zasady potwierdza schronisko.</p>
+  <ul>
+    <li><code>kategorie_zwierzat</code>: gatunki znalezione na stronie: <code>psy</code>, <code>koty</code>, <code>inne</code>. Lista może być niepełna</li>
+    <li><code>opis</code>: nasze krótkie streszczenie strony schroniska. To nie jest cytat</li>
+    <li><code>rok_zalozenia</code>: rok powstania schroniska (nie organizacji, która je prowadzi)</li>
+    <li><code>czip_przed_adopcja</code>: <code>true</code>, gdy zwierzę dostaje czip przed adopcją</li>
+    <li><code>kastracja</code>: <code>przed_adopcja</code> (robi ją schronisko) albo <code>obowiazek_w_umowie</code> (robi ją adoptujący, zgodnie z umową). Bywają obie wartości</li>
+    <li><code>adopcja_kroki</code>: z czego składa się adopcja: <code>ankieta</code>, <code>rozmowa</code>, <code>wizyta_w_schronisku</code>, <code>spacer_zapoznawczy</code>, <code>wizyta_przedadopcyjna</code> (w domu, przed adopcją), <code>umowa</code>, <code>wizyta_poadopcyjna</code> (po adopcji). Kolejność na liście nie jest kolejnością kroków, a krok bywa stosowany tylko w niektórych przypadkach</li>
+    <li><code>adopcja_od_wieku</code>: od ilu lat można adoptować</li>
+    <li><code>adopcja_oplata</code>: opłata jako tekst do pokazania, nie do liczenia (np. <code>bezplatnie</code> albo <code>100 zł za psa</code>)</li>
+    <li><code>wizyta_po_umowieniu</code>: <code>true</code>, gdy na wizytę w sprawie adopcji trzeba się umówić. Zwykłe odwiedziny opisuje pole <code>godziny</code></li>
+    <li><code>telefon_adopcje</code>: numer podany przy adopcjach. Bywa taki sam jak <code>telefon</code></li>
+    <li><code>ankieta_url</code>: ankieta adopcyjna albo strona, na której jest do pobrania lub opisana</li>
+    <li><code>regulamin_url</code>: regulamin albo zasady adopcji lub schroniska</li>
+    <li><code>adopcja_wirtualna</code>: <code>true</code>, gdy schronisko prowadzi adopcję wirtualną, czyli stałe wsparcie wybranego zwierzęcia, które zostaje w schronisku</li>
+    <li><code>dom_tymczasowy</code>: <code>true</code>, gdy schronisko szuka domów tymczasowych albo z nimi współpracuje</li>
+    <li><code>spacery</code>: kto może wyjść z psem: <code>wolontariusze</code>, <code>adoptujacy</code> (osoby, które chcą adoptować), <code>kazdy</code></li>
+    <li><code>wolontariat_od_wieku</code>: od ilu lat można zostać wolontariuszem. Przy 16 latach zwykle potrzebna jest zgoda rodzica</li>
+    <li><code>potrzeby</code>: o co prosi schronisko, w postaci <code>{`{ rzeczy, stan_na }`}</code>. Pokazuj razem ze <code>stan_na</code>, czyli dniem naszego odczytu, bo potrzeby szybko się zmieniają</li>
+    <li><code>krs</code>: numer podany na stronie przy 1,5% podatku, a gdy takiego nie ma, numer prowadzącego. Ma 10 cyfr, trzymaj go jako tekst. Może należeć do innej organizacji</li>
+    <li><code>krs_dotyczy</code>: nazwa organizacji, do której należy numer <code>krs</code>. Puste przy podanym <code>krs</code> znaczy, że nie ustaliliśmy, czyj to numer</li>
+    <li><code>krs_cel</code>: cel szczegółowy, pokazuj go zawsze razem z numerem <code>krs</code>. Puste przy podanym <code>krs</code> znaczy, że strona nie podaje celu, a wpłata bez celu idzie do całej organizacji</li>
+  </ul>
+
+  <h2 id="gminy">Gminy i wskazane schroniska</h2>
+  <p><a href="/api/v1/gminy.json"><code>gminy.json</code></a> mówi, które schronisko wskazuje program opieki nad zwierzętami każdej z {gminy.total_gminy} gmin (rok {gminy.rok}). Plik jest obiektem, a lista gmin stoi w kluczu <code>gminy</code>. <strong>Znalezione zwierzę zgłoś najpierw w urzędzie gminy.</strong></p>
+  <ul>
+    <li><code>teryt</code>: numer gminy, 7 znaków tekstu, także z zerem na początku (nie zamieniaj na liczbę). To klucz rekordu, bo nazwy gmin się powtarzają</li>
+    <li><code>gmina</code>: nazwa gminy</li>
+    <li><code>rodzaj</code>: <code>miejska</code>, <code>wiejska</code> albo <code>miejsko-wiejska</code></li>
+    <li><code>powiat</code>: nazwa powiatu</li>
+    <li><code>wojewodztwo</code>: slug województwa, taki jak w rekordach schronisk</li>
+    <li><code>uchwala_url</code>: adres programu gminy. Program mógł być później zmieniony</li>
+    <li><code>uchwala_data</code>: data uchwały z programem</li>
+    <li><code>wskazane</code>: lista schronisk z programu, czynne na początku. Każde ma <code>nazwa_w_programie</code>, <code>stan</code> i <code>schroniska_id</code>. <code>schroniska_id</code> jest listą, a to samo <code>id</code> może się powtórzyć w jednej gminie</li>
+    <li><code>stan</code>: stan gminy, taki jak pierwszego wskazania. Wartości opisuje tabela</li>
+  </ul>
+  <table>
+    <thead>
+      <tr><th>Stan</th><th>Znaczenie</th><th>Gminy</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>czynne</code></td><td>wskazane schronisko jest w bazie i działa</td><td>{stanGmin('czynne')}</td></tr>
+      <tr><td><code>nieustalone</code></td><td>jest nazwa z programu, ale nie wiemy, o które schronisko chodzi (<code>schroniska_id</code> puste)</td><td>{stanGmin('nieustalone')}</td></tr>
+      <tr><td><code>zamkniete</code></td><td>program wskazuje schronisko, które zakończyło działalność</td><td>{stanGmin('zamkniete')}</td></tr>
+      <tr><td><code>brak_danych</code></td><td>zbiór źródłowy nie podaje nazwy schroniska. Nie znaczy to, że gmina go nie ma. Gdy jest <code>uchwala_url</code>, zajrzyj do uchwały</td><td>{stanGmin('brak_danych')}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Pliki do mapy i arkusza</h2>
+  <p><a href="/api/v1/shelters.geojson"><code>shelters.geojson</code></a> ma rekordy ze współrzędnymi, we wszystkich statusach. Na mapie pokazuj <code>active</code>. Gdy <code>geo_dokladnosc</code> nie jest równe <code>adres</code>, położenie jest przybliżone, np. środek miejscowości.</p>
+  <p><a href="/api/v1/shelters.csv"><code>shelters.csv</code></a> ma wszystkie rekordy. Kodowanie to UTF-8, kolumny dzieli przecinek, a listy łączy znak <code>|</code>. Pole <code>geo</code> to kolumny <code>lat</code> i <code>lng</code>, a <code>potrzeby</code> to kolumny <code>potrzeby</code> i <code>potrzeby_stan_na</code>. Pola <code>pochodzenie</code> w tym pliku nie ma.</p>
+  <p>W arkuszu użyj importu z pliku tekstowego i ustaw kolumny z telefonami, <code>krs</code> i <code>vet_id</code> jako tekst. Inaczej program może usunąć znak + i zera z początku. Plik CSV nie ma miejsca na podpis współrzędnych, więc podaj go obok (patrz <a href="#licencje">licencje</a>).</p>
+
+  <h2>Przykłady</h2>
+  <h3>Schronisko dla gminy po numerze TERYT</h3>
+  <pre><code>{przykladGmina.trim()}</code></pre>
+  <h3>Mapa czynnych schronisk</h3>
+  <pre><code>{przykladMapa.trim()}</code></pre>
+  <h3>Schroniska, które szukają domów tymczasowych</h3>
+  <pre><code>{przykladDomy.trim()}</code></pre>
+
+  <h2 id="licencje">Współrzędne i licencje</h2>
+  <p>{GEO_ATTRIBUTION}.</p>
+  <p>{ODBL_NOTE_PL} Dotyczy to też plików CSV i GeoJSON.</p>
+  <p>Gminy i nazwy z programów: <a href={gminy.zrodlo.url} rel="external">{gminy.zrodlo.nazwa}</a>, licencja <a href={gminy.zrodlo.licencja_url} rel="external">{gminy.zrodlo.licencja}</a>. Nasze zmiany: {gminy.zrodlo.zmiany}.</p>
+
+  <h2>Stałe ID</h2>
+  <p>ID schronisk są stałe od wersji 1.0.0. Jeśli musimy je zmienić, piszemy o tym w <a href="/docs/changelog/">historii zmian</a>, a dawne ID trafia do <code>aliases</code> i dalej działa w <code>by-id</code> (odpowiedź ma nowe <code>id</code>). Tak było z trzema ID w wersji 2.1.0. Wszystkie ID są w ASCII.</p>
+
+  <h2>Znane ograniczenia</h2>
+  <p><code>types.d.ts</code> i <code>schema.json</code> opisują <code>id</code>, <code>email</code> i <code>www</code> jako zwykły tekst bez sprawdzania formatu. Sprawdzaj format w swojej aplikacji.</p>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  th {
+    font-weight: 600;
+    background: #f9f9f9;
+  }
+</style>
