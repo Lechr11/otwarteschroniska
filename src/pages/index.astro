@@ -23,6 +23,16 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   description={`${activeLabel} (także przytuliska i organizacje) · ${totalLabel} · ${wojLabel} · CC-BY 4.0 · Pierwsze otwarte API schronisk dla zwierząt w Polsce`}
 >
   <DatasetJsonLd slot="head" />
+  <Fragment slot="head">
+    <script is:inline>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('.pomagaj-box-btn');
+        if (a) window.va('event', { name: 'Klik: pole pomagaj' });
+      });
+    </script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+  </Fragment>
 
   <section class="hero">
     <p class="status-badge"><span class="dot" aria-hidden="true"></span> API działa · wersja danych {master.schema_version}</p>
