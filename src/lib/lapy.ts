@@ -2,8 +2,8 @@
 // Zasada wspólna dla serwisu: piesek wchodzi zza lewej krawędzi ekranu, przechodzi POD pomarańczowym
 // miejscem „Pomóż schronisku” (tam śladów nie widać) i wychodzi za górną krawędź po prawej.
 // Współrzędne drogi liczone dla układu strony przy szerokości 1440 px; SVG ma 2560 px i jest wyśrodkowany,
-// więc trop zaczyna się przy lewej krawędzi ekranu także na szerszych monitorach.
-// Ta sama droga i ten sam kształt łapy są na stronie /pomagaj/ (osobne repo, szablon statyczny).
+// więc trop zaczyna się przy lewej krawędzi ekranu na monitorach do 2560 px szerokości.
+// Ten sam kształt łapy i ta sama zasada drogi są na stronie /pomagaj/.
 
 export type Punkt = { x: number; y: number };
 export type Lapa = { x: number; y: number; kat: number; op: number };
