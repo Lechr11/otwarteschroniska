@@ -7,6 +7,7 @@ import Snippet from '../components/Snippet.astro';
 import CoverageChart from '../components/CoverageChart.astro';
 import DatasetJsonLd from '../components/DatasetJsonLd.astro';
 import Playground from '../components/Playground.tsx';
+import LapyTlo from '../components/LapyTlo.astro';
 import { loadMasterData, countActive, getUniqueWojewodztwa, pluralPl, formatDatePl } from '../lib/data';
 
 const master = loadMasterData();
@@ -39,6 +40,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     <script is:inline defer src="/_vercel/insights/script.js"></script>
   </Fragment>
 
+  <LapyTlo wariant="glowna" />
   <section class="hero">
     <p class="status-badge"><span class="dot" aria-hidden="true"></span> <span>API działa · wersja danych {master.schema_version}<span class="sb-data"> · stan na <time datetime={dataDate}>{formatDatePl(dataDate)}</time></span></span></p>
     <p class="status-data">Stan danych na <time datetime={dataDate}>{formatDatePl(dataDate)}</time></p>
@@ -200,6 +202,8 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     max-width: 640px;
   }
   .pomagaj-box {
+    position: relative; /* nad tropem łap (LapyTlo): piesek przechodzi pod polem */
+    z-index: 1;
     margin: 1.75rem auto 1.25rem;
     max-width: 40rem;
     padding: 1.25rem 1.5rem;

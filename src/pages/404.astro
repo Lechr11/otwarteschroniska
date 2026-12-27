@@ -1,12 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
+import LapyTlo from '../components/LapyTlo.astro';
 ---
 
 <Layout
   title="404 · Nie znaleziono | otwarteschroniska.org.pl"
   description="Pod tym adresem nie ma strony ani pliku API."
 >
+  <LapyTlo wariant="404" />
   <section class="page-404">
     <p class="status-404"><span class="code">404</span> Nie znaleziono</p>
     <h1>Tej strony tu nie ma</h1>
@@ -94,6 +96,8 @@ import Footer from '../components/Footer.astro';
     vertical-align: 0.1em;
   }
   .suggestions {
+    position: relative; /* nad tropem łap (LapyTlo): piesek przechodzi pod kartą „Pomóż schronisku” */
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 0.75rem;

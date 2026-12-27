@@ -1,0 +1,39 @@
+---
+// Blady trop psich łap w tle (dekoracja). Strona, która go używa, podnosi swoje pomarańczowe miejsce
+// „Pomóż schronisku” nad warstwę (position: relative; z-index: 1; nieprzezroczyste tło), żeby piesek przechodził pod nim.
+import { TROPY, SZEROKOSC, svgLap } from '../lib/lapy';
+
+interface Props {
+  wariant: keyof typeof TROPY;
+}
+const { wariant } = Astro.props;
+const t = TROPY[wariant];
+---
+<div class="lapy-tlo" aria-hidden="true" style={`height:${t.wysokosc}px`}>
+  <svg width={SZEROKOSC} height={t.wysokosc} viewBox={`0 0 ${SZEROKOSC} ${t.wysokosc}`} focusable="false" set:html={svgLap(t.lapy)} />
+</div>
+
+<style>
+  .lapy-tlo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .lapy-tlo svg {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin-left: -1280px;
+    fill: #ff4823;
+  }
+  @media (max-width: 1100px) {
+    .lapy-tlo { display: none; }
+  }
+  @media print {
+    .lapy-tlo { display: none; }
+  }
+</style>
