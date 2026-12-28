@@ -56,100 +56,51 @@ import LapyTlo from '../components/LapyTlo.astro';
 </Layout>
 
 <style>
-  .page-404 {
-    margin: 4rem 0 2rem;
-    text-align: center;
-  }
+  .page-404 { max-width: 640px; margin: var(--sp-64) auto 0; text-align: center; }
+  @media (max-width: 600px) { .page-404 { margin-top: var(--sp-32); } }
   .status-404 {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.85rem;
-    margin: 0 0 1rem;
-    background: #f5f5f5;
+    gap: var(--sp-8);
+    padding: var(--sp-4) var(--sp-12);
+    margin: 0 0 var(--sp-16);
+    background: var(--color-bg-soft);
     border: 1px solid var(--color-border);
-    border-radius: 9999px;
-    font-size: 0.8rem;
+    border-radius: 999px;
+    font-size: var(--fs-micro);
     font-family: var(--font-mono);
     color: var(--color-muted);
   }
-  .status-404 .code {
-    font-weight: 600;
-  }
-  .page-404 h1 {
-    margin: 0.5em 0;
-  }
-  .page-404 .lead {
-    color: var(--color-muted);
-    margin: 0.5em auto 2rem;
-    text-wrap: balance;
-  }
+  .status-404 .code { font-weight: 600; }
+  .page-404 .lead { color: var(--color-muted); margin-bottom: var(--sp-32); text-wrap: balance; }
   .page-404 > p { margin-left: auto; margin-right: auto; }
+  .page-404 :global(.szukaj-ramka) { max-width: none; }
+  .suggestions { position: relative; z-index: 1; margin: var(--sp-32) 0 0; text-align: left; } /* nad tropem łap (LapyTlo): piesek przechodzi pod kartami */
   .suggestion.szeroka { grid-column: 1 / -1; }
-  .page-404 :global(.szukaj-ramka) { max-width: 600px; }
+  .hint { margin-top: var(--sp-32); font-size: var(--fs-small); color: var(--color-muted); }
+
   .suggestions {
-    position: relative; /* nad tropem łap (LapyTlo): piesek przechodzi pod kartami */
-    z-index: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 0.75rem;
-    margin: 2rem auto;
-    max-width: 600px;
-    text-align: left;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--sp-16);
   }
   .suggestion {
     display: grid;
     grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto 1fr;
     align-items: start;
-    column-gap: 0.5rem;
-    padding: 1rem 1.25rem;
+    column-gap: var(--sp-8);
+    padding: var(--sp-16);
     border: 1px solid var(--color-border);
     border-radius: var(--r-ctl);
     text-decoration: none;
     color: var(--color-text);
-    background: white;
-    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    background: var(--color-bg);
+    transition: border-color 0.15s ease;
   }
-  .suggestion:hover {
-    border-color: var(--color-text);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    opacity: 1;
-  }
-  .suggestion-label {
-    grid-column: 1;
-    grid-row: 1;
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-  .suggestion-desc {
-    grid-column: 1;
-    grid-row: 2;
-    color: var(--color-muted);
-    font-size: 0.85rem;
-    margin-top: 0.15rem;
-  }
-  .suggestion-arrow {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 1.1rem;
-    transition: transform 0.15s ease, color 0.15s ease;
-  }
-  .suggestion:hover .suggestion-arrow {
-    color: var(--color-text);
-    transform: translateX(2px);
-  }
-  .hint {
-    margin-top: 2rem;
-    font-size: 0.9rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .suggestion, .suggestion-arrow { transition: none; }
-    .suggestion:hover { transform: none; }
-    .suggestion:hover .suggestion-arrow { transform: none; }
-  }
+  .suggestion:hover { border-color: var(--color-text); }
+  .suggestion-label { grid-column: 1; font-weight: 600; }
+  .suggestion-desc { grid-column: 1; grid-row: 2; font-size: var(--fs-small); color: var(--color-muted); }
+  .suggestion-arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--color-muted); }
+  .suggestion:hover .suggestion-arrow { color: var(--color-text); }
 </style>

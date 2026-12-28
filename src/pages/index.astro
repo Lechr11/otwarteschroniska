@@ -47,7 +47,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     <p class="status-data">Stan danych na <time datetime={dataDate}>{formatDatePl(dataDate)}</time></p>
     <h1>Otwarte API schronisk dla zwierząt w&nbsp;Polsce</h1>
     <p class="lead">
-      <strong>{activeLabel}</strong> · {totalLabel} · {wojLabel} · Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC BY 4.0</a>
+      <strong>{activeLabel}</strong>&nbsp;· {totalLabel}&nbsp;· {wojLabel}&nbsp;· Licencja <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC BY 4.0</a>
     </p>
     <p class="hero-cta">
       <a href="/api/v1/shelters.json" class="btn">Pobierz dane (JSON)</a>
@@ -146,31 +146,20 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
 </Layout>
 
 <style>
-  .hero {
-    margin: 2rem 0 3rem;
-    text-align: center;
-  }
-  .hero h1 {
-    margin: 0.4em 0;
-  }
-  .status-data { display: none; }
-  @media (max-width: 360px) {
-    .hero .status-badge { font-size: 0.72rem; white-space: nowrap; padding-left: 0.7rem; padding-right: 0.7rem; }
-  }
-  @media (max-width: 560px) {
-    .status-badge .sb-data { display: none; }
-    .status-data { display: block; margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--color-muted); }
-  }
+  .hero { margin: 0 0 var(--sp-48); text-align: center; }
+  .hero h1 { font-size: var(--fs-h1-glowna); margin: var(--sp-16) 0; }
+  .hero > p { margin-left: auto; margin-right: auto; }
   .status-badge {
     display: inline-flex;
+    max-width: none;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.85rem;
-    margin: 0 0 1rem;
+    gap: var(--sp-8);
+    padding: var(--sp-4) var(--sp-12);
+    margin: 0;
     background: #f0fdf4;
     border: 1px solid #bbf7d0;
-    border-radius: 9999px;
-    font-size: 0.8rem;
+    border-radius: 999px;
+    font-size: var(--fs-micro);
     font-family: var(--font-mono);
     color: #15803d;
   }
@@ -179,7 +168,6 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     height: 7px;
     background: #10b981;
     border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
     animation: pulse 2s infinite;
   }
   @keyframes pulse {
@@ -187,110 +175,78 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
     100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
   }
-  /* Przy prefers-reduced-motion bez animacji i przesunięć */
-  @media (prefers-reduced-motion: reduce) {
-    .status-badge .dot { animation: none; }
-    .btn, .next-card, .next-card-arrow { transition: none; }
-    .btn:hover, .next-card:hover { transform: none; }
-    .next-card:hover .next-card-arrow { transform: none; }
-  }
-  .lead {
-    font-size: 1.15rem;
-    color: var(--color-muted);
-    margin: 0.5em 0;
-  }
-  .lead-note {
-    font-size: 0.9rem;
-    color: var(--color-muted);
-    margin: 0.25em auto 0;
-    max-width: 640px;
-  }
-  .drugi-krok { margin: 0.9rem 0 0; }
-  .drugi-krok a { display: inline-block; padding: 0.35rem 0; }
-  @media (max-width: 480px) {
-    .hero { display: flex; flex-direction: column; align-items: center; }
-    .hero h1 { font-size: 2.1rem; }
-    .hero .hero-cta { order: 1; gap: 0.75rem; flex-wrap: nowrap; }
-    .hero .lead-note { order: 2; }
-    .hero :global(.szukaj-ramka) { margin-top: 1rem; margin-bottom: 0; }
-    .hero-cta .btn { padding: 0.7rem 0.9rem; font-size: 0.9rem; white-space: nowrap; }
-  }
-  @media (max-width: 360px) {
-    .hero .hero-cta { flex-wrap: wrap; }
-  }
-  .hero-cta {
-    margin: 1.5rem 0;
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+  .status-data { display: none; }
+  .lead { font-size: var(--fs-h3); color: var(--color-muted); text-wrap: balance; }
+  .lead-note { font-size: var(--fs-small); color: var(--color-muted); margin-bottom: var(--sp-8); max-width: 640px; }
+  .drugi-krok { margin: var(--sp-8) 0 calc(-1 * var(--sp-8)); }
+  .drugi-krok a { display: inline-block; padding: var(--sp-8) 0; }
+  .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); margin: var(--sp-24) 0; }
   .btn {
     display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background: var(--color-accent);
-    color: white;
+    min-height: 48px;
+    padding: 0.625rem var(--sp-24);
+    font-weight: 600;
     text-decoration: none;
-    border: 1px solid var(--color-accent);
-    font-weight: 500;
+    color: var(--color-bg);
+    background: var(--color-text);
+    border: 1px solid var(--color-text);
     border-radius: var(--r-ctl);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   }
-  .btn-secondary {
-    background: white;
-    color: var(--color-accent);
+  .btn-secondary { color: var(--color-text); background: var(--color-bg); }
+  @media (hover: hover) {
+    .btn:hover { color: var(--color-text); background: var(--color-bg); }
+    .btn-secondary:hover { color: var(--color-bg); background: var(--color-text); }
   }
-  .btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  @media (max-width: 560px) {
+    .status-badge .sb-data { display: none; }
+    .status-data { display: block; margin: var(--sp-8) 0 0; font-size: var(--fs-small); color: var(--color-muted); }
   }
-  .btn:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  @media (max-width: 480px) {
+    .hero { display: flex; flex-direction: column; align-items: center; }
+    .hero .hero-cta { order: 1; flex-wrap: nowrap; }
+    .hero .lead-note { order: 2; }
+    .hero :global(.szukaj-ramka) { margin: var(--sp-8) 0 0; }
+    .hero-cta .btn { padding: var(--sp-12); font-size: var(--fs-small); line-height: 1.45; white-space: nowrap; }
+    .lead { font-size: var(--fs-body); }
+  }
+  @media (max-width: 370px) {
+    .hero .hero-cta { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .status-badge .dot { animation: none; }
   }
 
-  .section {
-    margin: 2.5rem 0;
-  }
-  /* Sekcja „O projekcie” */
-  .mission p {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: var(--color-text);
-    max-width: var(--text-width);
-  }
-  .mission .mission-close {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--color-border);
-    font-size: 1.1rem;
-  }
+  .section { margin: var(--sp-48) 0 0; }
+  .mission .mission-close { margin-top: var(--sp-24); padding-top: var(--sp-24); border-top: 1px solid var(--color-border); }
+  .muted { color: var(--color-muted); font-size: var(--fs-small); }
+
   /* Karty „Co dalej?” */
   .next-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 0.75rem;
-    margin-top: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--sp-16);
   }
   .next-card {
     display: grid;
     grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto 1fr;
     align-items: start;
-    column-gap: 0.5rem;
-    padding: 1rem 1.25rem;
+    column-gap: var(--sp-8);
+    padding: var(--sp-16);
     border: 1px solid var(--color-border);
     border-radius: var(--r-ctl);
     text-decoration: none;
     color: var(--color-text);
-    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-    background: white;
+    background: var(--color-bg);
+    transition: border-color 0.15s ease;
   }
-  .hero > p { margin-left: auto; margin-right: auto; }
-  .next-card.help-card {
-    border-color: var(--color-help);
-    background: #fff3ee;
-  }
+  .next-card:hover { border-color: var(--color-text); }
+  .next-card-label { grid-column: 1; font-weight: 600; }
+  .next-card-desc { grid-column: 1; grid-row: 2; font-size: var(--fs-small); color: var(--color-muted); }
+  .next-card-arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--color-muted); }
+  .next-card:hover .next-card-arrow { color: var(--color-text); }
+  .next-card.help-card { border-color: var(--color-help); background: var(--color-help-soft); }
+  .next-card.help-card:hover { border-color: var(--color-text); }
   .help-card .help-dot {
     display: inline-block;
     width: 0.5em;
@@ -300,38 +256,4 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     background: var(--color-help);
     vertical-align: 0.1em;
   }
-  .next-card:hover {
-    border-color: var(--color-text);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    opacity: 1;
-  }
-  .next-card-label {
-    grid-column: 1;
-    grid-row: 1;
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-  .next-card-desc {
-    grid-column: 1;
-    grid-row: 2;
-    color: var(--color-muted);
-    font-size: 0.85rem;
-    margin-top: 0.15rem;
-  }
-  .next-card-arrow {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 1.1rem;
-    transition: transform 0.15s ease, color 0.15s ease;
-  }
-  .next-card:hover .next-card-arrow {
-    color: var(--color-text);
-    transform: translateX(2px);
-  }
-
-  .muted { color: var(--color-muted); font-size: 0.9rem; }
 </style>

@@ -1,6 +1,6 @@
 // Przykład na żywo: wybór województwa, pobranie pliku, wynik jako JSON.
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 
 const WOJEWODZTWA: Array<[string, string]> = [
   ['dolnoslaskie', 'Dolnośląskie'],
@@ -24,6 +24,9 @@ const WOJEWODZTWA: Array<[string, string]> = [
 // Pokazywany adres jest pełny; pobranie idzie adresem względnym (działa lokalnie i na produkcji).
 const DISPLAY_API = 'https://otwarteschroniska.org.pl/api/v1';
 const FETCH_API = '/api/v1';
+
+/** Adres może się złamać tylko po ukośniku, nie w środku słowa. */
+const zLamaniem = (adres: string) => adres.split(/(?<=[^/]\/)(?!\/)/).map((c, i) => <Fragment key={i}>{i > 0 && <wbr />}{c}</Fragment>);
 
 export default function Playground() {
   const [woj, setWoj] = useState<string>('');
@@ -76,7 +79,7 @@ export default function Playground() {
       </label>
 
       <div className="endpoint-display">
-        <strong>Adres:</strong> {woj ? (<a href={`${DISPLAY_API}/shelters/${woj}.json`} target="_blank" rel="noopener"><code>{endpoint}</code></a>) : (<code>{endpoint}</code>)}
+        <strong>Adres:</strong> {woj ? (<a href={`${DISPLAY_API}/shelters/${woj}.json`} target="_blank" rel="noopener"><code>{zLamaniem(endpoint)}</code></a>) : (<code>{zLamaniem(endpoint)}</code>)}
       </div>
 
       <div className="response-area">
@@ -91,44 +94,41 @@ export default function Playground() {
 
       <style>{`
         .playground {
-          margin: 2rem 0;
-          border: 1px solid var(--color-border, #e5e5e5);
-          padding: 1.5rem;
-          border-radius: 4px;
+          margin: var(--sp-24) 0 0;
+          padding: var(--sp-24);
+          border: 1px solid var(--color-border);
+          border-radius: var(--r-box);
         }
         .playground-label {
           display: flex;
           align-items: center;
-          gap: 1rem;
-          margin-bottom: 1rem;
+          gap: var(--sp-8) var(--sp-16);
           flex-wrap: wrap;
+          font-weight: 600;
         }
         .playground-label select {
-          padding: 0.5rem;
-          font-size: 1rem;
-          border: 1px solid var(--color-border, #e5e5e5);
-          background: white;
-          font-family: inherit;
+          min-height: 48px;
+          padding: var(--sp-8) var(--sp-12);
+          font: inherit;
+          font-weight: 400;
+          color: inherit;
+          background: var(--color-bg);
+          border: 2px solid var(--color-text);
+          border-radius: var(--r-ctl);
         }
         .endpoint-display {
-          margin: 1rem 0;
-          padding: 0.75rem;
-          background: #f9f9f9;
-          font-size: 0.9rem;
-          border-radius: 3px;
+          margin: var(--sp-16) 0;
+          padding: var(--sp-12) var(--sp-16);
+          font-size: var(--fs-small);
+          background: var(--color-bg-soft);
+          border-radius: var(--r-ctl);
         }
-        .endpoint-display code {
-          background: transparent;
-          padding: 0;
-        }
-        .response-area pre {
-          max-height: 400px;
-          overflow-y: auto;
-          font-size: 0.85rem;
-          margin: 0;
-        }
+        .endpoint-display code { background: transparent; padding: 0; }
+        .response-area p { margin: 0; }
+        .response-area pre { max-height: 400px; overflow-y: auto; margin: 0; }
         .response-area .error { color: #c00; }
-        .response-area .muted { color: #888; font-style: italic; }
+        .response-area .muted { font-size: var(--fs-small); color: var(--color-muted); }
+        @media (max-width: 600px) { .playground { padding: var(--sp-16); } }
       `}</style>
     </div>
   );

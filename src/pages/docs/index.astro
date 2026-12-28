@@ -37,15 +37,15 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
       <tr><th>Adres</th><th>Co zwraca</th></tr>
     </thead>
     <tbody>
-      <tr><td><a href="/api/v1/manifest.json"><code>/api/v1/manifest.json</code></a></td><td>Opis zbioru: wersja, data danych, liczba rekordów, pokrycie pól, lista adresów</td></tr>
-      <tr><td><a href="/api/v1/shelters.json"><code>/api/v1/shelters.json</code></a></td><td>Wszystkie rekordy ({master.total_shelters}) jako tablica, ok. {sizeAll}</td></tr>
-      <tr><td><a href="/api/v1/shelters/wielkopolskie.json"><code>/api/v1/shelters/{'{wojewodztwo}'}.json</code></a></td><td>Rekordy jednego województwa (slug małymi literami bez polskich znaków, np. <code>wielkopolskie</code>, <code>lodzkie</code>)</td></tr>
-      <tr><td><a href={`/api/v1/shelters/by-id/${exampleId}.json`}><code>/api/v1/shelters/by-id/{'{id}'}.json</code></a></td><td>Jeden rekord według <code>id</code>. Dawne <code>id</code> z pola <code>aliases</code> też działa</td></tr>
-      <tr><td><a href="/api/v1/shelters.csv"><code>/api/v1/shelters.csv</code></a></td><td>Wszystkie rekordy do arkusza, bez pola <code>pochodzenie</code></td></tr>
-      <tr><td><a href="/api/v1/shelters.geojson"><code>/api/v1/shelters.geojson</code></a></td><td>Rekordy ze współrzędnymi, do mapy</td></tr>
-      <tr><td><a href="/api/v1/gminy.json"><code>/api/v1/gminy.json</code></a></td><td>Gminy ({total_gminy}) i schroniska, które wskazują ich programy opieki nad zwierzętami. Źródło: <a href="https://wetmapa.pl/programy-gmin" rel="external">wetmapa.pl</a> (CC BY 4.0)</td></tr>
-      <tr><td><a href="/api/v1/schema.json"><code>/api/v1/schema.json</code></a></td><td>JSON Schema jednego rekordu (draft 2020-12)</td></tr>
-      <tr><td><a href="/api/v1/types.d.ts"><code>/api/v1/types.d.ts</code></a></td><td>Typy TypeScript (zapisz plik lokalnie i zaimportuj)</td></tr>
+      <tr><td><a href="/api/v1/manifest.json"><code>/api/v1/<wbr />manifest.json</code></a></td><td>Opis zbioru: wersja, data danych, liczba rekordów, pokrycie pól, lista adresów</td></tr>
+      <tr><td><a href="/api/v1/shelters.json"><code>/api/v1/<wbr />shelters.json</code></a></td><td>Wszystkie rekordy ({master.total_shelters}) jako tablica, ok. {sizeAll}</td></tr>
+      <tr><td><a href="/api/v1/shelters/wielkopolskie.json"><code>/api/v1/<wbr />shelters/<wbr />{'{wojewodztwo}'}.json</code></a></td><td>Rekordy jednego województwa (slug małymi literami bez polskich znaków, np. <code>wielkopolskie</code>, <code>lodzkie</code>)</td></tr>
+      <tr><td><a href={`/api/v1/shelters/by-id/${exampleId}.json`}><code>/api/v1/<wbr />shelters/<wbr />by-id/<wbr />{'{id}'}.json</code></a></td><td>Jeden rekord według <code>id</code>. Dawne <code>id</code> z pola <code>aliases</code> też działa</td></tr>
+      <tr><td><a href="/api/v1/shelters.csv"><code>/api/v1/<wbr />shelters.csv</code></a></td><td>Wszystkie rekordy do arkusza, bez pola <code>pochodzenie</code></td></tr>
+      <tr><td><a href="/api/v1/shelters.geojson"><code>/api/v1/<wbr />shelters.geojson</code></a></td><td>Rekordy ze współrzędnymi, do mapy</td></tr>
+      <tr><td><a href="/api/v1/gminy.json"><code>/api/v1/<wbr />gminy.json</code></a></td><td>Gminy ({total_gminy}) i schroniska, które wskazują ich programy opieki nad zwierzętami. Źródło: <a href="https://wetmapa.pl/programy-gmin" rel="external">wetmapa.pl</a> (CC BY 4.0)</td></tr>
+      <tr><td><a href="/api/v1/schema.json"><code>/api/v1/<wbr />schema.json</code></a></td><td>JSON Schema jednego rekordu (draft 2020-12)</td></tr>
+      <tr><td><a href="/api/v1/types.d.ts"><code>/api/v1/<wbr />types.d.ts</code></a></td><td>Typy TypeScript (zapisz plik lokalnie i zaimportuj)</td></tr>
     </tbody>
   </table></div>
   <p>Adresy z rekordami (<code>shelters.json</code>, <code>shelters.csv</code>, <code>shelters.geojson</code>, pliki województw i <code>by-id</code>) zwracają wpisy we wszystkich statusach. Jeśli pokazujesz tylko czynne schroniska, filtruj po <code>status === "active"</code>.</p>

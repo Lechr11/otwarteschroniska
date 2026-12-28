@@ -21,33 +21,31 @@
     z-index: 1;
     width: 100%;
     max-width: 40rem;
-    margin: 1.75rem auto 1.25rem;
-    padding: 1.25rem 1.5rem;
-    background: #fff3ee;
+    margin: var(--sp-32) auto var(--sp-24);
+    padding: var(--sp-24);
+    background: var(--color-help-soft);
     border: 2px solid var(--color-help);
     border-radius: var(--r-box);
-    color: var(--color-text);
-    font-size: 1.0625rem;
     text-align: left;
   }
-  h2 { margin: 0 0 0.3rem; }
-  p { margin: 0 0 0.9rem; max-width: none; }
-  label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
-  .szukaj-pole { display: flex; gap: 0.5rem; }
+  h2 { margin: 0 0 var(--sp-8); }
+  p { margin: 0 0 var(--sp-16); max-width: none; }
+  label { display: block; margin-bottom: var(--sp-4); font-weight: 600; }
+  .szukaj-pole { display: flex; gap: var(--sp-8); }
   input {
     flex: 1;
     min-width: 0;
     min-height: 48px;
-    padding: 0.5rem 0.9rem;
+    padding: var(--sp-8) var(--sp-16);
     font: inherit;
     color: inherit;
-    background: #ffffff;
+    background: var(--color-bg);
     border: 2px solid var(--color-text);
     border-radius: var(--r-ctl);
   }
   button {
     min-height: 48px;
-    padding: 0.65rem 1.25rem;
+    padding: var(--sp-8) var(--sp-24);
     font: inherit;
     font-weight: 700;
     color: var(--color-text);
@@ -57,9 +55,10 @@
     cursor: pointer;
   }
   @media (hover: hover) {
-    button:hover { background: var(--color-text); border-color: var(--color-text); color: #ffffff; }
+    button:hover { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
   }
   @media (max-width: 600px) {
-    .szukaj-ramka { padding: 1.1rem; }
+    .szukaj-ramka { padding: var(--sp-16); }
+    button { padding-inline: var(--sp-16); }
   }
 </style>

@@ -32,16 +32,14 @@ const geoPrzed = GEO_ATTRIBUTION.endsWith(OSM_URL) ? GEO_ATTRIBUTION.slice(0, -O
 <style>
   .site-footer {
     max-width: var(--max-width);
-    margin: 4rem auto 2rem;
-    padding: 2rem 1.5rem 0;
+    margin: 0 auto var(--sp-32);
+    padding: var(--sp-32) var(--sp-24) 0;
     border-top: 1px solid var(--color-border);
     text-align: center;
-    font-size: 0.9rem;
+    font-size: var(--fs-small);
   }
-  .site-footer p { margin: 0.4em 0; }
-  .site-footer .footer-mission { font-size: 0.95rem; font-weight: 500; }
-  .site-footer .footer-meta { color: var(--color-text); }
-  .site-footer .footer-geo { font-size: 0.8rem; max-width: 680px; margin-left: auto; margin-right: auto; }
-  .site-footer .footer-built { font-size: 0.85rem; margin-top: 0.75rem; }
+  .site-footer p { margin: var(--sp-8) 0; }
+  .site-footer .footer-mission { font-weight: 600; }
+  .site-footer .footer-geo { font-size: var(--fs-micro); max-width: 680px; margin: var(--sp-16) auto; }
   .site-footer .muted { color: var(--color-muted); }
 </style>

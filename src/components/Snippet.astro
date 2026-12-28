@@ -72,22 +72,22 @@ console.table(byWoj);`,
 </div>
 
 <style>
-  .snippet-tabs { margin: 1rem 0; }
-  .snippet-tabs input[type="radio"] { display: none; }
+  .snippet-tabs { position: relative; margin: var(--sp-16) 0 0; }
+  .snippet-tabs input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 
   .tab-labels {
     display: flex;
     overflow-x: auto;
     scrollbar-width: none;
-    gap: 0.25rem;
+    gap: var(--sp-4);
     border-bottom: 1px solid var(--color-border);
   }
   .tab-labels label {
-    padding: 0.55rem 1rem;
+    padding: var(--sp-8) var(--sp-16);
     white-space: nowrap;
     flex-shrink: 0;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: var(--fs-small);
     font-family: var(--font-mono);
     user-select: none;
     color: var(--color-muted);
@@ -97,16 +97,25 @@ console.table(byWoj);`,
   }
   .tab-labels label:hover {
     color: var(--color-text);
-    background: #fafafa;
+    background: var(--color-bg-soft);
   }
 
   .tab-content { display: none; margin-top: 0; }
-  .tab-content pre { margin: 0; border-top: none; border-radius: 0 0 4px 4px; }
+  .tab-content pre { margin: 0; border-top: none; border-radius: 0 0 var(--r-ctl) var(--r-ctl); }
 
   /* Komentarze w przykładach */
   .token-comment {
-    color: #94a3b8;
+    color: var(--color-muted);
     font-style: italic;
+  }
+
+  /* Fokus z klawiatury na wybranej zakładce */
+  #lang-curl:focus-visible ~ .tab-labels label[for="lang-curl"],
+  #lang-js:focus-visible ~ .tab-labels label[for="lang-js"],
+  #lang-python:focus-visible ~ .tab-labels label[for="lang-python"],
+  #lang-node:focus-visible ~ .tab-labels label[for="lang-node"] {
+    outline: 3px solid var(--color-text);
+    outline-offset: -3px;
   }
 
   /* Przełączanie zakładek */

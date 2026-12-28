@@ -129,7 +129,8 @@ describe('/docs/', () => {
   it('wymienia każdy adres z manifestu', async () => {
     const { endpoints } = await (await (manifestGet as any)({})).json();
     // {'{id}'} w Astro to {id} na stronie
-    const strona = plik('src/pages/docs/index.astro').replace(/\{'(\{\w+\})'\}/g, '$1');
+    // <wbr /> to tylko miejsce złamania wiersza w adresie
+    const strona = plik('src/pages/docs/index.astro').replaceAll('<wbr />', '').replace(/\{'(\{\w+\})'\}/g, '$1');
     const adresy = Object.values(endpoints) as string[];
     expect(adresy.length).toBeGreaterThanOrEqual(9);
     for (const a of adresy) expect(strona).toContain(`<code>${a}</code>`);
