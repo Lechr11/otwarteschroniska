@@ -33,6 +33,10 @@
     }
   ],
   "rewrites": [
+    { "source": "/schroniska", "destination": "https://otwarteschroniska-katalog.vercel.app/schroniska/" },
+    { "source": "/schroniska/", "destination": "https://otwarteschroniska-katalog.vercel.app/schroniska/" },
+    { "source": "/schroniska/:path*/", "destination": "https://otwarteschroniska-katalog.vercel.app/schroniska/:path*/" },
+    { "source": "/schroniska/:path*", "destination": "https://otwarteschroniska-katalog.vercel.app/schroniska/:path*" },
     { "source": "/pomagaj", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/" },
     { "source": "/pomagaj/", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/" },
     { "source": "/pomagaj/:path*", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/:path*" }
