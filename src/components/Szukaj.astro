@@ -1,0 +1,65 @@
+---
+// Pole wyszukiwarki schronisk. Wysyła miejscowość do /schroniska/, gdzie pokazuje się wynik.
+---
+
+<section class="szukaj-ramka" aria-labelledby="szukaj-tytul">
+  <h2 id="szukaj-tytul">Szukasz schroniska dla&nbsp;zwierząt?</h2>
+  <p>Pokażemy schronisko, które wskazuje gmina, i najbliższe czynne.</p>
+  <form action="/schroniska/" method="get" role="search">
+    <label for="miejscowosc">Wpisz miejscowość</label>
+    <div class="szukaj-pole">
+      <input type="text" id="miejscowosc" name="miejscowosc" autocomplete="address-level2" autocapitalize="words" spellcheck="false" enterkeyhint="search" required />
+      <button type="submit">Szukaj</button>
+    </div>
+  </form>
+  <slot />
+</section>
+
+<style>
+  .szukaj-ramka {
+    position: relative; /* nad tropem łap (LapyTlo): piesek przechodzi pod polem */
+    z-index: 1;
+    width: 100%;
+    max-width: 40rem;
+    margin: 1.75rem auto 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: #fff3ee;
+    border: 2px solid var(--color-help);
+    border-radius: var(--r-box);
+    color: var(--color-text);
+    font-size: 1.0625rem;
+    text-align: left;
+  }
+  h2 { margin: 0 0 0.3rem; }
+  p { margin: 0 0 0.9rem; max-width: none; }
+  label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+  .szukaj-pole { display: flex; gap: 0.5rem; }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.5rem 0.9rem;
+    font: inherit;
+    color: inherit;
+    background: #ffffff;
+    border: 2px solid var(--color-text);
+    border-radius: var(--r-ctl);
+  }
+  button {
+    min-height: 48px;
+    padding: 0.65rem 1.25rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-text);
+    background: var(--color-help);
+    border: 2px solid var(--color-help);
+    border-radius: var(--r-ctl);
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    button:hover { background: var(--color-text); border-color: var(--color-text); color: #ffffff; }
+  }
+  @media (max-width: 600px) {
+    .szukaj-ramka { padding: 1.1rem; }
+  }
+</style>

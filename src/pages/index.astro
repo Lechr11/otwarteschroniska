@@ -7,6 +7,7 @@ import Snippet from '../components/Snippet.astro';
 import CoverageChart from '../components/CoverageChart.astro';
 import DatasetJsonLd from '../components/DatasetJsonLd.astro';
 import Playground from '../components/Playground.tsx';
+import Szukaj from '../components/Szukaj.astro';
 import LapyTlo from '../components/LapyTlo.astro';
 import { loadMasterData, countActive, getUniqueWojewodztwa, pluralPl, formatDatePl } from '../lib/data';
 
@@ -28,7 +29,7 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     <script is:inline>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
       document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('.pomagaj-box-btn');
+        var a = e.target.closest && e.target.closest('.link-pomagaj');
         if (!a) return;
         window.va('event', { name: 'Klik: pole pomagaj' });
         if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -52,11 +53,9 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
       <a href="/api/v1/shelters.json" class="btn">Pobierz dane (JSON)</a>
       <a href="/api/v1/schema.json" class="btn btn-secondary">JSON Schema</a>
     </p>
-    <aside class="pomagaj-box" aria-labelledby="pomagaj-box-title">
-      <p class="pomagaj-box-title" id="pomagaj-box-title">Nie programujesz, a chcesz pomóc schronisku?</p>
-      <p class="pomagaj-box-text">Skopiuj gotowe polecenie do ChatGPT albo Claude. Czat znajdzie schronisko blisko Ciebie i pomoże napisać wiadomość, post albo plan zbiórki.</p>
-      <a href="/pomagaj/" class="pomagaj-box-btn">Zobacz gotowe polecenia <span aria-hidden="true">→</span></a>
-    </aside>
+    <Szukaj>
+      <p class="drugi-krok">Chcesz pomóc? <a href="/pomagaj/" class="link-pomagaj">Zobacz gotowe polecenia</a></p>
+    </Szukaj>
     <p class="lead-note">
       Liczba czynnych obejmuje też przytuliska i organizacje. Dane zawierają również wpisy zamknięte, połączone i niepotwierdzone. Każdy wpis ma pole <code>status</code>.
     </p>
@@ -100,6 +99,11 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   <section class="section">
     <h2>Co dalej?</h2>
     <div class="next-cards">
+      <a href="/schroniska/" class="next-card help-card">
+        <span class="next-card-label"><span class="help-dot" aria-hidden="true"></span>Znajdź schronisko</span>
+        <span class="next-card-desc">Wpisz miejscowość i zobacz najbliższe</span>
+        <span class="next-card-arrow" aria-hidden="true">→</span>
+      </a>
       <a href="/pomagaj/" class="next-card help-card">
         <span class="next-card-label"><span class="help-dot" aria-hidden="true"></span>Pomóż schronisku</span>
         <span class="next-card-desc">Gotowe polecenia do ChatGPT i Claude</span>
@@ -201,52 +205,14 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
     margin: 0.25em auto 0;
     max-width: 640px;
   }
-  .pomagaj-box {
-    position: relative; /* nad tropem łap (LapyTlo): piesek przechodzi pod polem */
-    z-index: 1;
-    margin: 1.75rem auto 1.25rem;
-    max-width: 40rem;
-    padding: 1.25rem 1.5rem;
-    background: #fff3ee;
-    border: 2px solid #ff4823;
-    border-radius: var(--r-box);
-    text-align: center;
-  }
-  .pomagaj-box-title {
-    margin: 0 0 0.4rem;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #1a1a1a;
-  }
-  .pomagaj-box-text {
-    margin: 0 0 1rem;
-    color: #1a1a1a;
-  }
-  .pomagaj-box-btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background: #ff4823;
-    color: #1a1a1a;
-    font-weight: 700;
-    text-decoration: none;
-    border-radius: var(--r-ctl);
-  }
-  .pomagaj-box-btn:hover,
-  .pomagaj-box-btn:focus-visible {
-    opacity: 1;
-    background: #1a1a1a;
-    color: #ffffff;
-  }
-  .pomagaj-box-btn:focus-visible {
-    outline: 3px solid #1a1a1a;
-    outline-offset: 2px;
-  }
+  .drugi-krok { margin: 0.9rem 0 0; }
+  .drugi-krok a { display: inline-block; padding: 0.35rem 0; }
   @media (max-width: 480px) {
     .hero { display: flex; flex-direction: column; align-items: center; }
     .hero h1 { font-size: 2.1rem; }
     .hero .hero-cta { order: 1; gap: 0.75rem; flex-wrap: nowrap; }
     .hero .lead-note { order: 2; }
-    .hero .pomagaj-box { margin-top: 1rem; margin-bottom: 0; }
+    .hero :global(.szukaj-ramka) { margin-top: 1rem; margin-bottom: 0; }
     .hero-cta .btn { padding: 0.7rem 0.9rem; font-size: 0.9rem; white-space: nowrap; }
   }
   @media (max-width: 360px) {
@@ -322,7 +288,6 @@ const wojLabel = `${wojCount} ${pluralPl(wojCount, 'województwo', 'województwa
   }
   .hero > p { margin-left: auto; margin-right: auto; }
   .next-card.help-card {
-    grid-column: 1 / -1;
     border-color: var(--color-help);
     background: #fff3ee;
   }

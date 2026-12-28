@@ -1,6 +1,6 @@
 // Ślady psich łap w tle strony głównej i 404 (dekoracja, aria-hidden).
 // Zasada wspólna dla serwisu: piesek wchodzi zza lewej krawędzi ekranu, przechodzi POD pomarańczowym
-// miejscem „Pomóż schronisku” (tam śladów nie widać) i wychodzi za górną krawędź po prawej.
+// polem wyszukiwarki (tam śladów nie widać) i wychodzi za górną krawędź po prawej.
 // Współrzędne drogi liczone dla układu strony przy szerokości 1440 px; SVG ma 2560 px i jest wyśrodkowany,
 // więc trop zaczyna się przy lewej krawędzi ekranu na monitorach do 2560 px szerokości.
 // Ten sam kształt łapy i ta sama zasada drogi są na stronie /pomagaj/.
@@ -69,7 +69,7 @@ export function trop(
 }
 
 export const TROPY = {
-  // główna: wejście nisko z lewej, pod ramką „Nie programujesz, a chcesz pomóc schronisku?”, w górę obok menu
+  // główna: wejście nisko z lewej, pod polem wyszukiwarki, w górę obok menu
   glowna: {
     wysokosc: 1020,
     lapy: trop(
@@ -81,7 +81,7 @@ export const TROPY = {
       ]),
     ),
   },
-  // 404: wejście z lewej, pod kartą „Pomóż schronisku”, wyjście w górę z prawej
+  // 404: wejście z lewej, pod polem wyszukiwarki, wyjście w górę z prawej
   '404': {
     wysokosc: 680,
     lapy: trop(

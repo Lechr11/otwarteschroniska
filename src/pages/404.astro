@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
+import Szukaj from '../components/Szukaj.astro';
 import LapyTlo from '../components/LapyTlo.astro';
 ---
 
@@ -13,12 +14,14 @@ import LapyTlo from '../components/LapyTlo.astro';
     <p class="status-404"><span class="code">404</span> Nie znaleziono</p>
     <h1>Tej strony tu nie ma</h1>
     <p class="lead">
-      Być może w adresie jest literówka albo strona zmieniła miejsce. Spróbuj jednego z miejsc poniżej.
+      Być może w adresie jest literówka albo strona zmieniła miejsce. Wpisz miejscowość albo wybierz jedno z miejsc niżej.
     </p>
 
+    <Szukaj />
+
     <div class="suggestions">
-      <a href="/pomagaj/" class="suggestion help-card">
-        <span class="suggestion-label"><span class="help-dot" aria-hidden="true"></span>Pomóż schronisku</span>
+      <a href="/pomagaj/" class="suggestion szeroka">
+        <span class="suggestion-label">Pomóż schronisku</span>
         <span class="suggestion-desc">Gotowe polecenia do ChatGPT i Claude</span>
         <span class="suggestion-arrow" aria-hidden="true">→</span>
       </a>
@@ -79,24 +82,13 @@ import LapyTlo from '../components/LapyTlo.astro';
   .page-404 .lead {
     color: var(--color-muted);
     margin: 0.5em auto 2rem;
+    text-wrap: balance;
   }
   .page-404 > p { margin-left: auto; margin-right: auto; }
-  .suggestion.help-card {
-    grid-column: 1 / -1;
-    border-color: var(--color-help);
-    background: #fff3ee;
-  }
-  .help-card .help-dot {
-    display: inline-block;
-    width: 0.5em;
-    height: 0.5em;
-    margin-right: 0.45em;
-    border-radius: 50%;
-    background: var(--color-help);
-    vertical-align: 0.1em;
-  }
+  .suggestion.szeroka { grid-column: 1 / -1; }
+  .page-404 :global(.szukaj-ramka) { max-width: 600px; }
   .suggestions {
-    position: relative; /* nad tropem łap (LapyTlo): piesek przechodzi pod kartą „Pomóż schronisku” */
+    position: relative; /* nad tropem łap (LapyTlo): piesek przechodzi pod kartami */
     z-index: 1;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

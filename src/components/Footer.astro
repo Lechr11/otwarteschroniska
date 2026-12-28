@@ -9,10 +9,16 @@ const geoPrzed = GEO_ATTRIBUTION.endsWith(OSM_URL) ? GEO_ATTRIBUTION.slice(0, -O
     Otwarty zbiór danych o schroniskach dla zwierząt w Polsce
   </p>
   <p class="footer-meta">
+    <a href="/schroniska/">Znajdź schronisko</a>
+    &middot; <a href="/pomagaj/">Pomóż schronisku</a>
+    &middot; <a href="/">API</a>
+    &middot; <a href="/docs/">Dokumentacja</a>
+    &middot; <a href="mailto:kontakt@otwarteschroniska.org.pl">Kontakt</a>
+  </p>
+  <p class="footer-meta">
     Prowadzi: <a href="https://prawnymarketing.pl/" rel="external">Lech Rudnicki</a>
     &middot; Pierwsza aplikacja: <a href="https://www.zatrzymajzegar.pl" rel="external">ZatrzymajZegar.pl</a>
     &middot; Dane: <a href="https://creativecommons.org/licenses/by/4.0/" rel="external">CC BY 4.0</a>
-    &middot; <a href="mailto:kontakt@otwarteschroniska.org.pl">Kontakt</a>
   </p>
   <p class="footer-geo muted">
     {geoPrzed !== null ? (<>{geoPrzed}<a href={OSM_URL} rel="external">{OSM_URL}</a></>) : GEO_ATTRIBUTION}. {ODBL_NOTE_PL}

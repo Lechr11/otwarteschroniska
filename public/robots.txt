@@ -25,3 +25,4 @@ Allow: /
 
 # Sitemap (Astro auto-generated)
 Sitemap: https://otwarteschroniska.org.pl/sitemap-index.xml
+Sitemap: https://otwarteschroniska.org.pl/schroniska/sitemap.xml
