@@ -24,13 +24,13 @@ If you are a representative of a shelter and want your shelter removed from the 
 - Shelter ID
 - Confirmation of your role (admin email or document)
 
-We will process within ≤5 business days. Two outcomes:
+I process requests within ≤5 business days. Two outcomes:
 1. Record removed completely
 2. Record retained with `opt_out: true` flag (signals to consumers but preserves transparency)
 
 ## Adding new shelter
 
-If you know an animal shelter not in our dataset, please email with:
+If you know an animal shelter not in the dataset, please email with:
 - Name, address, voivodeship, city
 - Phone (preferred) and any other contact info
 - Source of information (shelter's own website, registry document)

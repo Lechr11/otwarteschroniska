@@ -30,4 +30,4 @@ e.g., `telefon`, `email`, `godziny`, `adres`
 
 ---
 
-⏱️ Odpowiadamy w ciągu 7 dni. Single maintainer, please be patient.
+⏱️ Odpowiadam w ciągu 7 dni. Single maintainer, please be patient.

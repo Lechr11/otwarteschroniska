@@ -16,7 +16,7 @@
 
 Polskie schroniska dla zwierząt trudno znaleźć w internecie. Nie ma jednej bazy ich danych. Informacje o każdym schronisku są rozproszone po jego własnej, często trudnej do znalezienia stronie, uchwałach gmin i dokumentach wojewódzkich inspektoratów weterynarii.
 
-Zebraliśmy je w jednym miejscu. API jest otwarte i bezpłatne, nie wymaga konta ani klucza. Pierwszą aplikacją na tych danych jest [ZatrzymajZegar.pl](https://www.zatrzymajzegar.pl/schroniska/), gdzie psy ze schronisk szukają domu.
+Zebrałem je w jednym miejscu. API jest otwarte i bezpłatne, nie wymaga konta ani klucza. Pierwszą aplikacją na tych danych jest [ZatrzymajZegar.pl](https://www.zatrzymajzegar.pl/schroniska/), gdzie psy ze schronisk szukają domu.
 
 ## Szybki start
 
@@ -170,11 +170,11 @@ for (const s of domy) {
 
 **Typy TypeScript:** TypeScript nie pobierze ich z adresu. Zapisz plik: `curl -o otwarteschroniska.d.ts https://otwarteschroniska.org.pl/api/v1/types.d.ts`, potem zaimportuj: `import type { Shelter } from './otwarteschroniska'`.
 
-**Błędy:** nieznane `id` albo slug województwa zwraca HTTP 404 z odpowiedzią tekstową (`text/plain`) zamiast JSON. Dlatego przed `response.json()` sprawdzaj `response.ok`. Slug województwa piszemy małymi literami, bez polskich znaków (np. `lodzkie`).
+**Błędy:** nieznane `id` albo slug województwa zwraca HTTP 404 z odpowiedzią tekstową (`text/plain`) zamiast JSON. Dlatego przed `response.json()` sprawdzaj `response.ok`. Slug województwa jest pisany małymi literami, bez polskich znaków (np. `lodzkie`).
 
 **Statusy:** pliki zawierają też rekordy `closed`, `merged` i `unknown`. Jeśli pokazujesz tylko czynne schroniska, filtruj po `status === "active"`. Rekord `merged` wskazuje aktualny wpis w `merged_into`. Liczba czynnych (221) obejmuje też przytuliska i organizacje. `total_shelters` w manifeście liczy wszystkie rekordy (243).
 
-**Puste pole** (`null` albo `[]`) znaczy „nie mamy tej informacji”, nigdy „nie”. Zasady adopcji i wolontariatu potwierdza schronisko.
+**Puste pole** (`null` albo `[]`) znaczy „brak informacji”, nigdy „nie”. Zasady adopcji i wolontariatu potwierdza schronisko.
 
 **CSV w arkuszu:** użyj importu z pliku tekstowego i ustaw kolumny z telefonami, `krs` i `vet_id` jako tekst. Inaczej program może usunąć znak + i zera z początku. Plik nie ma miejsca na podpis współrzędnych (GUGiK i OpenStreetMap, ODbL), więc podaj go obok. Brzmienie jest w sekcji [Licencje](#licencje).
 
@@ -182,7 +182,7 @@ for (const s of domy) {
 
 ## Wersje
 
-Adres `/api/v1/` zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w historii zmian co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał; datę podaje strona główna i manifest.
+Adres `/api/v1/` zostaje stały. Zapowiedź zmiany niezgodnej z poprzednią wersją pojawia się w historii zmian co najmniej 30 dni wcześniej. Dane są aktualizowane mniej więcej raz na kwartał; datę podaje strona główna i manifest.
 
 Historia zmian: [na stronie](https://otwarteschroniska.org.pl/docs/changelog/) i w pliku [CHANGELOG.md](CHANGELOG.md).
 
@@ -199,11 +199,11 @@ Historia zmian: [na stronie](https://otwarteschroniska.org.pl/docs/changelog/) i
 - **Dane:** [CC-BY 4.0](LICENSE-DATA). Podaj źródło z linkiem do `otwarteschroniska.org.pl`
 - **Współrzędne**, podpis do skopiowania: Współrzędne: Główny Urząd Geodezji i Kartografii (Państwowy Rejestr Granic, usługa UUG), przeliczone na WGS 84; część punktów: © OpenStreetMap contributors, dane na licencji ODbL, https://www.openstreetmap.org/copyright
 - Licencja CC-BY 4.0 tego zbioru nie zmienia warunków licencji ODbL dla punktów z geo_zrodlo „osm”. Dotyczy to też plików `shelters.csv` i `shelters.geojson`
-- **Gminy (`gminy.json`):** źródło [wetmapa.pl](https://wetmapa.pl/programy-gmin), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nasze zmiany wymienia pole `zrodlo.zmiany`
+- **Gminy (`gminy.json`):** źródło [wetmapa.pl](https://wetmapa.pl/programy-gmin), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Zmiany wymienia pole `zrodlo.zmiany`
 
 ## Korekty i kontakt
 
-Błąd w danych albo nowe schronisko zgłoś mailem na `kontakt@otwarteschroniska.org.pl` lub [na GitHubie](https://github.com/Lechr11/otwarteschroniska/issues). Odpowiadamy w ciągu 7 dni. Prośbę o usunięcie danych (RODO) wyślij mailem. Jej zasady i termin opisuje plik [CONTRIBUTING.md](CONTRIBUTING.md).
+Błąd w danych albo nowe schronisko zgłoś mailem na `kontakt@otwarteschroniska.org.pl` lub [na GitHubie](https://github.com/Lechr11/otwarteschroniska/issues). Odpowiadam w ciągu 7 dni. Prośbę o usunięcie danych (RODO) wyślij mailem. Jej zasady i termin opisuje plik [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Projekt niekomercyjny. Prowadzi: Lech Rudnicki.
 
@@ -214,7 +214,7 @@ Open API with data on animal shelters in Poland: 243 records, 221 of them active
 - **Data:** [`shelters.json`](https://otwarteschroniska.org.pl/api/v1/shelters.json) (array of records), also as [CSV](https://otwarteschroniska.org.pl/api/v1/shelters.csv) and [GeoJSON](https://otwarteschroniska.org.pl/api/v1/shelters.geojson). [`manifest.json`](https://otwarteschroniska.org.pl/api/v1/manifest.json) lists every address
 - **Fields:** names are in Polish. [`schema.json`](https://otwarteschroniska.org.pl/api/v1/schema.json) and [`types.d.ts`](https://otwarteschroniska.org.pl/api/v1/types.d.ts) describe each field in English
 - **Status:** files include closed, merged and unconfirmed records. Filter by `status === "active"` to show operating shelters
-- **Empty fields** (`null` or `[]`) mean that we do not have the information, never "no"
-- **Versions:** the address `/api/v1/` stays the same. We announce incompatible changes in the [changelog](CHANGELOG.md) at least 30 days in advance
+- **Empty fields** (`null` or `[]`) mean that the information is missing, never "no"
+- **Versions:** the address `/api/v1/` stays the same. Incompatible changes are announced in the [changelog](CHANGELOG.md) at least 30 days in advance
 - **Licence:** data CC-BY 4.0, code MIT. Credit `otwarteschroniska.org.pl`. The CC-BY 4.0 licence of this dataset does not change the ODbL terms that apply to points with geo_zrodlo "osm"
-- **Contact:** `kontakt@otwarteschroniska.org.pl`, we reply within 7 days
+- **Contact:** `kontakt@otwarteschroniska.org.pl`, I reply within 7 days

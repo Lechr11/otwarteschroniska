@@ -24,7 +24,7 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
   <h2>Status i liczby</h2>
   <p>Zbiór ma <strong>{master.total_shelters} {pluralPl(master.total_shelters, 'rekord', 'rekordy', 'rekordów')}</strong>. Tyle podaje też <code>total_shelters</code> w manifeście, bo liczy wszystkie rekordy, także przytuliska, organizacje, zamknięte i połączone. Czynnych (<code>status: "active"</code>) jest <strong>{statusy.active}</strong>. Ta liczba obejmuje też przytuliska i organizacje (pole <code>typ</code>). Pozostałe rekordy: zamknięte {statusy.closed}, połączone {statusy.merged}, niepotwierdzone {statusy.unknown}.</p>
   <p>Każdy adres API z rekordami (<code>shelters.json</code>, pliki województw, <code>by-id</code>) zwraca je we wszystkich statusach. Jeśli pokazujesz tylko czynne schroniska, filtruj po <code>status === "active"</code>. Rekord <code>merged</code> wskazuje aktualny wpis w polu <code>merged_into</code>.</p>
-  <p>Nieznane <code>id</code> albo slug województwa zwraca HTTP 404 z odpowiedzią tekstową (<code>text/plain</code>) zamiast JSON. Dlatego przed <code>response.json()</code> sprawdzaj <code>response.ok</code>. Slug województwa piszemy małymi literami, bez polskich znaków (np. <code>lodzkie</code>).</p>
+  <p>Nieznane <code>id</code> albo slug województwa zwraca HTTP 404 z odpowiedzią tekstową (<code>text/plain</code>) zamiast JSON. Dlatego przed <code>response.json()</code> sprawdzaj <code>response.ok</code>. Slug województwa jest pisany małymi literami, bez polskich znaków (np. <code>lodzkie</code>).</p>
 
   <h2>Podstawowe pola</h2>
   <p>Te pola mają wartość w każdym rekordzie.</p>
@@ -42,8 +42,8 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
   <ul>
     <li><code>adres</code>: ulica i numer, a na wsi bez ulic nazwa wsi i numer. Bywa bez numeru</li>
     <li><code>kod_pocztowy</code>: kod w formacie <code>XX-XXX</code></li>
-    <li><code>powiat</code>: nazwa powiatu, jeśli ją znamy</li>
-    <li><code>gmina</code>: nazwa gminy, jeśli ją znamy</li>
+    <li><code>powiat</code>: nazwa powiatu, jeśli jest znana</li>
+    <li><code>gmina</code>: nazwa gminy, jeśli jest znana</li>
     <li><code>telefon</code>: główny numer telefonu</li>
     <li><code>telefon_dodatkowy</code>: drugi numer telefonu</li>
     <li><code>telefon_interwencyjny</code>: numer do interwencji, np. gdy znajdziesz zwierzę w potrzebie</li>
@@ -65,13 +65,13 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
   <ul>
     <li><code>geo</code>: punkt <code>{`{ lat, lng }`}</code> w układzie WGS84. Ma go {geoCount} z {master.total_shelters} rekordów</li>
     <li><code>geo_zrodlo</code>: źródło punktu, <code>gugik</code> albo <code>osm</code> (patrz <a href="#licencje">licencje</a>)</li>
-    <li><code>geo_dokladnosc</code>: <code>adres</code> (punkt adresowy) albo <code>miejscowosc</code> (środek miejscowości). <code>null</code> znaczy, że nie znamy dokładności albo nie ma punktu</li>
+    <li><code>geo_dokladnosc</code>: <code>adres</code> (punkt adresowy) albo <code>miejscowosc</code> (środek miejscowości). <code>null</code> znaczy, że dokładność jest nieznana albo nie ma punktu</li>
   </ul>
 
   <h2>Źródła i pewność danych</h2>
   <ul>
     <li><code>zrodla</code>: adresy stron i dokumentów, z których pochodzą dane</li>
-    <li><code>pochodzenie</code>: źródło każdego pola, którego pochodzenie znamy, w postaci <code>{`{ pole: { zrodlo, url, stan_na } }`}</code>. Brak klucza oznacza, że źródła pola nie opisano. <code>zrodlo</code> to podpis po polsku (np. „rejestr Głównego Inspektoratu Weterynarii”). Podpis „strona schroniska” obejmuje też podstronę prowadzącego, np. miasta. <code>url</code> bywa <code>null</code> (nazwa nadana w bazie albo źródło, do którego nie odsyłamy, np. strona przejęta lub ze spamem). <code>stan_na</code> też bywa <code>null</code></li>
+    <li><code>pochodzenie</code>: źródło każdego pola o znanym pochodzeniu, w postaci <code>{`{ pole: { zrodlo, url, stan_na } }`}</code>. Brak klucza oznacza, że źródła pola nie opisano. <code>zrodlo</code> to podpis po polsku (np. „rejestr Głównego Inspektoratu Weterynarii”). Podpis „strona schroniska” obejmuje też podstronę prowadzącego, np. miasta. <code>url</code> bywa <code>null</code> (nazwa nadana w bazie albo źródło, do którego celowo nie ma linku, np. strona przejęta lub ze spamem). <code>stan_na</code> też bywa <code>null</code></li>
     <li><code>potwierdzenie</code>: najmocniejsze aktualne potwierdzenie rekordu: <code>urzedowe</code> (rejestr albo dokument urzędu), <code>strona</code> (strona schroniska) albo <code>brak</code></li>
     <li><code>confidence</code>: ile rodzajów aktualnych źródeł potwierdza rekord. Rodzaje są dwa: urzędowe i strona schroniska. <code>low</code> to żaden, <code>medium</code> jeden, <code>high</code> oba</li>
     <li><code>single_source</code>: <code>true</code>, gdy rekord ma najwyżej jeden aktualny adres źródła. W <code>zrodla</code> mogą być też starsze adresy</li>
@@ -79,8 +79,8 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
     <li><code>weryfikacja_data</code>: dzień, z którego pochodzą dane potwierdzające adres albo telefon. <code>null</code> znaczy, że adresu ani telefonu nic nie potwierdza</li>
     <li><code>strona_stan</code>: stan strony przy ostatnim sprawdzeniu: <code>dziala</code>, <code>nie_odpowiada</code>, <code>inna_tresc</code> (pod adresem jest coś innego) albo <code>brak_strony</code>. <code>null</code> znaczy, że strony nie sprawdzano</li>
     <li><code>data_quality_score</code>: udział wypełnionych pól kontaktu i adresu, od 0.0 do 1.0 (patrz <a href="/docs/quality/">jakość danych</a>). Nie mierzy pewności danych</li>
-    <li><code>data_source_type</code>: rodzaj źródła, z którego rekord trafił do pierwszej wersji zbioru (np. <code>ngo_directory</code>, katalog schronisk). Podajemy go tylko wtedy, gdy rekordu nie potwierdza żadne aktualne źródło</li>
-    <li><code>discovered_via</code>: jak znaleźliśmy rekord do pierwszej wersji zbioru, jako lista. Wypełnione w tych samych rekordach co <code>data_source_type</code></li>
+    <li><code>data_source_type</code>: rodzaj źródła, z którego rekord trafił do pierwszej wersji zbioru (np. <code>ngo_directory</code>, katalog schronisk). Podany tylko wtedy, gdy rekordu nie potwierdza żadne aktualne źródło</li>
+    <li><code>discovered_via</code>: skąd rekord trafił do pierwszej wersji zbioru, jako lista. Wypełnione w tych samych rekordach co <code>data_source_type</code></li>
   </ul>
 
   <h2>Pola techniczne</h2>
@@ -93,10 +93,10 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
   </ul>
 
   <h2>Adopcja, wolontariat i pomoc</h2>
-  <p>Te pola pochodzą ze stron schronisk. <strong>Puste (<code>null</code> albo <code>[]</code>) znaczy: nie mamy tej informacji</strong>, bo schronisko nie ma strony, nie odczytaliśmy jej albo strona o tym nie mówi. Nigdy nie znaczy „nie”. Aktualne zasady potwierdza schronisko.</p>
+  <p>Te pola pochodzą ze stron schronisk. <strong>Puste (<code>null</code> albo <code>[]</code>) znaczy: brak informacji</strong>, bo schronisko nie ma strony, nie udało się jej odczytać albo strona o tym nie mówi. Nigdy nie znaczy „nie”. Aktualne zasady potwierdza schronisko.</p>
   <ul>
     <li><code>kategorie_zwierzat</code>: gatunki znalezione na stronie: <code>psy</code>, <code>koty</code>, <code>inne</code>. Lista może być niepełna</li>
-    <li><code>opis</code>: nasze krótkie streszczenie strony schroniska. To nie jest cytat</li>
+    <li><code>opis</code>: krótkie streszczenie strony schroniska. To nie jest cytat</li>
     <li><code>rok_zalozenia</code>: rok powstania schroniska (nie organizacji, która je prowadzi)</li>
     <li><code>czip_przed_adopcja</code>: <code>true</code>, gdy zwierzę dostaje czip przed adopcją</li>
     <li><code>kastracja</code>: <code>przed_adopcja</code> (robi ją schronisko) albo <code>obowiazek_w_umowie</code> (robi ją adoptujący, zgodnie z umową). Bywają obie wartości</li>
@@ -111,9 +111,9 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
     <li><code>dom_tymczasowy</code>: <code>true</code>, gdy schronisko szuka domów tymczasowych albo z nimi współpracuje</li>
     <li><code>spacery</code>: kto może wyjść z psem: <code>wolontariusze</code>, <code>adoptujacy</code> (osoby, które chcą adoptować), <code>kazdy</code></li>
     <li><code>wolontariat_od_wieku</code>: od ilu lat można zostać wolontariuszem. Przy 16 latach zwykle potrzebna jest zgoda rodzica</li>
-    <li><code>potrzeby</code>: o co prosi schronisko, w postaci <code>{`{ rzeczy, stan_na }`}</code>. Pokazuj razem ze <code>stan_na</code>, czyli dniem naszego odczytu, bo potrzeby szybko się zmieniają</li>
+    <li><code>potrzeby</code>: o co prosi schronisko, w postaci <code>{`{ rzeczy, stan_na }`}</code>. Pokazuj razem ze <code>stan_na</code>, czyli dniem odczytu, bo potrzeby szybko się zmieniają</li>
     <li><code>krs</code>: numer podany na stronie przy 1,5% podatku, a gdy takiego nie ma, numer prowadzącego. Ma 10 cyfr, trzymaj go jako tekst. Może należeć do innej organizacji</li>
-    <li><code>krs_dotyczy</code>: nazwa organizacji, do której należy numer <code>krs</code>. Puste przy podanym <code>krs</code> znaczy, że nie ustaliliśmy, czyj to numer</li>
+    <li><code>krs_dotyczy</code>: nazwa organizacji, do której należy numer <code>krs</code>. Puste przy podanym <code>krs</code> znaczy, że nie ustalono, czyj to numer</li>
     <li><code>krs_cel</code>: cel szczegółowy, pokazuj go zawsze razem z numerem <code>krs</code>. Puste przy podanym <code>krs</code> znaczy, że strona nie podaje celu, a wpłata bez celu idzie do całej organizacji</li>
   </ul>
 
@@ -136,7 +136,7 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
     </thead>
     <tbody>
       <tr><td><code>czynne</code></td><td>wskazane schronisko jest w bazie i działa</td><td>{stanGmin('czynne')}</td></tr>
-      <tr><td><code>nieustalone</code></td><td>jest nazwa z programu, ale nie wiemy, o które schronisko chodzi (<code>schroniska_id</code> puste)</td><td>{stanGmin('nieustalone')}</td></tr>
+      <tr><td><code>nieustalone</code></td><td>jest nazwa z programu, ale nie wiadomo, o które schronisko chodzi (<code>schroniska_id</code> puste)</td><td>{stanGmin('nieustalone')}</td></tr>
       <tr><td><code>zamkniete</code></td><td>program wskazuje schronisko, które zakończyło działalność</td><td>{stanGmin('zamkniete')}</td></tr>
       <tr><td><code>brak_danych</code></td><td>zbiór źródłowy nie podaje nazwy schroniska. Nie znaczy to, że gmina go nie ma. Gdy jest <code>uchwala_url</code>, zajrzyj do uchwały</td><td>{stanGmin('brak_danych')}</td></tr>
     </tbody>
@@ -158,10 +158,10 @@ const stanGmin = (stan: string) => gminy.gminy.filter((g) => g.stan === stan).le
   <h2 id="licencje">Współrzędne i licencje</h2>
   <p>{GEO_ATTRIBUTION}.</p>
   <p>{ODBL_NOTE_PL} Dotyczy to też plików CSV i GeoJSON.</p>
-  <p>Gminy i nazwy z programów: <a href={gminy.zrodlo.url} rel="external">{gminy.zrodlo.nazwa}</a>, licencja <a href={gminy.zrodlo.licencja_url} rel="external">{gminy.zrodlo.licencja}</a>. Nasze zmiany: {gminy.zrodlo.zmiany}.</p>
+  <p>Gminy i nazwy z programów: <a href={gminy.zrodlo.url} rel="external">{gminy.zrodlo.nazwa}</a>, licencja <a href={gminy.zrodlo.licencja_url} rel="external">{gminy.zrodlo.licencja}</a>. Zmiany: {gminy.zrodlo.zmiany}.</p>
 
   <h2>Stałe ID</h2>
-  <p>ID schronisk są stałe od wersji 1.0.0. Jeśli musimy je zmienić, piszemy o tym w <a href="/docs/changelog/">historii zmian</a>, a dawne ID trafia do <code>aliases</code> i dalej działa w <code>by-id</code> (odpowiedź ma nowe <code>id</code>). Tak było z trzema ID w wersji 2.1.0. Wszystkie ID są w ASCII.</p>
+  <p>ID schronisk są stałe od wersji 1.0.0. Jeśli któreś musi się zmienić, informacja o tym jest w <a href="/docs/changelog/">historii zmian</a>, a dawne ID trafia do <code>aliases</code> i dalej działa w <code>by-id</code> (odpowiedź ma nowe <code>id</code>). Tak było z trzema ID w wersji 2.1.0. Wszystkie ID są w ASCII.</p>
 
   <h2>Znane ograniczenia</h2>
   <p><code>types.d.ts</code> i <code>schema.json</code> opisują <code>id</code>, <code>email</code> i <code>www</code> jako zwykły tekst bez sprawdzania formatu. Sprawdzaj format w swojej aplikacji.</p>

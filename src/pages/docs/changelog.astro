@@ -7,12 +7,12 @@ import Footer from '../../components/Footer.astro';
 <Layout title="Historia zmian | otwarteschroniska.org.pl" description="Historia zmian w zbiorze i API: nowe pola, poprawione dane i zasada wersji.">
   <h1>Historia zmian</h1>
 
-  <p>Adres <code>/api/v1/</code> zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w historii zmian co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał; datę podaje strona główna i manifest.</p>
+  <p>Adres <code>/api/v1/</code> zostaje stały. Zapowiedź zmiany niezgodnej z poprzednią wersją pojawia się w historii zmian co najmniej 30 dni wcześniej. Dane są aktualizowane mniej więcej raz na kwartał; datę podaje strona główna i manifest.</p>
 
   <h2>v2.1.0 · 2026-12-26</h2>
   <ul>
     <li>9 nowych rekordów: razem 243, w tym 221 czynnych (także przytuliska i organizacje), 10 zamkniętych, 3 połączone, 9 niepotwierdzonych</li>
-    <li>19 nowych pól: <code>kategorie_zwierzat</code>, <code>czip_przed_adopcja</code>, <code>kastracja</code>, <code>adopcja_kroki</code>, <code>adopcja_od_wieku</code>, <code>adopcja_oplata</code>, <code>adopcja_wirtualna</code>, <code>dom_tymczasowy</code>, <code>spacery</code>, <code>wolontariat_od_wieku</code>, <code>wizyta_po_umowieniu</code>, <code>potrzeby</code>, <code>krs_dotyczy</code>, <code>krs_cel</code>, <code>rok_zalozenia</code>, <code>telefon_adopcje</code>, <code>ankieta_url</code>, <code>regulamin_url</code>, <code>opis</code>. Puste pole znaczy, że nie mamy tej informacji. Nigdy nie znaczy „nie” (<a href="/docs/schema/">opis pól</a>). <code>kategorie_zwierzat</code> podajemy tylko tam, gdzie znamy źródło</li>
+    <li>19 nowych pól: <code>kategorie_zwierzat</code>, <code>czip_przed_adopcja</code>, <code>kastracja</code>, <code>adopcja_kroki</code>, <code>adopcja_od_wieku</code>, <code>adopcja_oplata</code>, <code>adopcja_wirtualna</code>, <code>dom_tymczasowy</code>, <code>spacery</code>, <code>wolontariat_od_wieku</code>, <code>wizyta_po_umowieniu</code>, <code>potrzeby</code>, <code>krs_dotyczy</code>, <code>krs_cel</code>, <code>rok_zalozenia</code>, <code>telefon_adopcje</code>, <code>ankieta_url</code>, <code>regulamin_url</code>, <code>opis</code>. Puste pole znaczy brak informacji. Nigdy nie znaczy „nie” (<a href="/docs/schema/">opis pól</a>). <code>kategorie_zwierzat</code> jest podane tylko tam, gdzie znane jest źródło</li>
     <li><a href="/api/v1/gminy.json"><code>gminy.json</code></a>: które schronisko wskazuje program opieki nad zwierzętami w każdej z 2479 gmin. Źródło: <a href="https://wetmapa.pl/programy-gmin" rel="external">wetmapa.pl</a> (CC BY 4.0)</li>
     <li><a href="/api/v1/shelters.geojson"><code>shelters.geojson</code></a> do map i <a href="/api/v1/shelters.csv"><code>shelters.csv</code></a> do arkusza</li>
     <li><code>manifest.json</code>: nowe adresy, <code>total_gminy</code> i podpisy źródeł w <code>attribution</code></li>
@@ -88,12 +88,12 @@ import Footer from '../../components/Footer.astro';
     <li>234 rekordy (<code>total_shelters</code> liczy wszystkie rekordy): 212 czynnych (także przytuliska i organizacje), 10 zamkniętych, 3 połączone, 9 niepotwierdzonych</li>
     <li>Schemat v2.0 zawiera teraz pola <code>status</code> i <code>merged_into</code></li>
     <li>Nowe pola: <code>typ</code> (<code>schronisko</code> / <code>przytulisko</code> / <code>organizacja</code>), <code>aliases</code>, <code>podmiot_prowadzacy</code>, <code>powiat</code>, <code>gmina</code>, <code>facebook</code>, <code>instagram</code>, <code>godziny_otwarcia</code>, <code>weryfikacja_data</code>, <code>confidence</code>, <code>single_source</code>, <code>manual_review_recommended</code>, <code>data_source_type</code>, <code>discovered_via</code>, <code>license</code>, <code>telefon_interwencyjny</code>, <code>vet_id</code>, <code>potwierdzenie</code>, <code>pochodzenie</code>, <code>geo_zrodlo</code>, <code>geo_dokladnosc</code>, <code>adopcje_url</code>, <code>wolontariat_url</code>, <code>wsparcie_url</code>, <code>krs</code>, <code>gminy_obslugiwane</code>, <code>strona_stan</code></li>
-    <li>Pole <code>kategorie_zwierzat</code> przenieśliśmy do następnej wersji, bo jego wartości nie mają źródła</li>
-    <li><code>pochodzenie</code> podaje źródło, adres URL (bywa <code>null</code>) i datę dla pól, których źródło znamy. Brak klucza oznacza źródło nieopisane</li>
+    <li>Pole <code>kategorie_zwierzat</code> przeniesione do następnej wersji, bo jego wartości nie mają źródła</li>
+    <li><code>pochodzenie</code> podaje źródło, adres URL (bywa <code>null</code>) i datę dla pól o znanym źródle. Brak klucza oznacza źródło nieopisane</li>
     <li><code>data_quality_score</code> to teraz udział wypełnionych pól kontaktu i adresu. Nie mierzy pewności danych (patrz <a href="/docs/quality/">jakość danych</a>)</li>
     <li>Współrzędne pochodzą z GUGiK (PRG, usługa UUG) i częściowo z OpenStreetMap (ODbL). Źródło każdego punktu podaje <code>geo_zrodlo</code></li>
     <li>Każdy adres <code>www</code> zaczyna się od <code>https://</code> albo <code>http://</code>. W wersji 1.0.0 brakowało tego w 7 rekordach</li>
-    <li>W kolejnej wersji poprawimy 3 <code>id</code> ze znakami spoza ASCII. Tę poprawkę zapowiedzieliśmy już w wersji 1.0.0 (zrobiona w 2.1.0)</li>
+    <li>W kolejnej wersji: poprawka 3 <code>id</code> ze znakami spoza ASCII, zapowiedziana już w wersji 1.0.0 (zrobiona w 2.1.0)</li>
   </ul>
 
   <h2>v1.0.0 · 2026-04-30</h2>

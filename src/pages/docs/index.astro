@@ -70,10 +70,10 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
 
   <h2 id="cache">Cache i limity</h2>
   <p>Odpowiedzi mają nagłówek <code>Cache-Control: public, max-age=3600, stale-while-revalidate=86400</code>. Przez godzinę przeglądarka i serwery pośrednie biorą je z pamięci podręcznej, a potem jeszcze przez dobę mogą podać starszą wersję, zanim pobiorą nową.</p>
-  <p>Nie ma stronicowania. Nie ustawiamy limitu zapytań, ale przy bardzo dużym ruchu hosting może czasowo ograniczyć dostęp. Jeśli odpytujesz API często, sprawdzaj najpierw manifest albo wysyłaj nagłówek <code>If-None-Match</code> z wartością <code>ETag</code>. Odpowiedź 304 znaczy, że plik się nie zmienił.</p>
+  <p>Nie ma stronicowania ani limitu zapytań, ale przy bardzo dużym ruchu hosting może czasowo ograniczyć dostęp. Jeśli odpytujesz API często, sprawdzaj najpierw manifest albo wysyłaj nagłówek <code>If-None-Match</code> z wartością <code>ETag</code>. Odpowiedź 304 znaczy, że plik się nie zmienił.</p>
 
   <h2 id="wersje">Wersje i zmiany</h2>
-  <p>Adres <code>/api/v1/</code> zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w <a href="/docs/changelog/">historii zmian</a> co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał. Datę ostatniej aktualizacji podaje strona główna i pole <code>generated_at</code> w manifeście. Jeśli obserwujesz wydania (Releases) <a href="https://github.com/Lechr11/otwarteschroniska" rel="external">repozytorium na GitHubie</a>, dostaniesz powiadomienie o nowej wersji.</p>
+  <p>Adres <code>/api/v1/</code> zostaje stały. Zapowiedź zmiany niezgodnej z poprzednią wersją pojawia się w <a href="/docs/changelog/">historii zmian</a> co najmniej 30 dni wcześniej. Dane są aktualizowane mniej więcej raz na kwartał. Datę ostatniej aktualizacji podaje strona główna i pole <code>generated_at</code> w manifeście. Jeśli obserwujesz wydania (Releases) <a href="https://github.com/Lechr11/otwarteschroniska" rel="external">repozytorium na GitHubie</a>, dostaniesz powiadomienie o nowej wersji.</p>
 
   <h2 id="cytowanie">Jak cytować</h2>
   <p>Dane są na licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="external">CC BY 4.0</a>, więc możesz ich używać także komercyjnie, jeśli podasz źródło i licencję. Gotowy podpis:</p>
@@ -86,7 +86,7 @@ const dataDate = formatDatePl(master.generated_at.slice(0, 10));
   <p>Jeśli używasz <code>gminy.json</code>, podaj też źródło: wetmapa.pl (<a href="https://wetmapa.pl/programy-gmin" rel="external">https://wetmapa.pl/programy-gmin</a>), CC BY 4.0.</p>
 
   <h2 id="kontakt">Kontakt</h2>
-  <p>Błędy API zgłaszaj w <a href="https://github.com/Lechr11/otwarteschroniska/issues" rel="external">zgłoszeniach na GitHubie</a>. Korekty danych wysyłaj mailem na <a href="mailto:kontakt@otwarteschroniska.org.pl?subject=Korekta+danych">kontakt@otwarteschroniska.org.pl</a> albo szablonem „Data correction” na GitHubie. Odpowiadamy w ciągu 7 dni.</p>
+  <p>Błędy API zgłaszaj w <a href="https://github.com/Lechr11/otwarteschroniska/issues" rel="external">zgłoszeniach na GitHubie</a>. Korekty danych wysyłaj mailem na <a href="mailto:kontakt@otwarteschroniska.org.pl?subject=Korekta+danych">kontakt@otwarteschroniska.org.pl</a> albo szablonem „Data correction” na GitHubie. Odpowiadam w ciągu 7 dni.</p>
 
   <Footer slot="footer" />
 </Layout>

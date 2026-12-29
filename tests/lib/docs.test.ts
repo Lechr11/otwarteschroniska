@@ -94,8 +94,8 @@ describe('types.d.ts: MasterData', () => {
 });
 
 describe('teksty', () => {
-  const ZASADA = 'Adres /api/v1/ zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w historii zmian co najmniej 30 dni wcześniej. '
-    + 'Dane aktualizujemy mniej więcej raz na kwartał; datę podaje strona główna i manifest.';
+  const ZASADA = 'Adres /api/v1/ zostaje stały. Zapowiedź zmiany niezgodnej z poprzednią wersją pojawia się w historii zmian co najmniej 30 dni wcześniej. '
+    + 'Dane są aktualizowane mniej więcej raz na kwartał; datę podaje strona główna i manifest.';
 
   it('zasada wersji ma to samo brzmienie w README i obu changelogach', () => {
     for (const f of ['README.md', 'CHANGELOG.md', 'src/pages/docs/changelog.astro']) expect(tekst(f), f).toContain(ZASADA);

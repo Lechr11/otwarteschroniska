@@ -3,15 +3,15 @@
 All notable changes to this dataset will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-**Versioning rule:** The address `/api/v1/` stays the same. We announce every change that is not compatible with the previous version in this changelog at least 30 days in advance. We update the data about once a quarter; the home page and the manifest give the date.
+**Versioning rule:** The address `/api/v1/` stays the same. Every change that is not compatible with the previous version is announced in this changelog at least 30 days in advance. The data is updated about once a quarter; the home page and the manifest give the date.
 
-**Zasada wersji:** Adres `/api/v1/` zostaje stały. Zmianę niezgodną z poprzednią wersją zapowiadamy w historii zmian co najmniej 30 dni wcześniej. Dane aktualizujemy mniej więcej raz na kwartał; datę podaje strona główna i manifest.
+**Zasada wersji:** Adres `/api/v1/` zostaje stały. Zapowiedź zmiany niezgodnej z poprzednią wersją pojawia się w historii zmian co najmniej 30 dni wcześniej. Dane są aktualizowane mniej więcej raz na kwartał; datę podaje strona główna i manifest.
 
 ## [2.1.0] (2026-12-26)
 
 ### Added
 - 9 new records: 243 in total, 221 active (this also includes small shelters and organisations), 10 closed, 3 merged, 9 unknown
-- 19 new fields: `kategorie_zwierzat`, `czip_przed_adopcja`, `kastracja`, `adopcja_kroki`, `adopcja_od_wieku`, `adopcja_oplata`, `adopcja_wirtualna`, `dom_tymczasowy`, `spacery`, `wolontariat_od_wieku`, `wizyta_po_umowieniu`, `potrzeby`, `krs_dotyczy`, `krs_cel`, `rok_zalozenia`, `telefon_adopcje`, `ankieta_url`, `regulamin_url`, `opis`. Empty = we do not have this information, never "no". `kategorie_zwierzat` is published only where its source is known
+- 19 new fields: `kategorie_zwierzat`, `czip_przed_adopcja`, `kastracja`, `adopcja_kroki`, `adopcja_od_wieku`, `adopcja_oplata`, `adopcja_wirtualna`, `dom_tymczasowy`, `spacery`, `wolontariat_od_wieku`, `wizyta_po_umowieniu`, `potrzeby`, `krs_dotyczy`, `krs_cel`, `rok_zalozenia`, `telefon_adopcje`, `ankieta_url`, `regulamin_url`, `opis`. Empty = the information is missing, never "no". `kategorie_zwierzat` is published only where its source is known
 - `/api/v1/gminy.json`: which shelter the animal care programme of each of 2479 municipalities names. Source: [wetmapa.pl](https://wetmapa.pl/programy-gmin) (CC BY 4.0)
 - `/api/v1/shelters.geojson` (map) and `/api/v1/shelters.csv` (spreadsheet)
 - `manifest.json`: new endpoints, `total_gminy` and `attribution` (coordinates with ODbL, wetmapa.pl)
