@@ -38,6 +38,9 @@
     { "source": "/schroniska/:path*/", "destination": "https://otwarteschroniska-katalog.vercel.app/schroniska/:path*/" },
     { "source": "/schroniska/:path*", "destination": "https://otwarteschroniska-katalog.vercel.app/schroniska/:path*" },
     { "source": "/pomagaj/czat/api/:path*", "destination": "https://otwarteschroniska-czat.vercel.app/pomagaj/czat/api/:path*" },
+    { "source": "/pomagaj/czat", "destination": "https://otwarteschroniska-czat.vercel.app/pomagaj/czat/" },
+    { "source": "/pomagaj/czat/", "destination": "https://otwarteschroniska-czat.vercel.app/pomagaj/czat/" },
+    { "source": "/pomagaj/czat/:path*", "destination": "https://otwarteschroniska-czat.vercel.app/pomagaj/czat/:path*" },
     { "source": "/pomagaj", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/" },
     { "source": "/pomagaj/", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/" },
     { "source": "/pomagaj/:path*", "destination": "https://otwarteschroniska-pomagaj.vercel.app/pomagaj/:path*" }
