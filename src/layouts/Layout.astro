@@ -56,12 +56,24 @@ const cur = (on: boolean) => (on ? 'page' : undefined);
   <body>
     <header class="site-header">
       <a href="/" class="brand">otwarteschroniska<span class="dot">.</span>org<span class="dot">.</span>pl</a>
-      <nav aria-label="Główne">
-        <a href="/schroniska/">Znajdź schronisko</a>
-        <a href="/pomagaj/">Pomóż schronisku</a>
-        <a href="/" aria-current={cur(path === '/')}>API</a>
-        <a href="/docs/" aria-current={cur(path.startsWith('/docs'))}>Dokumentacja</a>
+      <button type="button" class="menu-przycisk" popovertarget="menu"><span class="menu-otworz">Menu</span><span class="menu-zamknij">Zamknij</span><span class="menu-ikona" aria-hidden="true"></span></button>
+      <nav id="menu" popover aria-label="Główne">
+        <div class="menu-lista">
+          <a href="/schroniska/">Znajdź schronisko</a>
+          <a href="/pomagaj/">Pomóż schronisku</a>
+          <a href="/" aria-current={cur(path === '/')}>API</a>
+          <a href="/docs/" aria-current={cur(path.startsWith('/docs'))}>Dokumentacja</a>
+        </div>
+        <button type="button" class="menu-tlo" popovertarget="menu" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
       </nav>
+      <script is:inline>
+        {
+          // „Wstecz” i obrót telefonu nie mogą zostawić otwartego menu.
+          const zamknij = () => document.getElementById('menu').hidePopover?.();
+          addEventListener('pagehide', zamknij);
+          matchMedia('(min-width: 601px)').addEventListener('change', zamknij);
+        }
+      </script>
     </header>
 
     <main>
@@ -162,12 +174,47 @@ const cur = (on: boolean) => (on ? 'page' : undefined);
         text-decoration: underline 3px var(--color-help);
         text-underline-offset: 5px;
       }
+      /* Menu na telefonie: przycisk i lista zjeżdżająca z góry; przeglądarka bez „popover” pokazuje linki jak na komputerze. */
+      .site-header nav { position: static; inset: auto; width: auto; height: auto; margin: 0; padding: 0; color: inherit; background: none; border: 0; overflow: visible; }
+      .menu-przycisk, .menu-tlo { display: none; }
+      .menu-lista { display: contents; }
+      @media screen and (max-width: 600px) {
+        @supports selector(:popover-open) {
+          .site-header { flex-wrap: nowrap; height: 4rem; padding-top: 0; padding-bottom: 0; column-gap: var(--sp-8); }
+          .site-header .brand { white-space: nowrap; font-size: min(var(--fs-h3), 5.2vw); }
+          .menu-przycisk { display: inline-flex; flex: none; align-items: center; gap: var(--sp-8); min-height: 48px; margin: 0; padding: 0; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--color-text); background: none; border: 0; border-radius: var(--r-ctl); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+          .menu-ikona { position: relative; width: 20px; height: 14px; }
+          .menu-ikona::before, .menu-ikona::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; border-radius: 1px; transition: transform .2s ease, top .2s ease; }
+          .menu-ikona::before { top: 2px; }
+          .menu-ikona::after { top: 10px; }
+          .menu-zamknij { display: none; }
+          .site-header:has(nav:popover-open) .menu-otworz { display: none; }
+          .site-header:has(nav:popover-open) .menu-zamknij { display: inline; }
+          .site-header:has(nav:popover-open) .menu-ikona::before { top: 6px; transform: rotate(45deg); }
+          .site-header:has(nav:popover-open) .menu-ikona::after { top: 6px; transform: rotate(-45deg); }
+
+          /* Warstwa od nagłówka w dół: lista, a pod nią przyciemnione tło, które zamyka menu i zasłania odnośniki strony. */
+          html:has(.site-header nav:popover-open) { overflow: hidden; }
+          .site-header nav { position: absolute; inset: 4rem 0 auto; max-width: none; height: calc(100lvh - 4rem); max-height: none; flex-flow: column nowrap; gap: 0; overflow: hidden auto; font-size: var(--fs-h3); transition: overlay .25s allow-discrete, display .25s allow-discrete; }
+          .site-header nav:not(:popover-open) { display: none; }
+          .site-header nav:popover-open { display: flex; }
+          .menu-lista { display: block; position: relative; z-index: 1; padding: 0 var(--sp-24) var(--sp-8); background: var(--color-bg); border-bottom: 2px solid var(--color-text); transform: translateY(-100%); transition: transform .25s ease-out; }
+          .menu-tlo { display: block; flex: 1; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .4); opacity: 0; transition: opacity .25s ease-out; -webkit-tap-highlight-color: transparent; }
+          nav:popover-open .menu-lista { transform: none; }
+          nav:popover-open .menu-tlo { opacity: 1; }
+          @starting-style {
+            nav:popover-open .menu-lista { transform: translateY(-100%); }
+            nav:popover-open .menu-tlo { opacity: 0; }
+          }
+          .site-header nav a { display: flex; align-items: center; min-height: 56px; padding: 0; text-decoration: none; border-top: 1px solid var(--color-border); }
+          .site-header nav a[aria-current] { font-weight: 600; text-decoration: underline 3px var(--color-help); text-underline-offset: 6px; }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) { .site-header nav, .menu-lista, .menu-tlo, .menu-ikona::before, .menu-ikona::after { transition: none; } }
 
       main { max-width: var(--max-width); margin: var(--sp-32) auto var(--sp-64); padding: 0 var(--sp-24); }
 
       @media (max-width: 600px) {
-        .site-header { padding-top: var(--sp-16); }
-        .site-header nav { display: grid; grid-template-columns: auto auto; font-size: var(--fs-body); }
         main { margin-top: var(--sp-16); }
       }
 
